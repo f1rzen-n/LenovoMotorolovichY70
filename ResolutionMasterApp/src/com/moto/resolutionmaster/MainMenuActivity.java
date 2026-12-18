@@ -36,11 +36,17 @@ public class MainMenuActivity extends Activity {
     private TextView tvMenuShizuku;
     private TextView tvMenuSecure;
 
-    // HUD Row 2
+    // HUD Row 2 & Row 3
     private TextView tvHudOled;
     private TextView tvHudAod;
     private TextView tvHudPower;
     private TextView tvHudNfc;
+    private TextView tvHudAudio;
+    private TextView tvHudNet;
+    private TextView tvHudTouch;
+    private TextView tvHudGames;
+    private TextView tvHudIms;
+    private TextView tvHudTweaks;
 
     // Category Cards
     private LinearLayout cardMenuDisplay;
@@ -114,6 +120,14 @@ public class MainMenuActivity extends Activity {
                 Settings.Secure.getUriFor("display_density_forced"), false, mSettingsObserver);
             getContentResolver().registerContentObserver(
                 Settings.Secure.getUriFor("doze_always_on"), false, mSettingsObserver);
+            getContentResolver().registerContentObserver(
+                Settings.System.getUriFor(Settings.System.FONT_SCALE), false, mSettingsObserver);
+            getContentResolver().registerContentObserver(
+                Settings.Secure.getUriFor("night_display_activated"), false, mSettingsObserver);
+            getContentResolver().registerContentObserver(
+                Settings.Secure.getUriFor("reduce_bright_colors_activated"), false, mSettingsObserver);
+            getContentResolver().registerContentObserver(
+                Settings.Secure.getUriFor("clock_seconds"), false, mSettingsObserver);
         } catch (Throwable ignored) {}
     }
 
@@ -154,6 +168,12 @@ public class MainMenuActivity extends Activity {
         tvHudAod = findViewById(R.id.tv_hud_aod);
         tvHudPower = findViewById(R.id.tv_hud_power);
         tvHudNfc = findViewById(R.id.tv_hud_nfc);
+        tvHudAudio = findViewById(R.id.tv_hud_audio);
+        tvHudNet = findViewById(R.id.tv_hud_net);
+        tvHudTouch = findViewById(R.id.tv_hud_touch);
+        tvHudGames = findViewById(R.id.tv_hud_games);
+        tvHudIms = findViewById(R.id.tv_hud_ims);
+        tvHudTweaks = findViewById(R.id.tv_hud_tweaks);
 
         // Category Cards
         cardMenuDisplay = findViewById(R.id.card_menu_display);
@@ -334,6 +354,7 @@ public class MainMenuActivity extends Activity {
         int currentDpi = DisplayManagerHelper.getCurrentDensity(this);
         int physicalDpi = DisplayManagerHelper.NATIVE_DENSITY;
 
+        float fontScale = DisplayManagerHelper.getFontScale(this);
         if (tvMenuRes != null) {
             tvMenuRes.setText(realSize.x + " × " + realSize.y);
         }
@@ -342,7 +363,9 @@ public class MainMenuActivity extends Activity {
             if (currentDpi == physicalDpi) {
                 dpiText += " (Сток)";
             }
+            dpiText += String.format(java.util.Locale.US, " • Шрифт %.2f×", fontScale);
             tvMenuDpi.setText(dpiText);
+            tvMenuDpi.setTextColor(Math.abs(fontScale - 1.0f) >= 0.01f ? 0xFFC084FC : 0xFF3B82F6);
         }
 
         // 2. Refresh Rate
@@ -384,12 +407,22 @@ public class MainMenuActivity extends Activity {
 
         // 5. HUD Row 2: OLED / AOD / Power / NFC
         boolean dcActive = EyeCareHelper.isDcDimmingActive(this);
+        boolean night = EyeCareHelper.isNightLightActive(this);
+        boolean extraDim = EyeCareHelper.isExtraDimActive(this);
+        boolean bf = EyeCareHelper.isBlackFloorActive(this);
+        boolean rgb = EyeCareHelper.isCustomOledRgbActive(this);
         if (tvHudOled != null) {
-            if (dcActive) {
-                tvHudOled.setText("DC Dimming: Вкл ✓");
+            StringBuilder oledParts = new StringBuilder();
+            if (dcActive) oledParts.append("DC ✓");
+            if (night) { if (oledParts.length() > 0) oledParts.append(" • "); oledParts.append("Ночь"); }
+            if (extraDim) { if (oledParts.length() > 0) oledParts.append(" • "); oledParts.append("ExtraDim"); }
+            if (bf) { if (oledParts.length() > 0) oledParts.append(" • "); oledParts.append("Анти-шлейф"); }
+            if (rgb) { if (oledParts.length() > 0) oledParts.append(" • "); oledParts.append("RGB"); }
+            if (oledParts.length() > 0) {
+                tvHudOled.setText("OLED: " + oledParts.toString());
                 tvHudOled.setTextColor(0xFF10B981);
             } else {
-                tvHudOled.setText("DC Dimming: Выкл");
+                tvHudOled.setText("OLED: Сток (DC Выкл)");
                 tvHudOled.setTextColor(0xFF9E9E9E);
             }
         }
@@ -409,15 +442,42 @@ public class MainMenuActivity extends Activity {
             }
         }
 
+        PowerHelper.BatteryInfo hudBatInfo = PowerHelper.getBatteryInfo(this);
         if (tvHudPower != null) {
             boolean bypass = PowerHelper.isBypassChargingActive(this);
             if (bypass) {
-                tvHudPower.setText("Bypass: Вкл ✓");
+                tvHudPower.setText("Bypass: Вкл ✓ • " + hudBatInfo.level + "%");
                 tvHudPower.setTextColor(0xFF10B981);
             } else {
-                tvHudPower.setText("Bypass: Выкл");
+                tvHudPower.setText(String.format(java.util.Locale.US, "АКБ: %d%% • %.1f°C", hudBatInfo.level, hudBatInfo.temperature));
                 tvHudPower.setTextColor(0xFF9E9E9E);
             }
+        }
+
+        // 6. HUD Row 3 instant fields (Audio / Net)
+        SilentScheduleHelper.ScheduleProfile activeSched = SilentScheduleHelper.findActiveProfile(this);
+        int enabledSchedules = 0;
+        for (SilentScheduleHelper.ScheduleProfile sp : SilentScheduleHelper.loadProfiles(this)) {
+            if (sp.enabled) enabledSchedules++;
+        }
+        if (tvHudAudio != null) {
+            if (activeSched != null) {
+                tvHudAudio.setText("Тихий: " + activeSched.name + " ✓");
+                tvHudAudio.setTextColor(0xFFC084FC);
+            } else if (enabledSchedules > 0) {
+                tvHudAudio.setText("Расписания: " + enabledSchedules + " вкл ✓");
+                tvHudAudio.setTextColor(0xFF10B981);
+            } else {
+                boolean safeAudio = AudioHelper.isSafeVolumeBypassed(this);
+                tvHudAudio.setText(safeAudio ? "Звук: Без лимита ✓" : "Звук: Сток (" + AudioHelper.getMediaVolumePercent(this) + "%)");
+                tvHudAudio.setTextColor(safeAudio ? 0xFF10B981 : 0xFF9E9E9E);
+            }
+        }
+
+        boolean netActiveNow = NetworkSpeedHelper.isActiveNow(this);
+        if (tvHudNet != null) {
+            tvHudNet.setText(netActiveNow ? "Сеть-оверлей: Вкл ✓" : "Сеть-оверлей: Выкл");
+            tvHudNet.setTextColor(netActiveNow ? 0xFF10B981 : 0xFF9E9E9E);
         }
 
         // 7. Update Top Privilege Button (fast non-blocking initially, confirmed asynchronously below)
@@ -425,19 +485,19 @@ public class MainMenuActivity extends Activity {
 
         // 8. Update Subtitles in Category List
         if (tvSubDisplay != null) {
-            tvSubDisplay.setText(realSize.x + " × " + realSize.y + " • " + currentDpi + " DPI • " + Math.round(currentFps) + " Гц");
+            tvSubDisplay.setText(String.format(java.util.Locale.US,
+                "%d × %d • %d DPI • %.0f Гц • Шрифт %.2f×",
+                realSize.x, realSize.y, currentDpi, currentFps, fontScale));
         }
 
         if (tvSubEyecare != null) {
-            boolean night = EyeCareHelper.isNightLightActive(this);
-            boolean bf = EyeCareHelper.isBlackFloorActive(this);
-            boolean rgb = EyeCareHelper.isCustomOledRgbActive(this);
             String text = "DC Dimming: " + (dcActive ? "Вкл ✓" : "Выкл");
             if (night) text += " • Ночной: Вкл";
+            if (extraDim) text += " • ExtraDim";
             if (bf) text += " • Анти-шлейф: Вкл";
             if (rgb) text += " • RGB: Кастом";
             tvSubEyecare.setText(text);
-            tvSubEyecare.setTextColor((dcActive || rgb) ? 0xFF10B981 : 0xFF06B6D4);
+            tvSubEyecare.setTextColor((dcActive || rgb || night || extraDim || bf) ? 0xFF10B981 : 0xFF06B6D4);
         }
 
         if (tvSubAod != null) {
@@ -472,7 +532,11 @@ public class MainMenuActivity extends Activity {
         if (tvSubAudio != null) {
             int vol = AudioHelper.getMediaVolumePercent(this);
             boolean safe = AudioHelper.isSafeVolumeBypassed(this);
-            tvSubAudio.setText("Громкость: " + vol + "%" + (safe ? " • Обход лимита ✓" : ""));
+            String audioSub = "Громкость: " + vol + "%";
+            if (safe) audioSub += " • Обход лимита ✓";
+            if (activeSched != null) audioSub += " • Активно: " + activeSched.name;
+            else if (enabledSchedules > 0) audioSub += " • Профилей: " + enabledSchedules;
+            tvSubAudio.setText(audioSub);
         }
 
         // Check Root, Bypass hardware state, NFC, Tweaks & GameDownscale Async (never block UI thread with shell/su)
@@ -483,9 +547,13 @@ public class MainMenuActivity extends Activity {
                 final boolean liveBypass = PowerHelper.refreshLiveBypassStatus(MainMenuActivity.this);
                 final NfcFixHelper.RoutingInfo nfcInfo = NfcFixHelper.getLiveRoutingInfo(MainMenuActivity.this);
                 final boolean hideNavBar = SystemTweaksHelper.isHideNavBarEnabled(MainMenuActivity.this);
+                final boolean clockSec = SystemTweaksHelper.isClockSecondsEnabled(MainMenuActivity.this);
                 final int downscaledCount = GameDownscaleHelper.countDownscaledApps(MainMenuActivity.this);
                 final boolean downscaleReady = GameDownscaleHelper.isDirectBinderAvailable(MainMenuActivity.this)
                     || GameDownscaleHelper.isShellDownscaleAvailable();
+                final int imsCount = ImsTunerHelper.countEnabledSims(MainMenuActivity.this);
+                final boolean imsPriv = isRoot || ShellHelper.isShizukuPermissionGranted();
+                final int desiredTouch = TouchRateHelper.getDesiredMode(MainMenuActivity.this);
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
@@ -493,21 +561,21 @@ public class MainMenuActivity extends Activity {
                         mLastRootAvailable = isRoot;
                         updatePrivilegeButton(isRoot);
 
+                        PowerHelper.BatteryInfo asyncBatInfo = PowerHelper.getBatteryInfo(MainMenuActivity.this);
                         if (tvHudPower != null) {
                             if (liveBypass) {
-                                tvHudPower.setText("Bypass: Вкл ✓");
+                                tvHudPower.setText("Bypass: Вкл ✓ • " + asyncBatInfo.level + "%");
                                 tvHudPower.setTextColor(0xFF10B981);
-                            } else if (isRoot) {
-                                tvHudPower.setText("Bypass: Выкл");
-                                tvHudPower.setTextColor(0xFF9E9E9E);
                             } else {
-                                tvHudPower.setText("Bypass: Нужен Root");
-                                tvHudPower.setTextColor(0xFFF59E0B);
+                                tvHudPower.setText(String.format(java.util.Locale.US,
+                                    "АКБ: %d%% • %.1f°C%s",
+                                    asyncBatInfo.level, asyncBatInfo.temperature,
+                                    isRoot ? "" : " (Bypass: Root)"));
+                                tvHudPower.setTextColor(0xFF9E9E9E);
                             }
                         }
                         if (tvSubPower != null) {
-                            PowerHelper.BatteryInfo bInfo = PowerHelper.getBatteryInfo(MainMenuActivity.this);
-                            String pText = liveBypass ? "Bypass: ВКЛЮЧЕН ⚡" : ("Батарея: " + bInfo.level + "% • " + String.format("%.1f°C", bInfo.temperature));
+                            String pText = liveBypass ? "Bypass: ВКЛЮЧЕН ⚡" : ("Батарея: " + asyncBatInfo.level + "% • " + String.format("%.1f°C", asyncBatInfo.temperature));
                             tvSubPower.setText(pText);
                             tvSubPower.setTextColor(liveBypass ? 0xFF8B5CF6 : 0xFF10B981);
                         }
@@ -542,8 +610,49 @@ public class MainMenuActivity extends Activity {
                                 tvSubGameDownscale.setTextColor(downscaleReady ? 0xFF8B5CF6 : 0xFFF59E0B);
                             }
                         }
+                        if (tvHudGames != null) {
+                            if (downscaledCount > 0) {
+                                tvHudGames.setText("Игры: " + downscaledCount + " прил. ✓");
+                                tvHudGames.setTextColor(0xFF10B981);
+                            } else {
+                                tvHudGames.setText("Игры: Сток");
+                                tvHudGames.setTextColor(0xFF9E9E9E);
+                            }
+                        }
+                        if (tvHudTouch != null) {
+                            if (isRoot && desiredTouch != TouchRateHelper.MODE_STOCK) {
+                                tvHudTouch.setText("Тач: " + TouchRateHelper.getModeLabel(desiredTouch) + " ✓");
+                                tvHudTouch.setTextColor(0xFF10B981);
+                            } else if (isRoot) {
+                                tvHudTouch.setText("Тач: Сток ~130 Гц");
+                                tvHudTouch.setTextColor(0xFF06B6D4);
+                            } else {
+                                tvHudTouch.setText("Тач: Сток (Root для 300+)");
+                                tvHudTouch.setTextColor(0xFFF59E0B);
+                            }
+                        }
+                        if (tvHudIms != null) {
+                            if (imsCount > 0) {
+                                tvHudIms.setText("IMS / VoWiFi: " + imsCount + " SIM ✓");
+                                tvHudIms.setTextColor(0xFF10B981);
+                            } else {
+                                tvHudIms.setText("IMS / VoWiFi: Сток");
+                                tvHudIms.setTextColor(0xFF9E9E9E);
+                            }
+                        }
+                        if (tvHudTweaks != null) {
+                            if (hideNavBar) {
+                                tvHudTweaks.setText("Твики: Панель скрыта ✓");
+                                tvHudTweaks.setTextColor(0xFF10B981);
+                            } else if (clockSec) {
+                                tvHudTweaks.setText("Твики: Секунды в часах ✓");
+                                tvHudTweaks.setTextColor(0xFF06B6D4);
+                            } else {
+                                tvHudTweaks.setText("Твики: Сток");
+                                tvHudTweaks.setTextColor(0xFF9E9E9E);
+                            }
+                        }
                         if (tvSubTouch != null) {
-                            int desiredTouch = TouchRateHelper.getDesiredMode(MainMenuActivity.this);
                             if (isRoot && desiredTouch != TouchRateHelper.MODE_STOCK) {
                                 tvSubTouch.setText("Профиль: " + TouchRateHelper.getModeLabel(desiredTouch) + " ✓");
                                 tvSubTouch.setTextColor(0xFF10B981);
@@ -556,8 +665,6 @@ public class MainMenuActivity extends Activity {
                             }
                         }
                         if (tvSubIms != null) {
-                            int imsCount = ImsTunerHelper.countEnabledSims(MainMenuActivity.this);
-                            boolean imsPriv = isRoot || ShellHelper.isShizukuPermissionGranted();
                             if (imsCount > 0) {
                                 tvSubIms.setText("Патч активен для SIM: " + imsCount + " ✓");
                                 tvSubIms.setTextColor(0xFF10B981);

@@ -342,6 +342,7 @@
                 android:padding="12dp">
 
                 <LinearLayout
+                    android:id="@+id/row_aod_inactivity"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
@@ -361,9 +362,10 @@
                         android:layout_height="wrap_content" />
                 </LinearLayout>
 
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/card_stroke" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
+                <View android:id="@+id/div_aod_wallpaper" android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/card_stroke" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
 
                 <LinearLayout
+                    android:id="@+id/row_aod_wallpaper"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
@@ -383,9 +385,10 @@
                         android:layout_height="wrap_content" />
                 </LinearLayout>
 
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/card_stroke" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
+                <View android:id="@+id/div_aod_doze_notif" android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/card_stroke" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
 
                 <LinearLayout
+                    android:id="@+id/row_aod_doze_notif"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
@@ -405,9 +408,10 @@
                         android:layout_height="wrap_content" />
                 </LinearLayout>
 
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/card_stroke" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
+                <View android:id="@+id/div_aod_tap" android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/card_stroke" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
 
                 <LinearLayout
+                    android:id="@+id/row_aod_tap"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
@@ -427,9 +431,10 @@
                         android:layout_height="wrap_content" />
                 </LinearLayout>
 
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/card_stroke" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
+                <View android:id="@+id/div_aod_double_tap" android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/card_stroke" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
 
                 <LinearLayout
+                    android:id="@+id/row_aod_double_tap"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
@@ -449,9 +454,10 @@
                         android:layout_height="wrap_content" />
                 </LinearLayout>
 
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/card_stroke" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
+                <View android:id="@+id/div_aod_pickup" android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/card_stroke" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
 
                 <LinearLayout
+                    android:id="@+id/row_aod_pickup"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
@@ -470,6 +476,16 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                 </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_aod_firmware_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text=""
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <LinearLayout

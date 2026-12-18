@@ -2,16 +2,16 @@
   <img src="logo.png" width="128" height="128" alt="LenovoMotorolovichY70 Logo">
 </p>
 
-<h1 align="center">LenovoMotorolovichY70 v3.4</h1>
+<h1 align="center">LenovoMotorolovichY70 v3.5</h1>
 
 <p align="center">
   <a href="https://github.com/f1rzen-n"><img src="https://img.shields.io/badge/Author-nik.reneyj%20(@f1rzen--n)-blueviolet.svg" alt="Author"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Version-v3.4-purple.svg" alt="Version"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Version-v3.5-purple.svg" alt="Version"></a>
   <a href="#"><img src="https://img.shields.io/badge/Platform-Android%2012%2B-green.svg" alt="Platform"></a>
   <a href="#"><img src="https://img.shields.io/badge/Device-Lenovo%20Legion%20Y70%20%7C%20Moto%20Edge%2070%20Max-blue.svg" alt="Device"></a>
   <a href="#"><img src="https://img.shields.io/badge/SoC-Snapdragon%208%2B%20Gen%201-orange.svg" alt="SoC"></a>
   <a href="#"><img src="https://img.shields.io/badge/Access-Shizuku%20(No%20Root)%20%7C%20Root-red.svg" alt="Access"></a>
-  <a href="#"><img src="https://img.shields.io/badge/APK%20Size-~1060%20KB-brightgreen.svg" alt="APK Size"></a>
+  <a href="#"><img src="https://img.shields.io/badge/APK%20Size-~1068%20KB-brightgreen.svg" alt="APK Size"></a>
   <a href="#"><img src="https://img.shields.io/badge/Telemetry-None%20%2F%20No%20Ads-success.svg" alt="Telemetry"></a>
   <a href="https://4pda.to/forum/index.php?showtopic=1121132"><img src="https://img.shields.io/badge/Forum-4PDA-blue.svg" alt="4PDA"></a>
 </p>
@@ -25,6 +25,9 @@
 
 ## Возможности
 
+### 0. Живая «Сводка системы»
+* Отображает на главном экране применённые параметры всех модулей: разрешение, `DPI`, `font_scale`, герцовку, Shizuku/Root и плитки, режимы защиты OLED (`DC`, `Ночь`, `ExtraDim`, `Анти-шлейф`, `RGB`), заряд/температуру АКБ + Bypass, AOD, NFC, громкость и расписание тихого режима, оверлей сети, тач, игровой Downscale, SIM с IMS/VoWiFi и твики SystemUI.
+
 ### 1. Дисплей, шрифт и DPI
 * **Разрешение:** переключение между QHD+ (1440p), FHD+ (1080p) и HD+ (720p).
 * **Тонкий масштаб шрифта и UI:** плавная настройка `font_scale` (`0.70×–1.50×`, шаг `0.01×`) и текущего `DPI` (шаг `1 DPI`) без Root.
@@ -34,7 +37,7 @@
 * **Плитки шторки:** динамические тайлы переключения герцовки и разрешения из быстрых настроек.
 
 ### 2. Умное затухание Always On Display
-* Главный тумблер полного отключения AOD (`doze_always_on`) и 6 системных AOD-переключателей без Root.
+* Главный тумблер полного отключения AOD (`doze_always_on`) и адаптивные системные AOD-переключатели без Root (с автодетекцией поддержки в `framework-res` / `SystemUI` / датчиках прошивки и прямыми переходами в настройки AOD и экрана блокировки Moto).
 * Настраиваемый таймер гашения AOD (5с / 10с / 15с / 30с / 60с) и сохранение AOD на зарядке.
 
 ### 3. Экран, защита глаз и калибровка OLED RGB
@@ -87,7 +90,7 @@
 python build_apk.py
 ```
 
-Готовый файл: `LenovoMotorolovichY70_v3.4.apk`.
+Готовый файл: `LenovoMotorolovichY70_v3.5.apk`.
 
 ---
 

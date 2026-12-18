@@ -35,6 +35,7 @@ public class AodActivity extends Activity {
     private Switch swAodTap;
     private Switch swAodDoubleTap;
     private Switch swAodPickup;
+    private TextView tvAodFirmwareNote;
     private Button btnOpenMotoAod;
     private Button btnOpenMotoLockscreen;
 
@@ -60,6 +61,35 @@ public class AodActivity extends Activity {
     protected void onResume() {
         super.onResume();
         updateUI();
+        refreshSecureStatesAsync();
+    }
+
+    private void refreshSecureStatesAsync() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final boolean changed = AodTimeoutHelper.syncSecureBoolsFromSystem(
+                    AodActivity.this,
+                    AodTimeoutHelper.SECURE_DOZE_ALWAYS_ON,
+                    AodTimeoutHelper.SECURE_INACTIVITY_DETECTION,
+                    AodTimeoutHelper.SECURE_AOD_WALLPAPER,
+                    AodTimeoutHelper.SECURE_DOZE_ENABLED,
+                    AodTimeoutHelper.SECURE_TAP_GESTURE,
+                    AodTimeoutHelper.SECURE_DOUBLE_TAP,
+                    AodTimeoutHelper.SECURE_PICK_UP
+                );
+                if (changed) {
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (!isFinishing() && !isDestroyed()) {
+                                updateUI();
+                            }
+                        }
+                    });
+                }
+            }
+        }).start();
     }
 
     private boolean hasSecureAccess() {
@@ -88,8 +118,10 @@ public class AodActivity extends Activity {
         swAodTap = findViewById(R.id.sw_aod_tap);
         swAodDoubleTap = findViewById(R.id.sw_aod_double_tap);
         swAodPickup = findViewById(R.id.sw_aod_pickup);
+        tvAodFirmwareNote = findViewById(R.id.tv_aod_firmware_note);
         btnOpenMotoAod = findViewById(R.id.btn_open_moto_aod);
         btnOpenMotoLockscreen = findViewById(R.id.btn_open_moto_lockscreen);
+        applyFirmwareSupportVisibility();
 
         if (swAodMaster != null) {
             swAodMaster.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
@@ -302,14 +334,76 @@ public class AodActivity extends Activity {
                 swAodKeepCharging.setChecked(AodTimeoutHelper.isKeepOnWhileCharging(this));
             }
 
-            if (swAodInactivity != null) swAodInactivity.setChecked(AodTimeoutHelper.getSecureBool(this, AodTimeoutHelper.SECURE_INACTIVITY_DETECTION, false));
-            if (swAodWallpaper != null) swAodWallpaper.setChecked(AodTimeoutHelper.getSecureBool(this, AodTimeoutHelper.SECURE_AOD_WALLPAPER, false));
-            if (swAodDozeNotif != null) swAodDozeNotif.setChecked(AodTimeoutHelper.getSecureBool(this, AodTimeoutHelper.SECURE_DOZE_ENABLED, false));
-            if (swAodTap != null) swAodTap.setChecked(AodTimeoutHelper.getSecureBool(this, AodTimeoutHelper.SECURE_TAP_GESTURE, false));
-            if (swAodDoubleTap != null) swAodDoubleTap.setChecked(AodTimeoutHelper.getSecureBool(this, AodTimeoutHelper.SECURE_DOUBLE_TAP, false));
-            if (swAodPickup != null) swAodPickup.setChecked(AodTimeoutHelper.getSecureBool(this, AodTimeoutHelper.SECURE_PICK_UP, false));
+            if (swAodInactivity != null) swAodInactivity.setChecked(AodTimeoutHelper.getSecureBoolFast(this, AodTimeoutHelper.SECURE_INACTIVITY_DETECTION, false));
+            if (swAodWallpaper != null) swAodWallpaper.setChecked(AodTimeoutHelper.getSecureBoolFast(this, AodTimeoutHelper.SECURE_AOD_WALLPAPER, false));
+            if (swAodDozeNotif != null) swAodDozeNotif.setChecked(AodTimeoutHelper.getSecureBoolFast(this, AodTimeoutHelper.SECURE_DOZE_ENABLED, false));
+            if (swAodTap != null) swAodTap.setChecked(AodTimeoutHelper.getSecureBoolFast(this, AodTimeoutHelper.SECURE_TAP_GESTURE, false));
+            if (swAodDoubleTap != null) swAodDoubleTap.setChecked(AodTimeoutHelper.getSecureBoolFast(this, AodTimeoutHelper.SECURE_DOUBLE_TAP, false));
+            if (swAodPickup != null) swAodPickup.setChecked(AodTimeoutHelper.getSecureBoolFast(this, AodTimeoutHelper.SECURE_PICK_UP, false));
         } finally {
             mUpdatingUI = false;
+        }
+    }
+
+    private void applyFirmwareSupportVisibility() {
+        View[] rows = new View[] {
+            findViewById(R.id.row_aod_inactivity),
+            findViewById(R.id.row_aod_wallpaper),
+            findViewById(R.id.row_aod_doze_notif),
+            findViewById(R.id.row_aod_tap),
+            findViewById(R.id.row_aod_double_tap),
+            findViewById(R.id.row_aod_pickup)
+        };
+        View[] leadingDivs = new View[] {
+            null,
+            findViewById(R.id.div_aod_wallpaper),
+            findViewById(R.id.div_aod_doze_notif),
+            findViewById(R.id.div_aod_tap),
+            findViewById(R.id.div_aod_double_tap),
+            findViewById(R.id.div_aod_pickup)
+        };
+        boolean[] supported = new boolean[] {
+            AodTimeoutHelper.isAodInactivitySupported(),
+            AodTimeoutHelper.isAodWallpaperSupported(this),
+            AodTimeoutHelper.isDozeNotifSupported(),
+            AodTimeoutHelper.isDozeTapSupported(),
+            AodTimeoutHelper.isDozeDoubleTapSupported(),
+            AodTimeoutHelper.isDozePickupSupported(this)
+        };
+        String[] labels = new String[] {
+            "карман",
+            "обои AOD",
+            "уведомления Doze",
+            "одиночный тап",
+            "двойной тап",
+            "поднятие смартфона"
+        };
+
+        StringBuilder hiddenList = new StringBuilder();
+        boolean anyPrevVisible = false;
+        for (int i = 0; i < rows.length; i++) {
+            boolean ok = supported[i];
+            if (rows[i] != null) {
+                rows[i].setVisibility(ok ? View.VISIBLE : View.GONE);
+            }
+            if (leadingDivs[i] != null) {
+                leadingDivs[i].setVisibility(ok && anyPrevVisible ? View.VISIBLE : View.GONE);
+            }
+            if (ok) {
+                anyPrevVisible = true;
+            } else {
+                if (hiddenList.length() > 0) hiddenList.append(", ");
+                hiddenList.append(labels[i]);
+            }
+        }
+
+        if (tvAodFirmwareNote != null) {
+            if (hiddenList.length() > 0) {
+                tvAodFirmwareNote.setText("Скрыты AOSP-пункты, отключённые прошивкой Moto (используются фирменные датчики / требуется Root RRO): " + hiddenList.toString() + ". Жесты настраиваются в «Экран блокировки Moto».");
+                tvAodFirmwareNote.setVisibility(View.VISIBLE);
+            } else {
+                tvAodFirmwareNote.setVisibility(View.GONE);
+            }
         }
     }
 
