@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="8dp"
-    android:background="#151921"
+    android:background="@color/chip_bg"
     android:clickable="true"
     android:focusable="true"
     android:gravity="center_vertical"
@@ -21,7 +21,7 @@
             android:id="@+id/tv_sp_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Ночь"
+            android:text="@string/ui_item_silent_profile_1"
             android:textColor="@color/text_primary"
             android:textSize="14sp"
             android:textStyle="bold" />
@@ -31,7 +31,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="23:00 – 07:00 • Ежедневно • Без звука"
+            android:text="@string/ui_item_silent_profile_2"
             android:textColor="@color/accent_cyan"
             android:textSize="11sp" />
 
@@ -40,9 +40,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="Нажмите на карточку, чтобы настроить"
+            android:text="@string/ui_item_silent_profile_3"
             android:textColor="@color/text_muted"
-            android:textSize="10sp" />
+            android:textSize="11sp" />
     </LinearLayout>
 
     <Switch

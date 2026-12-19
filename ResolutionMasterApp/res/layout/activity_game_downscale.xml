@@ -21,11 +21,11 @@
         <Button
             android:id="@+id/btn_back"
             android:layout_width="wrap_content"
-            android:layout_height="38dp"
+            android:layout_height="48dp"
             android:background="@drawable/btn_chip"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
-            android:text="← Назад"
+            android:text="@string/ui_activity_game_downscale_1"
             android:textAllCaps="false"
             android:textColor="@color/accent_blue"
             android:textSize="13sp"
@@ -35,7 +35,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Игровой Downscale"
+            android:text="@string/ui_activity_game_downscale_2"
             android:textColor="@color/text_primary"
             android:textSize="16sp"
             android:textStyle="bold"
@@ -44,11 +44,11 @@
         <Button
             android:id="@+id/btn_reset_all_downscale"
             android:layout_width="wrap_content"
-            android:layout_height="38dp"
+            android:layout_height="48dp"
             android:background="@drawable/btn_chip"
             android:paddingStart="10dp"
             android:paddingEnd="10dp"
-            android:text="Сброс 100%"
+            android:text="@string/ui_activity_game_downscale_3"
             android:textAllCaps="false"
             android:textColor="@color/accent_yellow"
             android:textSize="12sp"
@@ -70,7 +70,7 @@
             android:id="@+id/tv_downscale_service_status"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Сервис moto_perf: Проверка..."
+            android:text="@string/ui_activity_game_downscale_4"
             android:textColor="@color/accent_purple"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -79,7 +79,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
-            android:text="Снижает внутреннее разрешение рендера для отдельных игр/приложений (30%–90%), не меняя 1440p системы. После смены масштаба игру нужно перезапустить."
+            android:text="@string/ui_activity_game_downscale_5"
             android:textColor="@color/text_secondary"
             android:textSize="11sp" />
 
@@ -89,7 +89,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:checked="true"
-            android:text="Останавливать приложение сразу (нужен Shizuku/Root)"
+            android:text="@string/ui_activity_game_downscale_6"
             android:textColor="@color/text_primary"
             android:textSize="11sp" />
     </LinearLayout>
@@ -103,7 +103,7 @@
         android:layout_marginEnd="16dp"
         android:layout_marginTop="10dp"
         android:background="@drawable/input_search_bg"
-        android:hint="🔍 Поиск игры или пакета..."
+        android:hint="@string/ui_activity_game_downscale_7"
         android:textColor="@color/text_primary"
         android:textColorHint="@color/text_muted"
         android:textSize="13sp"
@@ -122,10 +122,10 @@
         <Button
             android:id="@+id/btn_filter_games"
             android:layout_width="0dp"
-            android:layout_height="34dp"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:background="@drawable/btn_primary"
-            android:text="🎮 Игры и изменённые"
+            android:text="@string/ui_activity_game_downscale_8"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
             android:textSize="12sp"
@@ -135,10 +135,10 @@
         <Button
             android:id="@+id/btn_filter_all_user"
             android:layout_width="0dp"
-            android:layout_height="34dp"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:background="@drawable/btn_chip"
-            android:text="📱 Все пользовательские"
+            android:text="@string/ui_activity_game_downscale_9"
             android:textAllCaps="false"
             android:textColor="@color/text_secondary"
             android:textSize="12sp" />

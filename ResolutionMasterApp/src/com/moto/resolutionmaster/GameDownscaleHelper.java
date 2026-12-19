@@ -242,6 +242,7 @@ public class GameDownscaleHelper {
         }
         int targetIdx = getRatioIndex(rawRatio);
         float target = SUPPORTED_RATIOS[targetIdx];
+        float previousRatio = getAppDownscale(context, packageName);
 
         // 1. Direct Binder path when no shell backend is active
         IBinder binder = getMotoPerfBinder(context);
@@ -268,6 +269,7 @@ public class GameDownscaleHelper {
             float actual = getAppDownscale(context, packageName);
             if (Math.abs(actual - target) < 0.02f) {
                 if (forceStopAfter) forceStopIfPermitted(context, packageName);
+                HistoryHelper.recordGameScale(context, packageName, previousRatio);
                 return new ApplyResult(true, actual, "moto_perf Binder",
                     String.format(Locale.US, "Применено: %.0f%% (moto_perf Binder)", actual * 100f));
             }
@@ -300,6 +302,7 @@ public class GameDownscaleHelper {
         float actual = getAppDownscale(context, packageName);
         if (Math.abs(actual - target) < 0.02f) {
             if (forceStopAfter) forceStopIfPermitted(context, packageName);
+            HistoryHelper.recordGameScale(context, packageName, previousRatio);
             return new ApplyResult(true, actual, "am compat (Shizuku)",
                 String.format(Locale.US, "Применено: %.0f%% (am compat)", actual * 100f));
         }

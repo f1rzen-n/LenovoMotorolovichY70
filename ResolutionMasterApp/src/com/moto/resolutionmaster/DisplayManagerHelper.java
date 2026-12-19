@@ -73,6 +73,16 @@ public class DisplayManagerHelper {
     }
 
     public static boolean setResolution(Context context, int width, int height, int density) {
+        android.graphics.Point previous = getCurrentResolution(context);
+        int previousDensity = getCurrentDensity(context);
+        float previousRefresh = getConfiguredRefreshRate(context);
+        float previousFont = getFontScale(context);
+        boolean success = setResolutionInternal(context, width, height, density);
+        if (success) HistoryHelper.recordDisplay(context, previous.x, previous.y, previousDensity, previousRefresh, previousFont);
+        return success;
+    }
+
+    private static boolean setResolutionInternal(Context context, int width, int height, int density) {
         bypassHiddenApi(context);
 
         // 1. Native WindowManager reflection (Direct in-app, requires only WRITE_SECURE_SETTINGS)
@@ -103,6 +113,16 @@ public class DisplayManagerHelper {
     }
 
     public static boolean setCurrentDensity(Context context, int density) {
+        android.graphics.Point previous = getCurrentResolution(context);
+        int previousDensity = getCurrentDensity(context);
+        float previousRefresh = getConfiguredRefreshRate(context);
+        float previousFont = getFontScale(context);
+        boolean success = setCurrentDensityInternal(context, density);
+        if (success) HistoryHelper.recordDisplay(context, previous.x, previous.y, previousDensity, previousRefresh, previousFont);
+        return success;
+    }
+
+    private static boolean setCurrentDensityInternal(Context context, int density) {
         bypassHiddenApi(context);
         int clamped = Math.max(240, Math.min(600, density));
         try {
@@ -144,6 +164,10 @@ public class DisplayManagerHelper {
     }
 
     public static boolean setFontScale(Context context, float scale) {
+        android.graphics.Point previous = getCurrentResolution(context);
+        int previousDensity = getCurrentDensity(context);
+        float previousRefresh = getConfiguredRefreshRate(context);
+        float previousFont = getFontScale(context);
         bypassHiddenApi(context);
         float clamped = Math.round(Math.max(0.70f, Math.min(1.50f, scale)) * 100f) / 100f;
         String valStr = String.format(java.util.Locale.US, "%.2f", clamped);
@@ -176,6 +200,7 @@ public class DisplayManagerHelper {
         if (!success) {
             success = ShellHelper.runCommand(context, "settings put system font_scale " + valStr);
         }
+        if (success) HistoryHelper.recordDisplay(context, previous.x, previous.y, previousDensity, previousRefresh, previousFont);
         return success;
     }
 
@@ -225,6 +250,10 @@ public class DisplayManagerHelper {
     }
 
     public static boolean setRefreshRate(Context context, float rate) {
+        android.graphics.Point previous = getCurrentResolution(context);
+        int previousDensity = getCurrentDensity(context);
+        float previousRefresh = getConfiguredRefreshRate(context);
+        float previousFont = getFontScale(context);
         bypassHiddenApi(context);
         android.util.Log.d("ResolutionMaster", "setRefreshRate requested: " + rate);
         boolean success = false;
@@ -292,6 +321,7 @@ public class DisplayManagerHelper {
             android.util.Log.w("ResolutionMaster", "Shell fallback failed: " + t.getMessage());
         }
 
+        if (success) HistoryHelper.recordDisplay(context, previous.x, previous.y, previousDensity, previousRefresh, previousFont);
         return success;
     }
 

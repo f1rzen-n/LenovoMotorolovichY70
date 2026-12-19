@@ -25,10 +25,10 @@
             <Button
                 android:id="@+id/btn_back"
                 android:layout_width="wrap_content"
-                android:layout_height="42dp"
+                android:layout_height="48dp"
                 android:minWidth="90dp"
                 android:background="@drawable/btn_chip"
-                android:text="← Назад"
+                android:text="@string/ui_activity_temp_root_1"
                 android:textAllCaps="false"
                 android:textColor="@color/accent_blue"
                 android:textSize="13sp"
@@ -56,7 +56,7 @@
                 android:id="@+id/tv_temp_root_status"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Проверка системы..."
+                android:text="@string/ui_activity_temp_root_2"
                 android:textColor="@color/accent_cyan"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -66,7 +66,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Root-функции заблокированы до подтверждения uid=0."
+                android:text="@string/ui_activity_temp_root_3"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp"
                 android:textIsSelectable="true" />
@@ -82,7 +82,7 @@
                 android:id="@+id/tv_temp_root_firmware"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Прошивка: —"
+                android:text="@string/ui_activity_temp_root_4"
                 android:textColor="@color/text_primary"
                 android:textSize="12sp"
                 android:textIsSelectable="true" />
@@ -102,7 +102,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
-                android:text="Профиль: проверка..."
+                android:text="@string/ui_activity_temp_root_5"
                 android:textColor="@color/accent_yellow"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -112,18 +112,28 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
-                android:text="Shark: проверка..."
+                android:text="@string/ui_activity_temp_root_6"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tv_temp_root_certificate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:text="@string/ui_activity_temp_root_7"
+                android:textColor="@color/text_muted"
+                android:textSize="11sp"
+                android:textIsSelectable="true" />
 
             <Button
                 android:id="@+id/btn_temp_root_action"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="46dp"
+                android:minHeight="48dp"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/btn_primary"
-                android:text="Проверка совместимости..."
+                android:text="@string/ui_activity_temp_root_8"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="13sp"
@@ -138,11 +148,11 @@
                 <Button
                     android:id="@+id/btn_temp_root_check"
                     android:layout_width="0dp"
-                    android:layout_height="42dp"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
                     android:layout_marginEnd="4dp"
                     android:background="@drawable/btn_green"
-                    android:text="Проверить su"
+                    android:text="@string/ui_activity_temp_root_9"
                     android:textAllCaps="false"
                     android:textColor="#FFFFFF"
                     android:textSize="12sp"
@@ -151,11 +161,11 @@
                 <Button
                     android:id="@+id/btn_temp_root_provider_page"
                     android:layout_width="0dp"
-                    android:layout_height="42dp"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
                     android:layout_marginStart="4dp"
                     android:background="@drawable/btn_chip"
-                    android:text="Страница Shark"
+                    android:text="@string/ui_activity_temp_root_10"
                     android:textAllCaps="false"
                     android:textColor="@color/text_primary"
                     android:textSize="12sp" />
@@ -173,7 +183,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Root-функции LenovoMotorolovichY70"
+                android:text="@string/ui_activity_temp_root_11"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -182,7 +192,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Кнопки открываются только после фактического ответа su с uid=0. Остальные Root-функции главного меню используют тот же ShellHelper."
+                android:text="@string/ui_activity_temp_root_12"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp" />
 
@@ -195,13 +205,13 @@
                 <Button
                     android:id="@+id/btn_temp_root_power"
                     android:layout_width="0dp"
-                    android:layout_height="44dp"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
                     android:layout_marginEnd="4dp"
                     android:background="@drawable/btn_green"
                     android:enabled="false"
                     android:alpha="0.40"
-                    android:text="Питание / Bypass"
+                    android:text="@string/ui_activity_temp_root_13"
                     android:textAllCaps="false"
                     android:textColor="#FFFFFF"
                     android:textSize="12sp" />
@@ -209,13 +219,13 @@
                 <Button
                     android:id="@+id/btn_temp_root_touch"
                     android:layout_width="0dp"
-                    android:layout_height="44dp"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
                     android:layout_marginStart="4dp"
                     android:background="@drawable/btn_purple"
                     android:enabled="false"
                     android:alpha="0.40"
-                    android:text="Тач 300+ Гц"
+                    android:text="@string/ui_activity_temp_root_14"
                     android:textAllCaps="false"
                     android:textColor="#FFFFFF"
                     android:textSize="12sp" />
@@ -233,7 +243,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Ограничения и безопасность"
+                android:text="@string/ui_activity_temp_root_15"
                 android:textColor="@color/accent_yellow"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -242,7 +252,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Основной APK не содержит эксплойт. Shark использует CVE-2026-98260; возможны kernel panic и перезагрузка. Root временный и исчезает после перезагрузки. Работа банковских приложений и Play Integrity не гарантируется."
+                android:text="@string/ui_activity_temp_root_16"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp"
                 android:lineSpacingExtra="2dp" />
@@ -251,9 +261,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Поддерживаемые Motorola kernel:\n• 6.12.58-android16-6-gb0a9599c6c01-ab14987696-4k\n• 6.12.58-android16-6-g09eda8c8505a-ab15950084-4k"
+                android:text="@string/ui_activity_temp_root_17"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp"
+                android:textSize="11sp"
                 android:textIsSelectable="true" />
         </LinearLayout>
 
@@ -268,7 +278,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Журнал выполнения"
+                android:text="@string/ui_activity_temp_root_18"
                 android:textColor="@color/text_primary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -278,20 +288,20 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:fontFamily="monospace"
                 android:padding="10dp"
                 android:textColor="@color/text_secondary"
-                android:textSize="10sp"
+                android:textSize="11sp"
                 android:textIsSelectable="true" />
 
             <Button
                 android:id="@+id/btn_temp_root_copy_log"
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
+                android:layout_height="48dp"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/btn_chip"
-                android:text="Копировать журнал"
+                android:text="@string/ui_activity_temp_root_19"
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
                 android:textSize="12sp" />

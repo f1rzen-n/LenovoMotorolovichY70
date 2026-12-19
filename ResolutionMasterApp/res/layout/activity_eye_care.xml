@@ -25,10 +25,10 @@
             <Button
                 android:id="@+id/btn_back"
                 android:layout_width="wrap_content"
-                android:layout_height="42dp"
+                android:layout_height="48dp"
                 android:minWidth="90dp"
                 android:background="@drawable/btn_chip"
-                android:text="← Назад"
+                android:text="@string/ui_activity_eye_care_1"
                 android:textColor="@color/accent_blue"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -39,7 +39,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Защита зрения"
+                android:text="@string/ui_activity_eye_care_2"
                 android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold"
@@ -71,7 +71,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Защита глаз и экран (OLED)"
+                    android:text="@string/ui_activity_eye_care_3"
                     android:textColor="@color/text_primary"
                     android:textSize="17sp"
                     android:textStyle="bold" />
@@ -84,7 +84,7 @@
                     android:paddingEnd="8dp"
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
-                    android:text="DC Dimming • ШИМ"
+                    android:text="@string/ui_activity_eye_care_4"
                     android:textColor="@color/accent_blue"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -94,7 +94,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="• Аппаратный DC Dimming (Анти-ШИМ): устраняет мерцание OLED-матрицы на низкой яркости, снижает нагрузку на зрение\n• Ночной режим: фильтрация синего спектра для комфорта в темноте\n• Экстра-затемнение: снижение яркости ниже системного порога"
+                android:text="@string/ui_activity_eye_care_5"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp"
                 android:lineSpacingExtra="3dp" />
@@ -104,7 +104,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:orientation="vertical"
                 android:padding="12dp">
 
@@ -122,7 +122,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="👁️ DC Dimming (Анти-ШИМ)"
+                            android:text="@string/ui_activity_eye_care_6"
                             android:textColor="@color/text_primary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -130,7 +130,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="🔒 Для аппаратного узла панели /sys/.../panelDC требуется Root"
+                            android:text="@string/ui_activity_eye_care_7"
                             android:textColor="@color/accent_yellow"
                             android:textSize="11sp" />
                     </LinearLayout>
@@ -157,7 +157,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="🌙 Ночной режим (фильтр синего)"
+                            android:text="@string/ui_activity_eye_care_8"
                             android:textColor="@color/text_primary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -165,7 +165,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="Без Root (Shizuku / WRITE_SECURE_SETTINGS)"
+                            android:text="@string/ui_activity_eye_care_9"
                             android:textColor="@color/accent_green"
                             android:textSize="11sp" />
                     </LinearLayout>
@@ -192,7 +192,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="🌑 Экстра-затемнение (Extra Dim)"
+                            android:text="@string/ui_activity_eye_care_10"
                             android:textColor="@color/text_primary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -200,7 +200,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="Без Root • Снижение яркости ниже минимума"
+                            android:text="@string/ui_activity_eye_care_11"
                             android:textColor="@color/accent_green"
                             android:textSize="11sp" />
                     </LinearLayout>
@@ -217,7 +217,7 @@
                 android:id="@+id/btn_toggle_smearing_menu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="44dp"
+                android:minHeight="48dp"
                 android:gravity="center"
                 android:paddingStart="10dp"
                 android:paddingEnd="10dp"
@@ -225,7 +225,7 @@
                 android:paddingBottom="8dp"
                 android:layout_marginTop="10dp"
                 android:background="@drawable/btn_chip"
-                android:text="🌑 Анти-шлейф чёрного (Anti-Black Smearing)  ▼"
+                android:text="@string/ui_activity_eye_care_12"
                 android:textAllCaps="false"
                 android:textColor="@color/accent_purple"
                 android:textSize="12sp"
@@ -237,7 +237,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:orientation="vertical"
                 android:padding="12dp"
                 android:visibility="gone">
@@ -253,7 +253,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="1. Подъём уровня чёрного (Black Floor)"
+                        android:text="@string/ui_activity_eye_care_13"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -262,7 +262,7 @@
                         android:id="@+id/tv_black_floor_val"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Выкл (#000000)"
+                        android:text="@string/ui_activity_eye_care_14"
                         android:textColor="@color/accent_purple"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -272,7 +272,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Смещение чёрного #000000 → #030303–#060606 через SurfaceFlinger (ColorMatrix с Root или HWC-слой без Root). Пиксели OLED остаются предзаряженными — шлейф текста исчезает.\n⚠️ Без Root HWC-оверлей может блокировать касания в окнах аккаунта Google Play и банков (защита Android 12+ от наложений). В таких окнах жмите «⏸ Пауза» в шторке или используйте связку «Яркость 30% + Extra Dim» (работает без оверлея)."
+                    android:text="@string/ui_activity_eye_care_15"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:lineSpacingExtra="2dp" />
@@ -295,7 +295,7 @@
                         android:id="@+id/btn_bf_low"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:minHeight="30dp"
+                        android:minHeight="48dp"
                         android:gravity="center"
                         android:paddingStart="6dp"
                         android:paddingEnd="6dp"
@@ -306,14 +306,14 @@
                         android:text="#030303 (+1.2%)"
                         android:textAllCaps="false"
                         android:textColor="@color/text_secondary"
-                        android:textSize="10sp"
+                        android:textSize="11sp"
                         android:layout_marginEnd="4dp" />
 
                     <Button
                         android:id="@+id/btn_bf_med"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:minHeight="30dp"
+                        android:minHeight="48dp"
                         android:gravity="center"
                         android:paddingStart="6dp"
                         android:paddingEnd="6dp"
@@ -324,14 +324,14 @@
                         android:text="#040404 (+1.6%)"
                         android:textAllCaps="false"
                         android:textColor="@color/accent_purple"
-                        android:textSize="10sp"
+                        android:textSize="11sp"
                         android:layout_marginEnd="4dp" />
 
                     <Button
                         android:id="@+id/btn_bf_high"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:minHeight="30dp"
+                        android:minHeight="48dp"
                         android:gravity="center"
                         android:paddingStart="6dp"
                         android:paddingEnd="6dp"
@@ -342,14 +342,14 @@
                         android:text="#060606 (+2.4%)"
                         android:textAllCaps="false"
                         android:textColor="@color/text_secondary"
-                        android:textSize="10sp" />
+                        android:textSize="11sp" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="#0F1115"
+                    android:background="@color/bg_dark"
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
                     android:padding="10dp">
@@ -358,7 +358,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="✨ Подъём уровня чёрного (#040404)"
+                        android:text="@string/ui_activity_eye_care_16"
                         android:textColor="@color/text_primary"
                         android:textSize="12sp"
                         android:textStyle="bold"
@@ -382,7 +382,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="2. Связка «Яркость матрицы 25–35% + Extra Dim»"
+                    android:text="@string/ui_activity_eye_care_17"
                     android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -391,7 +391,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Держит аппаратное напряжение OLED выше (без смазывания), а итоговую яркость мягко гасит вниз через Extra Dim."
+                    android:text="@string/ui_activity_eye_care_18"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:lineSpacingExtra="2dp" />
@@ -400,7 +400,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="#0F1115"
+                    android:background="@color/bg_dark"
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
                     android:padding="10dp">
@@ -408,7 +408,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="💡 Связка «Яркость 30% + Extra Dim» (Без Root)"
+                        android:text="@string/ui_activity_eye_care_19"
                         android:textColor="@color/text_primary"
                         android:textSize="12sp"
                         android:textStyle="bold"
@@ -430,7 +430,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Интенсивность Extra Dim:"
+                        android:text="@string/ui_activity_eye_care_20"
                         android:textColor="@color/text_muted"
                         android:textSize="11sp" />
 
@@ -462,7 +462,7 @@
                         android:id="@+id/btn_bright_25"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:minHeight="30dp"
+                        android:minHeight="48dp"
                         android:gravity="center"
                         android:paddingStart="6dp"
                         android:paddingEnd="6dp"
@@ -470,17 +470,17 @@
                         android:paddingBottom="4dp"
                         android:layout_weight="1"
                         android:background="@drawable/btn_chip"
-                        android:text="☀️ Яркость 25%"
+                        android:text="@string/ui_activity_eye_care_21"
                         android:textAllCaps="false"
                         android:textColor="@color/text_secondary"
-                        android:textSize="10sp"
+                        android:textSize="11sp"
                         android:layout_marginEnd="4dp" />
 
                     <Button
                         android:id="@+id/btn_bright_30"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:minHeight="30dp"
+                        android:minHeight="48dp"
                         android:gravity="center"
                         android:paddingStart="6dp"
                         android:paddingEnd="6dp"
@@ -488,17 +488,17 @@
                         android:paddingBottom="4dp"
                         android:layout_weight="1"
                         android:background="@drawable/btn_chip"
-                        android:text="☀️ Яркость 30%"
+                        android:text="@string/ui_activity_eye_care_22"
                         android:textAllCaps="false"
                         android:textColor="@color/accent_blue"
-                        android:textSize="10sp"
+                        android:textSize="11sp"
                         android:layout_marginEnd="4dp" />
 
                     <Button
                         android:id="@+id/btn_bright_35"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:minHeight="30dp"
+                        android:minHeight="48dp"
                         android:gravity="center"
                         android:paddingStart="6dp"
                         android:paddingEnd="6dp"
@@ -506,10 +506,10 @@
                         android:paddingBottom="4dp"
                         android:layout_weight="1"
                         android:background="@drawable/btn_chip"
-                        android:text="☀️ Яркость 35%"
+                        android:text="@string/ui_activity_eye_care_23"
                         android:textAllCaps="false"
                         android:textColor="@color/text_secondary"
-                        android:textSize="10sp" />
+                        android:textSize="11sp" />
                 </LinearLayout>
 
                 <!-- Divider -->
@@ -524,7 +524,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="3. Фиксация 120 / 144 Гц + DC Dimming"
+                    android:text="@string/ui_activity_eye_care_24"
                     android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -533,7 +533,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="На 120/144 Гц и при переключении DC Dimming драйвер панели меняет гамма-таблицы — подберите режим с минимальным шлейфом."
+                    android:text="@string/ui_activity_eye_care_25"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:lineSpacingExtra="2dp" />
@@ -548,7 +548,7 @@
                         android:id="@+id/btn_smearing_120hz"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:minHeight="36dp"
+                        android:minHeight="48dp"
                         android:gravity="center"
                         android:paddingStart="10dp"
                         android:paddingEnd="10dp"
@@ -556,7 +556,7 @@
                         android:paddingBottom="8dp"
                         android:layout_weight="1"
                         android:background="@drawable/btn_chip"
-                        android:text="120 Гц"
+                        android:text="@string/ui_activity_eye_care_26"
                         android:textAllCaps="false"
                         android:textColor="@color/text_primary"
                         android:textSize="11sp"
@@ -567,7 +567,7 @@
                         android:id="@+id/btn_smearing_144hz"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:minHeight="36dp"
+                        android:minHeight="48dp"
                         android:gravity="center"
                         android:paddingStart="10dp"
                         android:paddingEnd="10dp"
@@ -575,7 +575,7 @@
                         android:paddingBottom="8dp"
                         android:layout_weight="1"
                         android:background="@drawable/btn_chip"
-                        android:text="144 Гц"
+                        android:text="@string/ui_activity_eye_care_27"
                         android:textAllCaps="false"
                         android:textColor="@color/text_primary"
                         android:textSize="11sp"
@@ -586,7 +586,7 @@
                         android:id="@+id/btn_smearing_dc"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:minHeight="36dp"
+                        android:minHeight="48dp"
                         android:gravity="center"
                         android:paddingStart="10dp"
                         android:paddingEnd="10dp"
@@ -594,7 +594,7 @@
                         android:paddingBottom="8dp"
                         android:layout_weight="1.3"
                         android:background="@drawable/btn_chip"
-                        android:text="DC Dim: Выкл"
+                        android:text="@string/ui_activity_eye_care_28"
                         android:textAllCaps="false"
                         android:textColor="@color/text_primary"
                         android:textSize="11sp"
@@ -623,7 +623,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Аппаратная калибровка OLED (RGB)"
+                    android:text="@string/ui_activity_eye_care_29"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -637,9 +637,9 @@
                     android:paddingEnd="8dp"
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
-                    android:text="Сток"
+                    android:text="@string/ui_activity_eye_care_30"
                     android:textColor="@color/accent_cyan"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -647,7 +647,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Прямая матрица DisplayTransformManager через global_color_rgb (без Root, нужен Shizuku). При включённом «Ночном режиме» система перекрывает RGB-матрицу — при регулировке RGB Ночной режим отключается автоматически."
+                android:text="@string/ui_activity_eye_care_31"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:lineSpacingExtra="2dp" />
@@ -662,7 +662,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="🔴 Красный (Red):"
+                    android:text="@string/ui_activity_eye_care_32"
                     android:textColor="@color/text_primary"
                     android:textSize="12sp" />
                 <TextView
@@ -691,7 +691,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="🟢 Зелёный (Green):"
+                    android:text="@string/ui_activity_eye_care_33"
                     android:textColor="@color/text_primary"
                     android:textSize="12sp" />
                 <TextView
@@ -720,7 +720,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="🔵 Синий (Blue):"
+                    android:text="@string/ui_activity_eye_care_34"
                     android:textColor="@color/text_primary"
                     android:textSize="12sp" />
                 <TextView
@@ -749,10 +749,10 @@
                 <Button
                     android:id="@+id/btn_rgb_warm"
                     android:layout_width="0dp"
-                    android:layout_height="36dp"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
                     android:background="@drawable/btn_chip"
-                    android:text="Тёплый sRGB"
+                    android:text="@string/ui_activity_eye_care_35"
                     android:textAllCaps="false"
                     android:textColor="@color/accent_yellow"
                     android:textSize="11sp"
@@ -761,10 +761,10 @@
                 <Button
                     android:id="@+id/btn_rgb_cool"
                     android:layout_width="0dp"
-                    android:layout_height="36dp"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
                     android:background="@drawable/btn_chip"
-                    android:text="Холодный"
+                    android:text="@string/ui_activity_eye_care_36"
                     android:textAllCaps="false"
                     android:textColor="@color/accent_cyan"
                     android:textSize="11sp"
@@ -773,10 +773,10 @@
                 <Button
                     android:id="@+id/btn_rgb_night"
                     android:layout_width="0dp"
-                    android:layout_height="36dp"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
                     android:background="@drawable/btn_chip"
-                    android:text="Ночной мягкий"
+                    android:text="@string/ui_activity_eye_care_37"
                     android:textAllCaps="false"
                     android:textColor="@color/accent_purple"
                     android:textSize="11sp" />
@@ -785,10 +785,10 @@
             <Button
                 android:id="@+id/btn_rgb_reset"
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
+                android:layout_height="48dp"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/btn_primary"
-                android:text="🔄 Сбросить калибровку RGB в сток (100/100/100)"
+                android:text="@string/ui_activity_eye_care_38"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="12sp"

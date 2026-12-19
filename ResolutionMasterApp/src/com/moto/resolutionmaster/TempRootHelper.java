@@ -4,6 +4,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.content.pm.SigningInfo;
 import android.os.Build;
 
 import java.io.BufferedReader;
@@ -17,6 +19,8 @@ public final class TempRootHelper {
     public static final String PROVIDER_PACKAGE = "com.shark.kty";
     public static final String PROVIDER_URL = "https://github.com/CYB3R0ID694/Shark-Moto";
     public static final long MIN_PROVIDER_VERSION_CODE = 90L;
+    private static final String PROVIDER_PREFS = "temp_root_provider";
+    private static final String KEY_PROVIDER_CERTIFICATE = "certificate_sha256";
 
     private static final String KERNEL_MOTOROLA_R26 =
         "6.12.58-android16-6-gb0a9599c6c01-ab14987696-4k";
@@ -34,11 +38,14 @@ public final class TempRootHelper {
         public boolean installed;
         public boolean versionSupported;
         public boolean launchable;
+        public boolean signaturePinned;
+        public boolean signatureTrusted;
+        public String certificateSha256 = "";
         public long versionCode;
         public String versionName = "—";
 
         public boolean isReady() {
-            return installed && versionSupported && launchable;
+            return installed && versionSupported && launchable && signatureTrusted;
         }
     }
 
@@ -93,7 +100,9 @@ public final class TempRootHelper {
         ProviderInfo info = new ProviderInfo();
         try {
             PackageManager pm = context.getPackageManager();
-            PackageInfo pkg = pm.getPackageInfo(PROVIDER_PACKAGE, 0);
+            int flags = Build.VERSION.SDK_INT >= 28
+                ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
+            PackageInfo pkg = pm.getPackageInfo(PROVIDER_PACKAGE, flags);
             info.installed = true;
             info.versionCode = Build.VERSION.SDK_INT >= 28
                 ? pkg.getLongVersionCode() : pkg.versionCode;
@@ -103,9 +112,44 @@ public final class TempRootHelper {
             info.versionSupported = info.versionCode >= MIN_PROVIDER_VERSION_CODE;
             info.launchable = pkg.applicationInfo != null && pkg.applicationInfo.enabled
                 && pm.getLaunchIntentForPackage(PROVIDER_PACKAGE) != null;
+            info.certificateSha256 = getSigningCertificateSha256(pkg);
+            String pinned = context.getSharedPreferences(PROVIDER_PREFS, Context.MODE_PRIVATE)
+                .getString(KEY_PROVIDER_CERTIFICATE, "");
+            info.signaturePinned = pinned != null && !pinned.isEmpty();
+            info.signatureTrusted = !info.certificateSha256.isEmpty()
+                && info.certificateSha256.equals(pinned);
         } catch (PackageManager.NameNotFoundException ignored) {
         } catch (Throwable ignored) {}
         return info;
+    }
+
+    public static boolean trustProviderCertificate(Context context) {
+        ProviderInfo info = getProviderInfo(context);
+        if (!info.installed || info.certificateSha256.isEmpty()) return false;
+        return context.getSharedPreferences(PROVIDER_PREFS, Context.MODE_PRIVATE)
+            .edit().putString(KEY_PROVIDER_CERTIFICATE, info.certificateSha256).commit();
+    }
+
+    private static String getSigningCertificateSha256(PackageInfo pkg) {
+        try {
+            Signature[] signatures;
+            if (Build.VERSION.SDK_INT >= 28) {
+                SigningInfo signingInfo = pkg.signingInfo;
+                if (signingInfo == null) return "";
+                signatures = signingInfo.hasMultipleSigners()
+                    ? signingInfo.getApkContentsSigners() : signingInfo.getSigningCertificateHistory();
+            } else {
+                signatures = pkg.signatures;
+            }
+            if (signatures == null || signatures.length == 0) return "";
+            byte[] digest = java.security.MessageDigest.getInstance("SHA-256")
+                .digest(signatures[0].toByteArray());
+            StringBuilder value = new StringBuilder(digest.length * 2);
+            for (byte item : digest) value.append(String.format(java.util.Locale.US, "%02X", item & 0xFF));
+            return value.toString();
+        } catch (Throwable ignored) {
+            return "";
+        }
     }
 
     public static State readState(Context context, boolean checkRoot) {

@@ -25,6 +25,30 @@ public class ShellHelper {
     public static final String ADB_GRANT_COMMAND = "adb shell pm grant com.moto.resolutionmaster android.permission.WRITE_SECURE_SETTINGS";
 
     public static final int SHIZUKU_PERMISSION_REQUEST_CODE = 1001;
+    public static final long DEFAULT_COMMAND_TIMEOUT_MS = 30000L;
+
+    public static final class CommandResult {
+        public boolean success;
+        public boolean timedOut;
+        public int exitCode = -1;
+        public String backend = "none";
+        public String stdout = "";
+        public String stderr = "";
+
+        public String getDisplayError() {
+            if (timedOut) return "Command timed out";
+            if (stderr != null && !stderr.trim().isEmpty()) return stderr.trim();
+            if (!success && backend.equals("none")) return "Root and Shizuku are unavailable";
+            return success ? "" : "Exit code " + exitCode;
+        }
+    }
+
+    private static final class ProcessOutput {
+        String stdout = "";
+        String stderr = "";
+        boolean timedOut;
+        int exitCode = -1;
+    }
 
     public static boolean hasWriteSecureSettings(Context context) {
         if (context == null) return false;
@@ -64,10 +88,63 @@ public class ShellHelper {
         return false;
     }
 
+    public static CommandResult runCommandDetailed(Context context, String cmd) {
+        return runCommandDetailed(context, cmd, DEFAULT_COMMAND_TIMEOUT_MS);
+    }
+
+    public static CommandResult runCommandDetailed(Context context, String cmd, long timeoutMs) {
+        CommandResult result = new CommandResult();
+        if (cmd == null || cmd.trim().isEmpty()) {
+            result.stderr = "Empty command";
+            return result;
+        }
+        if (isRootAvailable()) {
+            java.lang.Process process = null;
+            try {
+                process = Runtime.getRuntime().exec(new String[]{"su", "-c", cmd});
+                ProcessOutput output = readProcessOutput(process, timeoutMs);
+                result.backend = "root";
+                result.exitCode = output.exitCode;
+                result.stdout = output.stdout;
+                result.stderr = output.stderr;
+                result.timedOut = output.timedOut;
+                result.success = !output.timedOut && output.exitCode == 0;
+                if (result.success || result.timedOut) return result;
+            } catch (Throwable t) {
+                result.stderr = String.valueOf(t.getMessage());
+                destroyQuietly(process);
+            }
+        }
+        if (isShizukuPermissionGranted()) {
+            java.lang.Process process = null;
+            try {
+                process = startShizukuProcess(cmd);
+                if (process != null) {
+                    ProcessOutput output = readProcessOutput(process, timeoutMs);
+                    result.backend = "shizuku";
+                    result.exitCode = output.exitCode;
+                    result.stdout = output.stdout;
+                    result.stderr = output.stderr;
+                    result.timedOut = output.timedOut;
+                    result.success = !output.timedOut && output.exitCode == 0;
+                    return result;
+                }
+            } catch (Throwable t) {
+                result.stderr = String.valueOf(t.getMessage());
+                destroyQuietly(process);
+            }
+        }
+        return result;
+    }
+
     private static volatile long sLastRootCheckMs = 0L;
     private static volatile boolean sLastRootResult = false;
 
     public static String runCommandWithOutput(Context context, String cmd) {
+        return runCommandWithOutput(context, cmd, DEFAULT_COMMAND_TIMEOUT_MS);
+    }
+
+    public static String runCommandWithOutput(Context context, String cmd, long timeoutMs) {
         if (cmd == null || cmd.trim().isEmpty()) {
             return "";
         }
@@ -77,7 +154,7 @@ public class ShellHelper {
             java.lang.Process p = null;
             try {
                 p = Runtime.getRuntime().exec(new String[]{"su", "-c", cmd});
-                String out = readAllAndWait(p);
+                String out = readAllAndWait(p, timeoutMs);
                 if (out != null) {
                     return out;
                 }
@@ -93,7 +170,7 @@ public class ShellHelper {
             try {
                 p = startShizukuProcess(cmd);
                 if (p != null) {
-                    String out = readAllAndWait(p);
+                    String out = readAllAndWait(p, timeoutMs);
                     if (out != null) {
                         return out;
                     }
@@ -115,7 +192,7 @@ public class ShellHelper {
         java.lang.Process p = null;
         try {
             p = Runtime.getRuntime().exec(new String[]{"su", "-c", "id"});
-            readAllAndWait(p);
+            readAllAndWait(p, 5000L);
             boolean ok = p.exitValue() == 0;
             sLastRootResult = ok;
             sLastRootCheckMs = now;
@@ -294,23 +371,83 @@ public class ShellHelper {
     }
 
     private static String readAllAndWait(java.lang.Process p) throws Exception {
+        return readAllAndWait(p, DEFAULT_COMMAND_TIMEOUT_MS);
+    }
+
+    private static String readAllAndWait(java.lang.Process p, long timeoutMs) throws Exception {
+        ProcessOutput output = readProcessOutput(p, timeoutMs);
+        if (output.timedOut) throw new java.util.concurrent.TimeoutException("Command timed out");
+        return output.stdout;
+    }
+
+    private static ProcessOutput readProcessOutput(final java.lang.Process p, long timeoutMs) {
+        final ProcessOutput result = new ProcessOutput();
+        if (p == null) return result;
+        final StringBuilder stdout = new StringBuilder();
+        final StringBuilder stderr = new StringBuilder();
+        try { p.getOutputStream().close(); } catch (Throwable ignored) {}
+        Thread outThread = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try { stdout.append(readStreamFully(p.getInputStream())); } catch (Throwable ignored) {}
+            }
+        }, "shell-stdout");
+        Thread errThread = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try { stderr.append(readStreamFully(p.getErrorStream())); } catch (Throwable ignored) {}
+            }
+        }, "shell-stderr");
+        outThread.setDaemon(true);
+        errThread.setDaemon(true);
+        outThread.start();
+        errThread.start();
+        final int[] exitCode = new int[]{-1};
+        final boolean[] finished = new boolean[]{false};
+        final String[] waitError = new String[]{null};
+        Thread waitThread = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    exitCode[0] = p.waitFor();
+                    finished[0] = true;
+                } catch (Throwable t) {
+                    waitError[0] = String.valueOf(t.getMessage());
+                }
+            }
+        }, "shell-wait");
+        waitThread.setDaemon(true);
+        waitThread.start();
+        try {
+            long timeout = timeoutMs > 0 ? timeoutMs : DEFAULT_COMMAND_TIMEOUT_MS;
+            waitThread.join(timeout);
+            if (!finished[0]) {
+                result.timedOut = true;
+                p.destroy();
+                try { waitThread.join(150L); } catch (Throwable ignored) {}
+                try { p.destroyForcibly(); } catch (Throwable ignored) {}
+            } else {
+                result.exitCode = exitCode[0];
+            }
+            if (waitError[0] != null) result.stderr = waitError[0];
+        } catch (Throwable t) {
+            result.stderr = String.valueOf(t.getMessage());
+            destroyQuietly(p);
+        }
+        try { outThread.join(1000L); } catch (Throwable ignored) {}
+        try { errThread.join(1000L); } catch (Throwable ignored) {}
+        result.stdout = stdout.toString();
+        if (!stderr.toString().isEmpty()) result.stderr = stderr.toString();
+        return result;
+    }
+
+    private static String readStreamFully(java.io.InputStream stream) throws Exception {
         StringBuilder output = new StringBuilder();
         try (java.io.BufferedReader reader = new java.io.BufferedReader(
-                new java.io.InputStreamReader(p.getInputStream(), java.nio.charset.StandardCharsets.UTF_8));
-             java.io.InputStream err = p.getErrorStream();
-             java.io.OutputStream out = p.getOutputStream()) {
-            // Drain stdout
+            new java.io.InputStreamReader(stream, java.nio.charset.StandardCharsets.UTF_8))) {
             String line;
-            while ((line = reader.readLine()) != null) {
-                output.append(line).append("\n");
-            }
-            // Drain stderr so child never deadlocks on full pipe buffer
-            byte[] errBuf = new byte[1024];
-            while (err.read(errBuf) != -1) {
-                // discard or log if needed
-            }
+            while ((line = reader.readLine()) != null) output.append(line).append('\n');
         }
-        p.waitFor();
         return output.toString();
     }
 

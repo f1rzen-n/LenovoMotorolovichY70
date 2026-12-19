@@ -25,10 +25,10 @@
             <Button
                 android:id="@+id/btn_back"
                 android:layout_width="wrap_content"
-                android:layout_height="42dp"
+                android:layout_height="48dp"
                 android:minWidth="90dp"
                 android:background="@drawable/btn_chip"
-                android:text="← Назад"
+                android:text="@string/ui_activity_power_1"
                 android:textColor="@color/accent_blue"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -39,7 +39,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Питание и Bypass"
+                android:text="@string/ui_activity_power_2"
                 android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold"
@@ -71,7 +71,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Питание и Bypass Charging"
+                    android:text="@string/ui_activity_power_3"
                     android:textColor="@color/text_primary"
                     android:textSize="17sp"
                     android:textStyle="bold" />
@@ -94,7 +94,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="• Сквозное питание (Bypass Charging): прямое питание от адаптера без зарядки АКБ — убирает нагрев в играх\n• Телеметрия тока, напряжения, мощности, циклов и износа\n• Глубокий анализ расхода батареи по подсистемам и приложениям"
+                android:text="@string/ui_activity_power_4"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:lineSpacingExtra="2dp" />
@@ -105,14 +105,14 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:layout_marginTop="12dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:padding="12dp">
 
                 <TextView
                     android:id="@+id/tv_battery_status"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="🔋 Батарея: Загрузка статуса..."
+                    android:text="@string/ui_activity_power_5"
                     android:textColor="@color/accent_green"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -122,7 +122,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="Ток / Напряжение / Мощность: расчёт..."
+                    android:text="@string/ui_activity_power_6"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp"
                     android:lineSpacingExtra="2dp" />
@@ -133,7 +133,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:padding="12dp">
@@ -148,7 +148,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="⚡ Сквозное питание (Bypass Charging)"
+                        android:text="@string/ui_activity_power_7"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -157,7 +157,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="🔒 Требуется Root (без Root используйте панель Moto Gametime)"
+                        android:text="@string/ui_activity_power_8"
                         android:textColor="@color/accent_yellow"
                         android:textSize="11sp" />
                 </LinearLayout>
@@ -174,7 +174,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:padding="12dp">
@@ -189,7 +189,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="🔋 Энергосбережение системы"
+                        android:text="@string/ui_activity_power_9"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -198,7 +198,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Без Root (Shizuku / WRITE_SECURE_SETTINGS)"
+                        android:text="@string/ui_activity_power_10"
                         android:textColor="@color/accent_green"
                         android:textSize="11sp" />
                 </LinearLayout>
@@ -214,7 +214,7 @@
                 android:id="@+id/btn_open_battery_care"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="42dp"
+                android:minHeight="48dp"
                 android:gravity="center"
                 android:paddingStart="10dp"
                 android:paddingEnd="10dp"
@@ -222,7 +222,7 @@
                 android:paddingBottom="8dp"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/btn_chip"
-                android:text="⚙️ Открыть Moto Battery Care"
+                android:text="@string/ui_activity_power_11"
                 android:textAllCaps="false"
                 android:textColor="@color/accent_blue"
                 android:textSize="12sp"
@@ -248,7 +248,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Детальный расход и ресурс АКБ"
+                    android:text="@string/ui_activity_power_12"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -256,11 +256,11 @@
                 <Button
                     android:id="@+id/btn_refresh_battery_stats"
                     android:layout_width="wrap_content"
-                    android:layout_height="34dp"
+                    android:layout_height="48dp"
                     android:background="@drawable/btn_chip"
                     android:paddingStart="10dp"
                     android:paddingEnd="10dp"
-                    android:text="🔄 Обновить"
+                    android:text="@string/ui_activity_power_13"
                     android:textAllCaps="false"
                     android:textColor="@color/accent_cyan"
                     android:textSize="11sp"
@@ -272,9 +272,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:padding="10dp"
-                android:text="Загрузка состояния АКБ и циклов..."
+                android:text="@string/ui_activity_power_14"
                 android:textColor="@color/accent_cyan"
                 android:textSize="12sp"
                 android:lineSpacingExtra="3dp" />
@@ -283,9 +283,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:text="РАСХОД ЗА ТЕКУЩИЙ ЦИКЛ (ПОСЛЕ ЗАРЯДА)"
+                android:text="@string/ui_activity_power_15"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -293,9 +293,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:padding="10dp"
-                android:text="Сбор статистики экрана и разряда..."
+                android:text="@string/ui_activity_power_16"
                 android:textColor="@color/text_primary"
                 android:textSize="12sp"
                 android:lineSpacingExtra="3dp" />
@@ -304,9 +304,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:text="ОСНОВНЫЕ ПОТРЕБИТЕЛИ (ПОДСИСТЕМЫ И ПРИЛОЖЕНИЯ)"
+                android:text="@string/ui_activity_power_17"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -314,9 +314,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:padding="10dp"
-                android:text="Ожидание данных batterystats..."
+                android:text="@string/ui_activity_power_18"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:lineSpacingExtra="3dp" />

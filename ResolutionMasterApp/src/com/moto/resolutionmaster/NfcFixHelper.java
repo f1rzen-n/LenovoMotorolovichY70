@@ -204,7 +204,9 @@ public class NfcFixHelper {
             ShellHelper.runCommand(context, "rm -rf " + MODULE_PATH + " /data/adb/modules/fix_nfc_on_Lenovo_Legion_Y70");
         }
 
-        return output != null && output.contains("result=ok");
+        boolean success = output != null && output.contains("result=ok");
+        if (success) HistoryHelper.recordNfc(context);
+        return success;
     }
 
     public static boolean revertToStock(Context context) {

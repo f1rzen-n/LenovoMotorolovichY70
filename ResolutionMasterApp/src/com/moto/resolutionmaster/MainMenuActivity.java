@@ -22,9 +22,21 @@ import android.widget.Toast;
 
 import rikka.shizuku.Shizuku;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class MainMenuActivity extends BaseActivity {
 
     private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private final ExecutorService mStatusExecutor = Executors.newSingleThreadExecutor();
+    private final AtomicInteger mStatusGeneration = new AtomicInteger();
+    private final Runnable mStatusRefresh = new Runnable() {
+        @Override
+        public void run() {
+            updateStatus();
+        }
+    };
 
     // Top Header & Privilege Button
     private Button btnHeaderPrivilege;
@@ -62,6 +74,7 @@ public class MainMenuActivity extends BaseActivity {
     private LinearLayout cardMenuGameDownscale;
     private LinearLayout cardMenuTouch;
     private LinearLayout cardMenuTempRoot;
+    private LinearLayout cardMenuTools;
     private LinearLayout cardMenuIms;
 
     // Subtitle Status TextViews
@@ -83,7 +96,7 @@ public class MainMenuActivity extends BaseActivity {
         new ContentObserver(new Handler(Looper.getMainLooper())) {
             @Override
             public void onChange(boolean selfChange, Uri uri) {
-                updateStatus();
+                scheduleStatusUpdate();
             }
         };
 
@@ -94,7 +107,7 @@ public class MainMenuActivity extends BaseActivity {
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        updateStatus();
+                        scheduleStatusUpdate();
                     }
                 });
             }
@@ -148,6 +161,9 @@ public class MainMenuActivity extends BaseActivity {
         try {
             Shizuku.removeBinderReceivedListener(mBinderReceivedListener);
         } catch (Throwable ignored) {}
+        mHandler.removeCallbacks(mStatusRefresh);
+        mStatusGeneration.incrementAndGet();
+        mStatusExecutor.shutdownNow();
         super.onDestroy();
     }
 
@@ -192,6 +208,7 @@ public class MainMenuActivity extends BaseActivity {
         cardMenuGameDownscale = findViewById(R.id.card_menu_gamedownscale);
         cardMenuTouch = findViewById(R.id.card_menu_touch);
         cardMenuTempRoot = findViewById(R.id.card_menu_temproot);
+        cardMenuTools = findViewById(R.id.card_menu_tools);
         cardMenuIms = findViewById(R.id.card_menu_ims);
 
         // Subtitles
@@ -311,6 +328,16 @@ public class MainMenuActivity extends BaseActivity {
             });
         }
 
+        // Tools: backup, diagnostics, history and game profiles
+        if (cardMenuTools != null) {
+            cardMenuTools.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    startActivity(new Intent(MainMenuActivity.this, ToolsActivity.class));
+                }
+            });
+        }
+
         // Temp Root provider integration
         if (cardMenuTempRoot != null) {
             cardMenuTempRoot.setOnClickListener(new View.OnClickListener() {
@@ -373,6 +400,12 @@ public class MainMenuActivity extends BaseActivity {
         };
         if (tvAppAuthor != null) tvAppAuthor.setOnClickListener(authorClickListener);
         if (layoutFooterAuthor != null) layoutFooterAuthor.setOnClickListener(authorClickListener);
+    }
+
+    private void scheduleStatusUpdate() {
+        if (isFinishing() || isDestroyed()) return;
+        mHandler.removeCallbacks(mStatusRefresh);
+        mHandler.postDelayed(mStatusRefresh, 200L);
     }
 
     private void updateStatus() {
@@ -570,9 +603,12 @@ public class MainMenuActivity extends BaseActivity {
         }
 
         // Check Root, Bypass hardware state, NFC, Tweaks & GameDownscale Async (never block UI thread with shell/su)
-        new Thread(new Runnable() {
+        final int statusRequest = mStatusGeneration.incrementAndGet();
+        try {
+            mStatusExecutor.execute(new Runnable() {
             @Override
             public void run() {
+                if (statusRequest != mStatusGeneration.get()) return;
                 final boolean isRoot = ShellHelper.isRootAvailable();
                 final boolean liveBypass = PowerHelper.refreshLiveBypassStatus(MainMenuActivity.this);
                 final NfcFixHelper.RoutingInfo nfcInfo = NfcFixHelper.getLiveRoutingInfo(MainMenuActivity.this);
@@ -588,7 +624,7 @@ public class MainMenuActivity extends BaseActivity {
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        if (isFinishing() || isDestroyed()) return;
+                        if (statusRequest != mStatusGeneration.get() || isFinishing() || isDestroyed()) return;
                         mLastRootAvailable = isRoot;
                         updatePrivilegeButton(isRoot);
 
@@ -724,7 +760,8 @@ public class MainMenuActivity extends BaseActivity {
                     }
                 });
             }
-        }).start();
+            });
+        } catch (java.util.concurrent.RejectedExecutionException ignored) {}
     }
 
     private volatile boolean mLastRootAvailable = false;

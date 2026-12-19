@@ -2,16 +2,18 @@
   <img src="logo.png" width="128" height="128" alt="LenovoMotorolovichY70 Logo">
 </p>
 
-<h1 align="center">LenovoMotorolovichY70 v3.6</h1>
+<h1 align="center">LenovoMotorolovichY70 v3.7</h1>
+
+<p align="center"><b>Русский | <a href="README.en.md">English</a></b></p>
 
 <p align="center">
   <a href="https://github.com/f1rzen-n"><img src="https://img.shields.io/badge/Author-nik.reneyj%20(@f1rzen--n)-blueviolet.svg" alt="Author"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Version-v3.6-purple.svg" alt="Version"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Version-v3.7-purple.svg" alt="Version"></a>
   <a href="#"><img src="https://img.shields.io/badge/Platform-Android%2012%2B-green.svg" alt="Platform"></a>
   <a href="#"><img src="https://img.shields.io/badge/Device-Lenovo%20Legion%20Y70%20%7C%20Moto%20Edge%2070%20Max-blue.svg" alt="Device"></a>
   <a href="#"><img src="https://img.shields.io/badge/SoC-Snapdragon%208%20Gen%205-orange.svg" alt="SoC"></a>
   <a href="#"><img src="https://img.shields.io/badge/Access-Shizuku%20(No%20Root)%20%7C%20Root-red.svg" alt="Access"></a>
-  <a href="#"><img src="https://img.shields.io/badge/APK%20Size-~1260%20KB-brightgreen.svg" alt="APK Size"></a>
+  <a href="#"><img src="https://img.shields.io/badge/APK%20Size-~1416%20KB-brightgreen.svg" alt="APK Size"></a>
   <a href="#"><img src="https://img.shields.io/badge/Telemetry-None%20%2F%20No%20Ads-success.svg" alt="Telemetry"></a>
   <a href="https://4pda.to/forum/index.php?showtopic=1121132"><img src="https://img.shields.io/badge/Forum-4PDA-blue.svg" alt="4PDA"></a>
 </p>
@@ -74,7 +76,7 @@
 * Маршрутизация NFC на процессор хоста (DH 0x00) для 100% терминалов РФ по методу [stepchansky на 4PDA](https://4pda.to/forum/index.php?showtopic=1121132&view=findpost&p=146040708).
 
 ### 11. Temp Root через внешний Shark
-* Экран определяет прошивку и точный `uname -r`, проверяет версию провайдера `com.shark.kty`, ведёт журнал и после возврата из Shark подтверждает Root через фактический вывод `su` с `uid=0`.
+* Экран определяет прошивку и точный `uname -r`, проверяет версию провайдера `com.shark.kty` и SHA-256 его сертификата с явным доверием пользователя, ведёт журнал и после возврата из Shark подтверждает Root через фактический вывод `su` с `uid=0`.
 * Root-функции питания и тача открываются только после подтверждения; основной APK не содержит эксплойт и ничего не запускает автоматически.
 * Допускаются только два опубликованных Motorola kernel-профиля: `ab14987696` и `ab15950084`. Остальные версии, включая текущий `ab16880834`, блокируются до появления отдельного профиля.
 * Провайдер: [CYB3R0ID694/Shark-Moto](https://github.com/CYB3R0ID694/Shark-Moto) (GPL-3.0). Возможны kernel panic и перезагрузка; Play Integrity и работа банковских приложений не гарантируются.
@@ -82,7 +84,18 @@
 ### 12. Русский и английский интерфейс
 * Кнопка `RU/EN` в шапке главного экрана переключает язык и сохраняет выбор. Начальный язык соответствует системной локали.
 * Локализованы все Activity, динамические статусы, диалоги, Toast, Quick Settings и уведомления. Названия установленных приложений остаются в исходном виде.
-* Локальный словарь содержит 1464 строки и не требует сети. Для обновления переводов после изменения UI: `python generate_english_strings.py`.
+* Локальный словарь содержит 1583 строки и не требует сети. Для обновления переводов после изменения UI: `python generate_english_strings.py`.
+
+### 13. Инструменты, резервное копирование и игровые профили
+* Резервное копирование настроек в JSON через SAF с типами значений, проверкой формата, предварительным просмотром и подтверждением импорта; доверие Shark и секреты не экспортируются.
+* Диагностический ZIP с device info, историей, ограниченными журналами и shell self-test; очистка чувствительных данных и безопасная передача через read-only ContentProvider.
+* История до 50 операций с реальным откатом дисплея/DPI/герцовки, тача, NFC, Bypass Charging и Game Downscale.
+* Ручные игровые профили: приложение, масштаб рендера, герцовка, тач и Bypass с сохранением, применением и сбросом.
+
+### 14. Material 3 Expressive и системная тема
+* Скруглённые и акцентные асимметричные карточки, pill-кнопки, ripple, spring-подобные нажатия и shared-axis переходы.
+* Dynamic Color на Android 12+, автоматическая светлая/тёмная тема по системе, адаптивные отступы для планшетов и больших экранов.
+* Увеличенные touch-targets, обновлённая типографика и доступные состояния disabled/loading/error.
 
 ---
 
@@ -102,7 +115,7 @@
 python build_apk.py
 ```
 
-Готовый файл: `LenovoMotorolovichY70_v3.6.apk`.
+Готовый файл: `LenovoMotorolovichY70_v3.7.apk`.
 
 ---
 

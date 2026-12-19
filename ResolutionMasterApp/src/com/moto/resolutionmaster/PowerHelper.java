@@ -117,6 +117,7 @@ public class PowerHelper {
     }
 
     public static boolean setBypassCharging(Context context, boolean enable) {
+        boolean previousState = isBypassChargingActive(context);
         boolean hwOk = setDirectPowerSupply(context, enable);
         boolean sysfsOk = false;
         if (!hwOk && ShellHelper.isRootAvailable()) {
@@ -156,6 +157,7 @@ public class PowerHelper {
         if (!enable || applied) {
             sp.edit().putBoolean(KEY_BYPASS_ACTIVE, enable && applied).apply();
         }
+        if (applied) HistoryHelper.recordPower(context, previousState);
         return applied;
     }
 

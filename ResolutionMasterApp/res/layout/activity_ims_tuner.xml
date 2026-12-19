@@ -25,10 +25,10 @@
             <Button
                 android:id="@+id/btn_back"
                 android:layout_width="wrap_content"
-                android:layout_height="42dp"
+                android:layout_height="48dp"
                 android:minWidth="90dp"
                 android:background="@drawable/btn_chip"
-                android:text="← Назад"
+                android:text="@string/ui_activity_ims_tuner_1"
                 android:textColor="@color/accent_blue"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -70,7 +70,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Тюнер IMS и CarrierConfig"
+                    android:text="@string/ui_activity_ims_tuner_2"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -84,7 +84,7 @@
                     android:paddingEnd="8dp"
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
-                    android:text="Проверка..."
+                    android:text="@string/ui_activity_ims_tuner_3"
                     android:textColor="@color/accent_cyan"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -94,7 +94,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Разблокировка VoLTE, VoWiFi (звонков по Wi-Fi), VoNR, 5G SA, Cross-SIM и IMS APN через CarrierConfig + ImsMmTelManager (работает без Root через Shizuku).\nПримечание: настройки меняют профиль Android (org.codeaurora.ims); если функция жёстко вырезана в закрытом MBN-файле модема у оператора, без Root её не обойти."
+                android:text="@string/ui_activity_ims_tuner_4"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:lineSpacingExtra="2dp" />
@@ -110,7 +110,7 @@
                 <Button
                     android:id="@+id/btn_sim_1"
                     android:layout_width="0dp"
-                    android:layout_height="38dp"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
                     android:layout_marginEnd="4dp"
                     android:background="@drawable/btn_chip"
@@ -123,7 +123,7 @@
                 <Button
                     android:id="@+id/btn_sim_2"
                     android:layout_width="0dp"
-                    android:layout_height="38dp"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
                     android:layout_marginStart="4dp"
                     android:background="@drawable/btn_chip"
@@ -140,9 +140,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:padding="10dp"
-                android:text="Загрузка данных о SIM и IMS..."
+                android:text="@string/ui_activity_ims_tuner_5"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:lineSpacingExtra="3dp" />
@@ -160,7 +160,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="ПАРАМЕТРЫ ВЫБРАННОЙ SIM"
+                android:text="@string/ui_activity_ims_tuner_6"
                 android:textColor="@color/text_muted"
                 android:textSize="11sp"
                 android:textStyle="bold"
@@ -169,8 +169,8 @@
             <!-- VoLTE -->
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="4dp" android:paddingBottom="4dp">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="10dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📞 VoLTE (звонки по 4G)" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="carrier_volte_available + opt-in + снятие provisioning" android:textColor="@color/text_muted" android:textSize="11sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_activity_ims_tuner_7" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_activity_ims_tuner_8" android:textColor="@color/text_muted" android:textSize="11sp" />
                 </LinearLayout>
                 <Switch android:id="@+id/sw_ims_volte" style="@style/MotoSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" />
             </LinearLayout>
@@ -180,8 +180,8 @@
             <!-- VoWiFi -->
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="4dp" android:paddingBottom="4dp">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="10dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📶 VoWiFi (звонки по Wi-Fi)" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Открывает WFC в настройках SIM + режим «Только Wi-Fi»" android:textColor="@color/accent_green" android:textSize="11sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_activity_ims_tuner_9" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_activity_ims_tuner_10" android:textColor="@color/accent_green" android:textSize="11sp" />
                 </LinearLayout>
                 <Switch android:id="@+id/sw_ims_vowifi" style="@style/MotoSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" />
             </LinearLayout>
@@ -191,7 +191,7 @@
             <!-- VoWiFi Roaming -->
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="4dp" android:paddingBottom="4dp">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="10dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="✈️ VoWiFi в роуминге" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_activity_ims_tuner_11" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="carrier_wfc_ims_roaming_available + editable_wfc_roaming" android:textColor="@color/text_muted" android:textSize="11sp" />
                 </LinearLayout>
                 <Switch android:id="@+id/sw_ims_wfc_roaming" style="@style/MotoSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" />
@@ -202,8 +202,8 @@
             <!-- VoNR -->
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="4dp" android:paddingBottom="4dp">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="10dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⚡ VoNR (голос по 5G)" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="vonr_enabled_bool + отключает запрет 5G SA из IMS" android:textColor="@color/text_muted" android:textSize="11sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_activity_ims_tuner_12" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_activity_ims_tuner_13" android:textColor="@color/text_muted" android:textSize="11sp" />
                 </LinearLayout>
                 <Switch android:id="@+id/sw_ims_vonr" style="@style/MotoSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" />
             </LinearLayout>
@@ -225,7 +225,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="4dp" android:paddingBottom="4dp">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="10dp">
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔁 Cross-SIM Calling (Backup Calling)" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Звонки с SIM без сети через мобильный интернет 2-й SIM" android:textColor="@color/text_muted" android:textSize="11sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_activity_ims_tuner_14" android:textColor="@color/text_muted" android:textSize="11sp" />
                 </LinearLayout>
                 <Switch android:id="@+id/sw_ims_cross_sim" style="@style/MotoSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" />
             </LinearLayout>
@@ -235,7 +235,7 @@
             <!-- ViLTE + UT + LTE+ + IMS APN -->
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="4dp" android:paddingBottom="4dp">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="10dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🎥 ViLTE (видеозвонки оператора)" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_activity_ims_tuner_15" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
                 </LinearLayout>
                 <Switch android:id="@+id/sw_ims_vt" style="@style/MotoSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" />
             </LinearLayout>
@@ -244,8 +244,8 @@
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="4dp" android:paddingBottom="4dp">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="10dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⚙️ UT / XCAP и значок LTE+" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ожидание/переадресация через IMS и отображение 4G+/LTE+" android:textColor="@color/text_muted" android:textSize="11sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_activity_ims_tuner_16" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_activity_ims_tuner_17" android:textColor="@color/text_muted" android:textSize="11sp" />
                 </LinearLayout>
                 <Switch android:id="@+id/sw_ims_ut_lteplus" style="@style/MotoSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" />
             </LinearLayout>
@@ -254,8 +254,8 @@
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="4dp" android:paddingBottom="4dp">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="10dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="➕ Создать APN «ims», если его нет" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Не трогает существующий штатный IMS APN оператора" android:textColor="@color/text_muted" android:textSize="11sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_activity_ims_tuner_18" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_activity_ims_tuner_19" android:textColor="@color/text_muted" android:textSize="11sp" />
                 </LinearLayout>
                 <Switch android:id="@+id/sw_ims_create_apn" style="@style/MotoSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" />
             </LinearLayout>
@@ -264,8 +264,8 @@
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="4dp" android:paddingBottom="4dp">
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="10dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔄 Автоприменение после перезагрузки" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Повторяет CarrierConfig через Shizuku/Root при запуске" android:textColor="@color/text_muted" android:textSize="11sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_activity_ims_tuner_20" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_activity_ims_tuner_21" android:textColor="@color/text_muted" android:textSize="11sp" />
                 </LinearLayout>
                 <Switch android:id="@+id/sw_ims_auto_boot" style="@style/MotoSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" />
             </LinearLayout>
@@ -279,7 +279,7 @@
             android:minHeight="48dp"
             android:layout_marginTop="14dp"
             android:background="@drawable/btn_primary"
-            android:text="⚡ Применить для выбранной SIM"
+            android:text="@string/ui_activity_ims_tuner_22"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
             android:textSize="14sp"
@@ -294,11 +294,11 @@
             <Button
                 android:id="@+id/btn_ims_refresh"
                 android:layout_width="0dp"
-                android:layout_height="44dp"
+                android:layout_height="48dp"
                 android:layout_weight="1"
                 android:layout_marginEnd="4dp"
                 android:background="@drawable/btn_chip"
-                android:text="🔍 Обновить статус"
+                android:text="@string/ui_activity_ims_tuner_23"
                 android:textAllCaps="false"
                 android:textColor="@color/accent_cyan"
                 android:textSize="13sp"
@@ -307,11 +307,11 @@
             <Button
                 android:id="@+id/btn_ims_reset"
                 android:layout_width="0dp"
-                android:layout_height="44dp"
+                android:layout_height="48dp"
                 android:layout_weight="1"
                 android:layout_marginStart="4dp"
                 android:background="@drawable/btn_chip"
-                android:text="↩️ Сброс на сток"
+                android:text="@string/ui_activity_ims_tuner_24"
                 android:textAllCaps="false"
                 android:textColor="@color/accent_yellow"
                 android:textSize="13sp"

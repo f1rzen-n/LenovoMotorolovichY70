@@ -23,12 +23,12 @@
                 android:id="@+id/btn_back_to_menu"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                    android:minHeight="36dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                 android:background="@drawable/btn_chip"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
-                android:text="← Меню"
+                android:text="@string/ui_activity_main_1"
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
                 android:textSize="13sp" />
@@ -37,7 +37,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Настройки дисплея"
+                android:text="@string/ui_activity_main_2"
                 android:textColor="@color/text_primary"
                 android:textSize="17sp"
                 android:textStyle="bold"
@@ -152,7 +152,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="🔠 Тонкий масштаб шрифта и UI"
+                    android:text="@string/ui_activity_main_3"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -165,7 +165,7 @@
                     android:paddingEnd="8dp"
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
-                    android:text="Шаг 0.01× / 1 DPI"
+                    android:text="@string/ui_activity_main_4"
                     android:textColor="@color/accent_cyan"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -175,7 +175,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Плавная настройка размера шрифта (в обход грубых шагов Android) и текущего масштаба элементов (DPI) без Root."
+                android:text="@string/ui_activity_main_5"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
 
@@ -185,7 +185,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:layout_marginTop="10dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:padding="10dp">
 
                 <LinearLayout
@@ -198,7 +198,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Масштаб шрифта:"
+                        android:text="@string/ui_activity_main_6"
                         android:textColor="@color/text_muted"
                         android:textSize="12sp" />
 
@@ -222,7 +222,7 @@
                     <Button
                         android:id="@+id/btn_font_minus"
                         android:layout_width="46dp"
-                        android:layout_height="34dp"
+                        android:layout_height="48dp"
                         android:background="@drawable/btn_chip"
                         android:text="−0.01"
                         android:textAllCaps="false"
@@ -242,7 +242,7 @@
                     <Button
                         android:id="@+id/btn_font_plus"
                         android:layout_width="46dp"
-                        android:layout_height="34dp"
+                        android:layout_height="48dp"
                         android:background="@drawable/btn_chip"
                         android:text="+0.01"
                         android:textAllCaps="false"
@@ -256,11 +256,11 @@
                     android:orientation="horizontal"
                     android:layout_marginTop="6dp">
 
-                    <Button android:id="@+id/btn_font_085" android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:layout_marginEnd="4dp" android:background="@drawable/btn_chip" android:text="0.85×" android:textAllCaps="false" android:textColor="@color/text_secondary" android:textSize="11sp" />
-                    <Button android:id="@+id/btn_font_095" android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:layout_marginEnd="4dp" android:background="@drawable/btn_chip" android:text="0.95×" android:textAllCaps="false" android:textColor="@color/text_secondary" android:textSize="11sp" />
-                    <Button android:id="@+id/btn_font_100" android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:layout_marginEnd="4dp" android:background="@drawable/btn_chip" android:text="1.00×" android:textAllCaps="false" android:textColor="@color/text_primary" android:textSize="11sp" android:textStyle="bold" />
-                    <Button android:id="@+id/btn_font_110" android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:layout_marginEnd="4dp" android:background="@drawable/btn_chip" android:text="1.10×" android:textAllCaps="false" android:textColor="@color/text_secondary" android:textSize="11sp" />
-                    <Button android:id="@+id/btn_font_120" android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:background="@drawable/btn_chip" android:text="1.20×" android:textAllCaps="false" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                    <Button android:id="@+id/btn_font_085" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="4dp" android:background="@drawable/btn_chip" android:text="0.85×" android:textAllCaps="false" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                    <Button android:id="@+id/btn_font_095" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="4dp" android:background="@drawable/btn_chip" android:text="0.95×" android:textAllCaps="false" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                    <Button android:id="@+id/btn_font_100" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="4dp" android:background="@drawable/btn_chip" android:text="1.00×" android:textAllCaps="false" android:textColor="@color/text_primary" android:textSize="11sp" android:textStyle="bold" />
+                    <Button android:id="@+id/btn_font_110" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="4dp" android:background="@drawable/btn_chip" android:text="1.10×" android:textAllCaps="false" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                    <Button android:id="@+id/btn_font_120" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:background="@drawable/btn_chip" android:text="1.20×" android:textAllCaps="false" android:textColor="@color/text_secondary" android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -270,7 +270,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:layout_marginTop="8dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:padding="10dp">
 
                 <LinearLayout
@@ -283,7 +283,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Элементы интерфейса (текущий DPI):"
+                        android:text="@string/ui_activity_main_7"
                         android:textColor="@color/text_muted"
                         android:textSize="12sp" />
 
@@ -307,7 +307,7 @@
                     <Button
                         android:id="@+id/btn_live_dpi_minus"
                         android:layout_width="42dp"
-                        android:layout_height="34dp"
+                        android:layout_height="48dp"
                         android:background="@drawable/btn_chip"
                         android:text="−1"
                         android:textAllCaps="false"
@@ -327,7 +327,7 @@
                     <Button
                         android:id="@+id/btn_live_dpi_plus"
                         android:layout_width="42dp"
-                        android:layout_height="34dp"
+                        android:layout_height="48dp"
                         android:background="@drawable/btn_chip"
                         android:text="+1"
                         android:textAllCaps="false"
@@ -341,9 +341,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:padding="10dp"
-                android:text="Образец текста: мелкие детали интерфейса и читаемость."
+                android:text="@string/ui_activity_main_8"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp" />
         </LinearLayout>
@@ -404,7 +404,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:layout_marginTop="10dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:padding="10dp">
 
                 <LinearLayout
@@ -416,7 +416,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Плотность экрана (DPI):"
+                        android:text="@string/ui_activity_main_9"
                         android:textColor="@color/text_muted"
                         android:textSize="12sp" />
 
@@ -448,7 +448,7 @@
                         android:id="@+id/btn_fhd_dpi_360"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                    android:minHeight="28dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="6dp"
                     android:paddingEnd="6dp"
@@ -456,7 +456,7 @@
                     android:paddingBottom="4dp"
                         android:layout_weight="1"
                         android:background="@drawable/btn_chip"
-                        android:text="360 (Мелкий)"
+                        android:text="@string/ui_activity_main_10"
                         android:textAllCaps="false"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp"
@@ -466,7 +466,7 @@
                         android:id="@+id/btn_fhd_dpi_390"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                    android:minHeight="28dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="6dp"
                     android:paddingEnd="6dp"
@@ -474,7 +474,7 @@
                     android:paddingBottom="4dp"
                         android:layout_weight="1"
                         android:background="@drawable/btn_chip"
-                        android:text="390 (Баланс)"
+                        android:text="@string/ui_activity_main_11"
                         android:textAllCaps="false"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp"
@@ -484,7 +484,7 @@
                         android:id="@+id/btn_fhd_dpi_420"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                    android:minHeight="28dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="6dp"
                     android:paddingEnd="6dp"
@@ -492,7 +492,7 @@
                     android:paddingBottom="4dp"
                         android:layout_weight="1"
                         android:background="@drawable/btn_chip"
-                        android:text="420 (Крупный)"
+                        android:text="@string/ui_activity_main_12"
                         android:textAllCaps="false"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp" />
@@ -503,7 +503,7 @@
                 android:id="@+id/btn_apply_fhd"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                    android:minHeight="46dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="10dp"
                     android:paddingEnd="10dp"
@@ -564,7 +564,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:layout_marginTop="10dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:padding="10dp">
 
                 <LinearLayout
@@ -576,7 +576,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Плотность экрана (DPI):"
+                        android:text="@string/ui_activity_main_13"
                         android:textColor="@color/text_muted"
                         android:textSize="12sp" />
 
@@ -608,7 +608,7 @@
                         android:id="@+id/btn_qhd_dpi_480"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                    android:minHeight="28dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="6dp"
                     android:paddingEnd="6dp"
@@ -616,7 +616,7 @@
                     android:paddingBottom="4dp"
                         android:layout_weight="1"
                         android:background="@drawable/btn_chip"
-                        android:text="480 (Мелкий)"
+                        android:text="@string/ui_activity_main_14"
                         android:textAllCaps="false"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp"
@@ -626,7 +626,7 @@
                         android:id="@+id/btn_qhd_dpi_520"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                    android:minHeight="28dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="6dp"
                     android:paddingEnd="6dp"
@@ -634,7 +634,7 @@
                     android:paddingBottom="4dp"
                         android:layout_weight="1"
                         android:background="@drawable/btn_chip"
-                        android:text="520 (Завод)"
+                        android:text="@string/ui_activity_main_15"
                         android:textAllCaps="false"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp"
@@ -644,7 +644,7 @@
                         android:id="@+id/btn_qhd_dpi_560"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                    android:minHeight="28dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="6dp"
                     android:paddingEnd="6dp"
@@ -652,7 +652,7 @@
                     android:paddingBottom="4dp"
                         android:layout_weight="1"
                         android:background="@drawable/btn_chip"
-                        android:text="560 (Крупный)"
+                        android:text="@string/ui_activity_main_16"
                         android:textAllCaps="false"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp" />
@@ -663,7 +663,7 @@
                 android:id="@+id/btn_apply_qhd"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                    android:minHeight="46dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="10dp"
                     android:paddingEnd="10dp"
@@ -724,7 +724,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:layout_marginTop="10dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:padding="10dp">
 
                 <LinearLayout
@@ -736,7 +736,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Плотность экрана (DPI):"
+                        android:text="@string/ui_activity_main_17"
                         android:textColor="@color/text_muted"
                         android:textSize="12sp" />
 
@@ -768,7 +768,7 @@
                         android:id="@+id/btn_hd_dpi_240"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                    android:minHeight="28dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="6dp"
                     android:paddingEnd="6dp"
@@ -776,7 +776,7 @@
                     android:paddingBottom="4dp"
                         android:layout_weight="1"
                         android:background="@drawable/btn_chip"
-                        android:text="240 (Мелкий)"
+                        android:text="@string/ui_activity_main_18"
                         android:textAllCaps="false"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp"
@@ -786,7 +786,7 @@
                         android:id="@+id/btn_hd_dpi_260"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                    android:minHeight="28dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="6dp"
                     android:paddingEnd="6dp"
@@ -794,7 +794,7 @@
                     android:paddingBottom="4dp"
                         android:layout_weight="1"
                         android:background="@drawable/btn_chip"
-                        android:text="260 (Баланс)"
+                        android:text="@string/ui_activity_main_19"
                         android:textAllCaps="false"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp"
@@ -804,7 +804,7 @@
                         android:id="@+id/btn_hd_dpi_280"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                    android:minHeight="28dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="6dp"
                     android:paddingEnd="6dp"
@@ -812,7 +812,7 @@
                     android:paddingBottom="4dp"
                         android:layout_weight="1"
                         android:background="@drawable/btn_chip"
-                        android:text="280 (Крупный)"
+                        android:text="@string/ui_activity_main_20"
                         android:textAllCaps="false"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp" />
@@ -823,7 +823,7 @@
                 android:id="@+id/btn_apply_hd"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                    android:minHeight="46dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="10dp"
                     android:paddingEnd="10dp"
@@ -904,7 +904,7 @@
                 android:id="@+id/btn_shizuku_action"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                    android:minHeight="44dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="10dp"
                     android:paddingEnd="10dp"
@@ -963,7 +963,7 @@
                 android:id="@+id/btn_fps_144"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                    android:minHeight="46dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="10dp"
                     android:paddingEnd="10dp"
@@ -1022,7 +1022,7 @@
                 android:id="@+id/btn_fps_120"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                    android:minHeight="46dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="10dp"
                     android:paddingEnd="10dp"
@@ -1081,7 +1081,7 @@
                 android:id="@+id/btn_fps_90"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                    android:minHeight="46dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="10dp"
                     android:paddingEnd="10dp"
@@ -1140,7 +1140,7 @@
                 android:id="@+id/btn_fps_60"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                    android:minHeight="46dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="10dp"
                     android:paddingEnd="10dp"
@@ -1199,7 +1199,7 @@
                 android:id="@+id/btn_fps_auto"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                    android:minHeight="46dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="10dp"
                     android:paddingEnd="10dp"

@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.moto.resolutionmaster"
-    android:versionCode="36"
-    android:versionName="3.6">
+    android:versionCode="37"
+    android:versionName="3.7">
 
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
 
@@ -49,6 +49,18 @@
         <activity
             android:name=".TempRootActivity"
             android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout" />
+
+        <!-- Tools: backup, diagnostics, history and game profiles -->
+        <activity android:name=".ToolsActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout" />
+        <activity android:name=".BackupActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout" />
+        <activity android:name=".DiagnosticsActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout" />
+        <activity android:name=".HistoryActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout" />
+        <activity android:name=".GameProfileActivity" android:exported="false"
             android:configChanges="orientation|screenSize|screenLayout" />
 
         <!-- Display Settings Activity -->
@@ -143,6 +155,12 @@
             android:name=".ImsTunerActivity"
             android:exported="false"
             android:configChanges="orientation|screenSize|screenLayout" />
+
+        <provider
+            android:name=".DiagnosticsProvider"
+            android:authorities="com.moto.resolutionmaster.diagnostics"
+            android:exported="false"
+            android:grantUriPermissions="true" />
 
         <!-- Shizuku Provider and Client V3 Support -->
         <provider

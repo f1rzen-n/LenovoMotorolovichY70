@@ -39,14 +39,14 @@
                     android:layout_height="wrap_content"
                     android:text="LenovoMotorolovichY70"
                     android:textColor="@color/text_primary"
-                    android:textSize="18sp"
+                    android:textSize="24sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tv_app_version"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Legion Y70 &amp; Moto Edge 70 Max v3.6"
+                    android:text="Legion Y70 &amp; Moto Edge 70 Max v3.7"
                     android:textColor="@color/text_muted"
                     android:textSize="11sp" />
             </LinearLayout>
@@ -54,7 +54,7 @@
             <Button
                 android:id="@+id/btn_language"
                 android:layout_width="54dp"
-                android:layout_height="36dp"
+                android:layout_height="48dp"
                 android:layout_marginStart="8dp"
                 android:background="@drawable/btn_chip"
                 android:contentDescription="Switch language"
@@ -63,7 +63,7 @@
                 android:text="EN"
                 android:textAllCaps="false"
                 android:textColor="@color/accent_cyan"
-                android:textSize="12sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -78,12 +78,12 @@
             <Button
                 android:id="@+id/btn_header_privilege"
                 android:layout_width="wrap_content"
-                android:layout_height="34dp"
-                android:minHeight="34dp"
+                android:layout_height="48dp"
+                android:minHeight="48dp"
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
                 android:background="@drawable/btn_badge_shizuku"
-                android:text="🛡️ Shizuku: Проверка"
+                android:text="@string/ui_activity_main_menu_1"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="11sp"
@@ -101,14 +101,14 @@
             android:layout_marginTop="14dp"
             android:background="@drawable/card_hud_bg"
             android:orientation="vertical"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="⚡ СВОДКА СИСТЕМЫ (ПРИМЕНЕНО В СИСТЕМЕ)"
+                android:text="@string/ui_activity_main_menu_2"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -126,7 +126,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Экран, DPI и шрифт"
+                        android:text="@string/ui_activity_main_menu_3"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp" />
 
@@ -136,14 +136,14 @@
                         android:layout_height="wrap_content"
                         android:text="1440 × 3168"
                         android:textColor="@color/text_primary"
-                        android:textSize="15sp"
+                        android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tv_menu_dpi"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="520 DPI • Шрифт 1.00×"
+                        android:text="@string/ui_activity_main_menu_4"
                         android:textColor="@color/accent_blue"
                         android:textSize="11sp" />
                 </LinearLayout>
@@ -157,7 +157,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Герцовка"
+                        android:text="@string/ui_activity_main_menu_5"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp" />
 
@@ -165,24 +165,24 @@
                         android:id="@+id/tv_menu_fps"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="144 Гц"
+                        android:text="@string/ui_activity_main_menu_6"
                         android:textColor="@color/accent_purple"
-                        android:textSize="15sp"
+                        android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tv_menu_shizuku"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Shizuku: Подключен ✓"
+                        android:text="@string/ui_activity_main_menu_7"
                         android:textColor="@color/accent_green"
-                        android:textSize="12sp" />
+                        android:textSize="13sp" />
 
                     <TextView
                         android:id="@+id/tv_menu_secure"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Тайлы шторки: Активны ✓"
+                        android:text="@string/ui_activity_main_menu_8"
                         android:textColor="@color/accent_green"
                         android:textSize="11sp"
                         android:layout_marginTop="2dp" />
@@ -195,7 +195,7 @@
                 android:layout_height="1dp"
                 android:background="@color/card_stroke"
                 android:layout_marginTop="8dp"
-                android:layout_marginBottom="8dp" />
+                android:layout_marginBottom="10dp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -215,7 +215,7 @@
                         android:drawableStart="@drawable/ic_cat_eyecare"
                         android:drawablePadding="5dp"
                         android:gravity="center_vertical"
-                        android:text="DC Dimming: Проверка..."
+                        android:text="@string/ui_activity_main_menu_9"
                         android:textColor="@color/accent_cyan"
                         android:textSize="11sp" />
 
@@ -226,7 +226,7 @@
                         android:drawableStart="@drawable/ic_cat_aod"
                         android:drawablePadding="5dp"
                         android:gravity="center_vertical"
-                        android:text="AOD: Выкл"
+                        android:text="@string/ui_activity_main_menu_10"
                         android:textColor="@color/accent_purple"
                         android:textSize="11sp"
                         android:layout_marginTop="3dp" />
@@ -245,7 +245,7 @@
                         android:drawableStart="@drawable/ic_cat_power"
                         android:drawablePadding="5dp"
                         android:gravity="center_vertical"
-                        android:text="Батарея: Проверка..."
+                        android:text="@string/ui_activity_main_menu_11"
                         android:textColor="@color/accent_green"
                         android:textSize="11sp" />
 
@@ -256,7 +256,7 @@
                         android:drawableStart="@drawable/ic_cat_nfc"
                         android:drawablePadding="5dp"
                         android:gravity="center_vertical"
-                        android:text="NFC: Проверка..."
+                        android:text="@string/ui_activity_main_menu_12"
                         android:textColor="@color/accent_blue"
                         android:textSize="11sp"
                         android:layout_marginTop="3dp" />
@@ -269,7 +269,7 @@
                 android:layout_height="1dp"
                 android:background="@color/card_stroke"
                 android:layout_marginTop="8dp"
-                android:layout_marginBottom="8dp" />
+                android:layout_marginBottom="10dp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -292,7 +292,7 @@
                         android:gravity="center_vertical"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Звук: Проверка..."
+                        android:text="@string/ui_activity_main_menu_13"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp" />
 
@@ -305,7 +305,7 @@
                         android:gravity="center_vertical"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Сеть-оверлей: Выкл"
+                        android:text="@string/ui_activity_main_menu_14"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp"
                         android:layout_marginTop="3dp" />
@@ -319,7 +319,7 @@
                         android:gravity="center_vertical"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Тач: Проверка..."
+                        android:text="@string/ui_activity_main_menu_15"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp"
                         android:layout_marginTop="3dp" />
@@ -340,7 +340,7 @@
                         android:gravity="center_vertical"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Игры: Проверка..."
+                        android:text="@string/ui_activity_main_menu_16"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp" />
 
@@ -353,7 +353,7 @@
                         android:gravity="center_vertical"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="IMS: Проверка..."
+                        android:text="@string/ui_activity_main_menu_17"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp"
                         android:layout_marginTop="3dp" />
@@ -367,7 +367,7 @@
                         android:gravity="center_vertical"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Твики: Проверка..."
+                        android:text="@string/ui_activity_main_menu_18"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp"
                         android:layout_marginTop="3dp" />
@@ -381,7 +381,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:layout_marginBottom="10dp"
-            android:text="⚡ РАЗДЕЛЫ НАСТРОЕК"
+            android:text="@string/ui_activity_main_menu_19"
             android:textColor="@color/text_muted"
             android:textSize="11sp"
             android:textStyle="bold" />
@@ -391,13 +391,13 @@
             android:id="@+id/card_menu_display"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/card_bg"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <ImageView
                 android:layout_width="40dp"
@@ -416,25 +416,25 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Экран и Разрешение"
+                    android:text="@string/ui_activity_main_menu_20"
                     android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="QHD+ / FHD+ / HD+, герцовка 144 Гц, DPI и таймеры"
+                    android:text="@string/ui_activity_main_menu_21"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tv_sub_display"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="1440 × 3168 • 520 DPI • 144 Гц"
+                    android:text="@string/ui_activity_main_menu_22"
                     android:textColor="@color/accent_blue"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -454,13 +454,13 @@
             android:id="@+id/card_menu_eyecare"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/card_bg"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <ImageView
                 android:layout_width="40dp"
@@ -479,25 +479,25 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Защита зрения (Анти-ШИМ)"
+                    android:text="@string/ui_activity_main_menu_23"
                     android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Аппаратный DC Dimming, Ночной режим, Extra Dim"
+                    android:text="@string/ui_activity_main_menu_24"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tv_sub_eyecare"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="DC Dimming: Выкл"
+                    android:text="@string/ui_activity_main_menu_25"
                     android:textColor="@color/accent_cyan"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -517,13 +517,13 @@
             android:id="@+id/card_menu_aod"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/card_bg"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <ImageView
                 android:layout_width="40dp"
@@ -542,25 +542,25 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Умный Always On Display"
+                    android:text="@string/ui_activity_main_menu_26"
                     android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Плавное затухание AOD (5–60с), защита OLED"
+                    android:text="@string/ui_activity_main_menu_27"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tv_sub_aod"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="AOD: 15 сек ✓"
+                    android:text="@string/ui_activity_main_menu_28"
                     android:textColor="@color/accent_purple"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -580,13 +580,13 @@
             android:id="@+id/card_menu_power"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/card_bg"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <ImageView
                 android:layout_width="40dp"
@@ -605,25 +605,25 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Питание и Bypass Charging"
+                    android:text="@string/ui_activity_main_menu_29"
                     android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Сквозное питание в обход АКБ, нагрев, энергосбережение"
+                    android:text="@string/ui_activity_main_menu_30"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tv_sub_power"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="Bypass: Выкл"
+                    android:text="@string/ui_activity_main_menu_31"
                     android:textColor="@color/accent_green"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -643,13 +643,13 @@
             android:id="@+id/card_menu_net"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/card_bg"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <ImageView
                 android:layout_width="40dp"
@@ -668,25 +668,25 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Скорость сети в статус-баре"
+                    android:text="@string/ui_activity_main_menu_32"
                     android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Прозрачный оверлей трафика, автокалибровка для выреза"
+                    android:text="@string/ui_activity_main_menu_33"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tv_sub_net"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="Активен ✓ • 132 dp"
+                    android:text="@string/ui_activity_main_menu_34"
                     android:textColor="@color/accent_blue"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -706,13 +706,13 @@
             android:id="@+id/card_menu_audio"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/card_bg"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <ImageView
                 android:layout_width="40dp"
@@ -731,18 +731,18 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Звук и Dolby Atmos"
+                    android:text="@string/ui_activity_main_menu_35"
                     android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Микшер, эффекты Dolby Atmos, обход лимита громкости"
+                    android:text="@string/ui_activity_main_menu_36"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tv_sub_audio"
@@ -769,13 +769,13 @@
             android:id="@+id/card_menu_debloat"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/card_bg"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <ImageView
                 android:layout_width="40dp"
@@ -794,25 +794,25 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Очистка приложений (Debloater)"
+                    android:text="@string/ui_activity_main_menu_37"
                     android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Отключение 27 фоновых служб, трекеров и телеметрии"
+                    android:text="@string/ui_activity_main_menu_38"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tv_sub_debloat"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="Пресеты очистки: Авторский / AOSP"
+                    android:text="@string/ui_activity_main_menu_39"
                     android:textColor="@color/accent_green"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -832,13 +832,13 @@
             android:id="@+id/card_menu_nfc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/card_bg"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <ImageView
                 android:layout_width="40dp"
@@ -857,25 +857,25 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Фикс NFC (Mir Pay / СБПэй)"
+                    android:text="@string/ui_activity_main_menu_40"
                     android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Маршруты DH 0x00 для 100% бесконтактных терминалов РФ"
+                    android:text="@string/ui_activity_main_menu_41"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tv_sub_nfc"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="100% терминалов РФ ✓"
+                    android:text="@string/ui_activity_main_menu_42"
                     android:textColor="@color/accent_green"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -895,13 +895,13 @@
             android:id="@+id/card_menu_ims"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/card_bg"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <ImageView
                 android:layout_width="40dp"
@@ -922,23 +922,23 @@
                     android:layout_height="wrap_content"
                     android:text="VoLTE / VoWiFi / 5G SA (IMS)"
                     android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Разблокировка VoWiFi, VoNR, 5G SA, Cross-SIM, APN без Root"
+                    android:text="@string/ui_activity_main_menu_43"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tv_sub_ims"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="Доступен без Root (Shizuku / Root)"
+                    android:text="@string/ui_activity_main_menu_44"
                     android:textColor="@color/accent_cyan"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -958,13 +958,13 @@
             android:id="@+id/card_menu_tweaks"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/card_bg"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <ImageView
                 android:layout_width="40dp"
@@ -983,25 +983,25 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Твики SystemUI и Скрытые RETEU"
+                    android:text="@string/ui_activity_main_menu_45"
                     android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Control Center, скорость в статус-баре, скрытие полосы жестов, клоны"
+                    android:text="@string/ui_activity_main_menu_46"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tv_sub_tweaks"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="Разблокировка через Shizuku (без Root)"
+                    android:text="@string/ui_activity_main_menu_47"
                     android:textColor="@color/accent_cyan"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -1021,13 +1021,13 @@
             android:id="@+id/card_menu_gamedownscale"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/card_bg"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <ImageView
                 android:layout_width="40dp"
@@ -1046,26 +1046,88 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Игровой Downscale (Per-App)"
+                    android:text="@string/ui_activity_main_menu_48"
                     android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Разрешение рендера 30%–90% для отдельных игр через moto_perf"
+                    android:text="@string/ui_activity_main_menu_49"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tv_sub_gamedownscale"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="Доступен без Root ✓"
+                    android:text="@string/ui_activity_main_menu_50"
                     android:textColor="@color/accent_purple"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="›"
+                android:textColor="@color/text_muted"
+                android:textSize="22sp" />
+        </LinearLayout>
+
+        <!-- Tools Card -->
+        <LinearLayout
+            android:id="@+id/card_menu_tools"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/card_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/btn_chip"
+                android:padding="9dp"
+                android:src="@drawable/ic_cat_tweaks" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ui_activity_main_menu_51"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/ui_activity_main_menu_52"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Backup • Diagnostics • Undo • Game Profiles"
+                    android:textColor="@color/accent_cyan"
                     android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -1084,13 +1146,13 @@
             android:id="@+id/card_menu_temproot"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:background="@drawable/card_bg"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/card_expressive_bg"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <ImageView
                 android:layout_width="40dp"
@@ -1111,23 +1173,23 @@
                     android:layout_height="wrap_content"
                     android:text="Temp Root (Shark)"
                     android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Временный Root через внешний провайдер, строгая проверка kernel"
+                    android:text="@string/ui_activity_main_menu_53"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tv_sub_temproot"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="Проверка kernel и провайдера..."
+                    android:text="@string/ui_activity_main_menu_54"
                     android:textColor="@color/accent_yellow"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -1153,7 +1215,7 @@
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <ImageView
                 android:layout_width="40dp"
@@ -1172,25 +1234,25 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Отклик сенсора (300+ Гц)"
+                    android:text="@string/ui_activity_main_menu_55"
                     android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Goodix swipe_responsiveness (3→4), автоприменение + тестер Гц"
+                    android:text="@string/ui_activity_main_menu_56"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tv_sub_touch"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="🔒 Требуется Root (тестер без Root)"
+                    android:text="@string/ui_activity_main_menu_57"
                     android:textColor="@color/accent_yellow"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -1220,9 +1282,9 @@
                 android:id="@+id/tv_app_author"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Автор приложения: nik.reneyj (тема на 4PDA ↗)"
+                android:text="@string/ui_activity_main_menu_58"
                 android:textColor="@color/accent_blue"
-                android:textSize="12sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -1231,7 +1293,7 @@
                 android:layout_marginTop="4dp"
                 android:text="Lenovo Legion Y70 &amp; Motorola Edge 70 Max • 2026"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp" />
+                android:textSize="11sp" />
         </LinearLayout>
 
     </LinearLayout>

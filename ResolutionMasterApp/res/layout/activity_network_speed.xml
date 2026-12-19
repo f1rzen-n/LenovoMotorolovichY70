@@ -25,10 +25,10 @@
             <Button
                 android:id="@+id/btn_back"
                 android:layout_width="wrap_content"
-                android:layout_height="42dp"
+                android:layout_height="48dp"
                 android:minWidth="90dp"
                 android:background="@drawable/btn_chip"
-                android:text="← Назад"
+                android:text="@string/ui_activity_network_speed_1"
                 android:textColor="@color/accent_blue"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -39,7 +39,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Скорость в статус-баре"
+                android:text="@string/ui_activity_network_speed_2"
                 android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold"
@@ -71,7 +71,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Скорость сети в статус-баре"
+                    android:text="@string/ui_activity_network_speed_3"
                     android:textColor="@color/text_primary"
                     android:textSize="17sp"
                     android:textStyle="bold" />
@@ -94,7 +94,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="• Живой индикатор скорости прямо в системном статус-баре (KB/s, MB/s) с автоадаптацией цвета под тему\n• В шторке: раздельно ↓ Загрузка / ↑ Отдача и трафик за сессию (Wi-Fi / Моб.)\n• 0% расхода в режиме ожидания (автопауза при выключении экрана); с Root активирует нативный слот Motorola"
+                android:text="@string/ui_activity_network_speed_4"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp"
                 android:lineSpacingExtra="3dp" />
@@ -104,7 +104,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:orientation="vertical"
                 android:padding="12dp">
 
@@ -122,7 +122,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="📶 Скорость сети в статус-баре"
+                            android:text="@string/ui_activity_network_speed_5"
                             android:textColor="@color/text_primary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -131,7 +131,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="Без Root (оверлей) / Нативный слот с Root"
+                            android:text="@string/ui_activity_network_speed_6"
                             android:textColor="@color/accent_green"
                             android:textSize="11sp" />
                     </LinearLayout>
@@ -153,7 +153,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="💤 Скрывать при нулевой активности (0 КБ/с)"
+                        android:text="@string/ui_activity_network_speed_7"
                         android:textColor="@color/text_primary"
                         android:textSize="12sp"
                         android:paddingEnd="8dp" />
@@ -175,7 +175,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="🔄 Автозапуск после перезагрузки"
+                        android:text="@string/ui_activity_network_speed_8"
                         android:textColor="@color/text_primary"
                         android:textSize="12sp"
                         android:paddingEnd="8dp" />
@@ -197,7 +197,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="📊 Единицы в битах (Мбит/с вместо МБ/с)"
+                        android:text="@string/ui_activity_network_speed_9"
                         android:textColor="@color/text_primary"
                         android:textSize="12sp"
                         android:paddingEnd="8dp" />
@@ -213,7 +213,7 @@
                 android:id="@+id/btn_net_speed_icon_mode"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="38dp"
+                android:minHeight="48dp"
                 android:gravity="center"
                 android:paddingStart="10dp"
                 android:paddingEnd="10dp"
@@ -221,7 +221,7 @@
                 android:paddingBottom="8dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/btn_chip"
-                android:text="👁️ Вид: Справа у батареи (Фикс. ↓/↑)"
+                android:text="@string/ui_activity_network_speed_10"
                 android:textAllCaps="false"
                 android:textColor="@color/accent_cyan"
                 android:textSize="11sp"
@@ -234,7 +234,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:layout_marginTop="6dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:padding="10dp">
 
                 <!-- Horizontal Offset -->
@@ -247,7 +247,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Позиция справа (отступ от края):"
+                        android:text="@string/ui_activity_network_speed_11"
                         android:textColor="@color/text_muted"
                         android:textSize="11sp" />
 
@@ -280,7 +280,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Высота (вертикальная подгонка):"
+                        android:text="@string/ui_activity_network_speed_12"
                         android:textColor="@color/text_muted"
                         android:textSize="11sp" />
 
@@ -288,7 +288,7 @@
                         android:id="@+id/tv_net_speed_offset_y_val"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="0 dp (Авто)"
+                        android:text="@string/ui_activity_network_speed_13"
                         android:textColor="@color/accent_cyan"
                         android:textSize="11sp"
                         android:textStyle="bold" />

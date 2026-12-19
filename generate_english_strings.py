@@ -206,6 +206,66 @@ def translate(value):
     raise RuntimeError(f"{value}: {last_error}")
 
 
+def read_resource_values(path):
+    values = {}
+    if path.exists():
+        root = ET.parse(path).getroot()
+        for element in root.findall("string"):
+            values[element.attrib["name"]] = element.text or ""
+    return values
+
+
+def escape_resource(value):
+    value = value.replace("\\", "\\\\").replace("\n", "\\n").replace("\t", "\\t")
+    return html.escape(value.replace("'", "\\'"), quote=False)
+
+
+def write_ui_resources(defaults, english):
+    for path, values in [
+        (APP / "res" / "values" / "ui_strings.xml", defaults),
+        (APP / "res" / "values-en" / "ui_strings.xml", english),
+    ]:
+        lines = ["<?xml version=\"1.0\" encoding=\"utf-8\"?>", "<resources>"]
+        for name in sorted(values):
+            lines.append(f'    <string name="{name}" formatted="false">{escape_resource(values[name])}</string>')
+        lines.append("</resources>")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def migrate_layout_strings(translations):
+    defaults = read_resource_values(APP / "res" / "values" / "ui_strings.xml")
+    english = read_resource_values(APP / "res" / "values-en" / "ui_strings.xml")
+    pattern = re.compile(r'android:(text|hint|contentDescription)="([^"]*)"')
+    migrated = 0
+    for path in (APP / "res" / "layout").glob("*.xml"):
+        text = path.read_text(encoding="utf-8")
+        prefix = re.sub(r"[^a-z0-9_]", "_", path.stem.lower())
+        counter = 0
+
+        def replace(match):
+            nonlocal counter, migrated
+            raw = html.unescape(match.group(2))
+            if not CYRILLIC.search(raw):
+                return match.group(0)
+            counter += 1
+            name = f"ui_{prefix}_{counter}"
+            while name in defaults and defaults[name] != raw:
+                counter += 1
+                name = f"ui_{prefix}_{counter}"
+            defaults[name] = raw
+            normalized = raw.replace("\\n", "\n").replace("\\t", "\t")
+            english[name] = translations.get(raw, translations.get(normalized, raw))
+            migrated += 1
+            return f'android:{match.group(1)}="@string/{name}"'
+
+        updated = pattern.sub(replace, text)
+        if updated != text:
+            path.write_text(updated, encoding="utf-8")
+    write_ui_resources(defaults, english)
+    print(f"Migrated {migrated} static XML strings; total UI resources: {len(defaults)}", flush=True)
+
+
 def write_resources(translations):
     source = ET.parse(STRINGS).getroot()
     lines = ["<?xml version=\"1.0\" encoding=\"utf-8\"?>", "<resources>"]
@@ -251,6 +311,7 @@ def main():
                 OUT.write_text(json.dumps(translations, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     selected = {value: translations[value] for value in strings if value in translations}
     OUT.write_text(json.dumps(selected, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    migrate_layout_strings(selected)
     write_resources(selected)
     print(f"Wrote {len(selected)} translations to {OUT}", flush=True)
     print(f"Wrote {STRINGS_EN}", flush=True)

@@ -25,10 +25,10 @@
             <Button
                 android:id="@+id/btn_back"
                 android:layout_width="wrap_content"
-                android:layout_height="42dp"
+                android:layout_height="48dp"
                 android:minWidth="90dp"
                 android:background="@drawable/btn_chip"
-                android:text="← Назад"
+                android:text="@string/ui_activity_audio_1"
                 android:textColor="@color/accent_blue"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -39,7 +39,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Звук и Dolby Atmos"
+                android:text="@string/ui_activity_audio_2"
                 android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold"
@@ -71,7 +71,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Звук и Bluetooth"
+                    android:text="@string/ui_activity_audio_3"
                     android:textColor="@color/text_primary"
                     android:textSize="17sp"
                     android:textStyle="bold" />
@@ -94,7 +94,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="• Раздельная громкость BT (Disable Absolute Volume): отвязка громкости телефона от наушников/колонок (решает проблему тихого звука)\n• Обход лимита громкости: отключение всплывающего предупреждения и принудительного занижения уровня звука\n• Доступ к расширенному микшеру и эффектам Dolby Atmos"
+                android:text="@string/ui_activity_audio_4"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp"
                 android:lineSpacingExtra="3dp" />
@@ -104,7 +104,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:orientation="vertical"
                 android:padding="12dp">
 
@@ -123,7 +123,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="🎧 Раздельная громкость Bluetooth"
+                            android:text="@string/ui_activity_audio_5"
                             android:textColor="@color/text_primary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -131,7 +131,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="Отвязывает громкость телефона от наушников (Без Root)"
+                            android:text="@string/ui_activity_audio_6"
                             android:textColor="@color/accent_green"
                             android:textSize="11sp" />
                     </LinearLayout>
@@ -160,7 +160,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="🛡️ Обход лимита безопасной громкости"
+                            android:text="@string/ui_activity_audio_7"
                             android:textColor="@color/text_primary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -168,7 +168,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="audio_safe_volume_state = 1 DISABLED (Без Root)"
+                            android:text="@string/ui_activity_audio_8"
                             android:textColor="@color/accent_green"
                             android:textSize="11sp" />
                     </LinearLayout>
@@ -187,7 +187,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:layout_marginTop="10dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:padding="12dp">
 
                 <LinearLayout
@@ -199,7 +199,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Громкость мультимедиа:"
+                        android:text="@string/ui_activity_audio_9"
                         android:textColor="@color/text_muted"
                         android:textSize="12sp" />
 
@@ -232,7 +232,7 @@
                     android:id="@+id/btn_open_multivolume"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minHeight="40dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="10dp"
                     android:paddingEnd="10dp"
@@ -240,7 +240,7 @@
                     android:paddingBottom="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/btn_secondary"
-                    android:text="🎛️ Микшер Multi-Volume"
+                    android:text="@string/ui_activity_audio_10"
                     android:textAllCaps="false"
                     android:textColor="#FFFFFF"
                     android:textSize="12sp"
@@ -251,7 +251,7 @@
                     android:id="@+id/btn_open_dolby"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minHeight="40dp"
+                    android:minHeight="48dp"
                     android:gravity="center"
                     android:paddingStart="10dp"
                     android:paddingEnd="10dp"
@@ -280,7 +280,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Глубокий фикс BT и 20 шагов громкости"
+                android:text="@string/ui_activity_audio_11"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -290,9 +290,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:padding="10dp"
-                android:text="Загрузка диагностики..."
+                android:text="@string/ui_activity_audio_12"
                 android:textColor="@color/accent_cyan"
                 android:textSize="11sp"
                 android:fontFamily="monospace" />
@@ -301,7 +301,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="• После включения «Раздельной BT» уровень на самих наушниках можно докрутить отдельно (до переподключения).\n• Для сброса ro.config.media_vol_steps=20 (плавная шкала вместо 15 шагов) и persist-флагов на старте нужен модуль Magisk/KSU (Root)."
+                android:text="@string/ui_activity_audio_13"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp"
                 android:lineSpacingExtra="2dp" />
@@ -310,12 +310,12 @@
                 android:id="@+id/btn_audio_apply_combo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="44dp"
+                android:minHeight="48dp"
                 android:layout_marginTop="10dp"
                 android:background="@drawable/btn_primary"
                 android:gravity="center"
                 android:padding="10dp"
-                android:text="⚡ Применить оба фикса (Без Root • Shizuku)"
+                android:text="@string/ui_activity_audio_14"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="12sp"
@@ -326,7 +326,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:padding="12dp">
@@ -340,7 +340,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="📦 Модуль ksu_bt_audio (20 шагов + BT)"
+                        android:text="@string/ui_activity_audio_15"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -349,7 +349,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="🔒 Требуется Root (Magisk / KernelSU)"
+                        android:text="@string/ui_activity_audio_16"
                         android:textColor="@color/accent_yellow"
                         android:textSize="11sp" />
                 </LinearLayout>
@@ -382,7 +382,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="🔕 Тихий режим по расписанию"
+                    android:text="@string/ui_activity_audio_17"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -395,7 +395,7 @@
                     android:paddingEnd="8dp"
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
-                    android:text="Без Root"
+                    android:text="@string/ui_activity_audio_18"
                     android:textColor="@color/accent_green"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -405,7 +405,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Свои профили расписания: Без звука (будильники звонят), Вибрация или DND, дни недели и приглушение медиа."
+                android:text="@string/ui_activity_audio_19"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:lineSpacingExtra="2dp" />
@@ -415,9 +415,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:padding="10dp"
-                android:text="Проверка статуса..."
+                android:text="@string/ui_activity_audio_20"
                 android:textColor="@color/accent_cyan"
                 android:textSize="12sp"
                 android:lineSpacingExtra="3dp" />
@@ -426,10 +426,10 @@
                 android:id="@+id/btn_silent_grant_perms"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="40dp"
+                android:minHeight="48dp"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/btn_chip"
-                android:text="⚡ Выдать допуск DND и точных таймеров"
+                android:text="@string/ui_activity_audio_21"
                 android:textAllCaps="false"
                 android:textColor="@color/accent_yellow"
                 android:textSize="12sp"
@@ -446,11 +446,11 @@
                     android:id="@+id/btn_silent_add_profile"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minHeight="42dp"
+                    android:minHeight="48dp"
                     android:layout_weight="1"
                     android:layout_marginEnd="4dp"
                     android:background="@drawable/btn_primary"
-                    android:text="➕ Новый профиль"
+                    android:text="@string/ui_activity_audio_22"
                     android:textAllCaps="false"
                     android:textColor="#FFFFFF"
                     android:textSize="12sp"
@@ -460,11 +460,11 @@
                     android:id="@+id/btn_silent_toggle_now"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minHeight="42dp"
+                    android:minHeight="48dp"
                     android:layout_weight="1"
                     android:layout_marginStart="4dp"
                     android:background="@drawable/btn_chip"
-                    android:text="🔕 Тихо сейчас"
+                    android:text="@string/ui_activity_audio_23"
                     android:textAllCaps="false"
                     android:textColor="@color/accent_blue"
                     android:textSize="12sp"

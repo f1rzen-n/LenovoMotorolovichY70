@@ -25,10 +25,10 @@
             <Button
                 android:id="@+id/btn_back"
                 android:layout_width="wrap_content"
-                android:layout_height="42dp"
+                android:layout_height="48dp"
                 android:minWidth="90dp"
                 android:background="@drawable/btn_chip"
-                android:text="← Назад"
+                android:text="@string/ui_activity_system_tweaks_1"
                 android:textColor="@color/accent_blue"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -39,7 +39,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Твики SystemUI и RETEU"
+                android:text="@string/ui_activity_system_tweaks_2"
                 android:textColor="@color/text_primary"
                 android:textSize="17sp"
                 android:textStyle="bold"
@@ -70,7 +70,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Настройки SystemUI и Шторки"
+                    android:text="@string/ui_activity_system_tweaks_3"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -85,7 +85,7 @@
                     android:paddingBottom="3dp"
                     android:text="Shizuku / Root"
                     android:textColor="@color/accent_cyan"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -93,12 +93,12 @@
                 android:id="@+id/btn_open_panel_view"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="44dp"
+                android:minHeight="48dp"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/btn_purple"
                 android:gravity="center"
                 android:padding="10dp"
-                android:text="🎛️ Стиль шторки (Control Center) • Без Root ✓"
+                android:text="@string/ui_activity_system_tweaks_4"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="13sp"
@@ -109,7 +109,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Статус: Проверка..."
+                android:text="@string/ui_activity_system_tweaks_5"
                 android:textColor="@color/text_muted"
                 android:textSize="11sp" />
 
@@ -117,12 +117,12 @@
                 android:id="@+id/btn_open_statusbar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="44dp"
+                android:minHeight="48dp"
                 android:layout_marginTop="10dp"
                 android:background="@drawable/btn_chip"
                 android:gravity="center"
                 android:padding="10dp"
-                android:text="📶 Статус-бар Moto [🔒 Требуется Root]"
+                android:text="@string/ui_activity_system_tweaks_6"
                 android:textAllCaps="false"
                 android:textColor="@color/accent_yellow"
                 android:textSize="12sp"
@@ -133,7 +133,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Статус: Проверка..."
+                android:text="@string/ui_activity_system_tweaks_7"
                 android:textColor="@color/text_muted"
                 android:textSize="11sp" />
 
@@ -141,12 +141,12 @@
                 android:id="@+id/btn_open_tuner"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="42dp"
+                android:minHeight="48dp"
                 android:layout_marginTop="10dp"
                 android:background="@drawable/btn_chip"
                 android:gravity="center"
                 android:padding="10dp"
-                android:text="🛠️ SystemUI Tuner [🔒 Требуется Root]"
+                android:text="@string/ui_activity_system_tweaks_8"
                 android:textAllCaps="false"
                 android:textColor="@color/accent_yellow"
                 android:textSize="12sp"
@@ -157,7 +157,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Статус: Проверка..."
+                android:text="@string/ui_activity_system_tweaks_9"
                 android:textColor="@color/text_muted"
                 android:textSize="11sp" />
 
@@ -171,9 +171,9 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="ТВИКИ ЧАСОВ И ПАНЕЛИ ЖЕСТОВ"
+                android:text="@string/ui_activity_system_tweaks_10"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <!-- Switch Rows: Clock Seconds & Hide Navbar -->
@@ -181,7 +181,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:orientation="vertical"
                 android:padding="12dp">
 
@@ -199,7 +199,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="⏱️ Секунды в часах статус-бара"
+                            android:text="@string/ui_activity_system_tweaks_11"
                             android:textColor="@color/text_primary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -207,7 +207,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="Без Root (стоковый Clock не выводит дату/день недели без Root/LSPosed)"
+                            android:text="@string/ui_activity_system_tweaks_12"
                             android:textColor="@color/text_muted"
                             android:textSize="11sp" />
                     </LinearLayout>
@@ -234,7 +234,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="➖ Скрыть полосу жестов (внизу)"
+                            android:text="@string/ui_activity_system_tweaks_13"
                             android:textColor="@color/text_primary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -243,7 +243,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="🔒 Требуется Root (без Root открывает настройки навигации Moto)"
+                            android:text="@string/ui_activity_system_tweaks_14"
                             android:textColor="@color/accent_yellow"
                             android:textSize="11sp" />
                     </LinearLayout>
@@ -275,7 +275,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Скрытие иконок статус-бара"
+                    android:text="@string/ui_activity_system_tweaks_15"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -288,9 +288,9 @@
                     android:paddingEnd="8dp"
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
-                    android:text="Без Root ✓"
+                    android:text="@string/ui_activity_system_tweaks_16"
                     android:textColor="@color/accent_green"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -299,7 +299,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Включите тумблер, чтобы СКРЫТЬ ненужную иконку в шторке/статус-баре (Без Root)."
+                android:text="@string/ui_activity_system_tweaks_17"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
 
@@ -307,33 +307,33 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="#151921"
+                android:background="@color/chip_bg"
                 android:orientation="vertical"
                 android:padding="12dp">
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="🔑 Скрыть иконку VPN («ключик»)" android:textColor="@color/text_primary" android:textSize="13sp" android:paddingEnd="8dp" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/ui_activity_system_tweaks_18" android:textColor="@color/text_primary" android:textSize="13sp" android:paddingEnd="8dp" />
                     <Switch android:id="@+id/sw_icon_vpn" style="@style/MotoSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" />
                 </LinearLayout>
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/card_stroke" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="⏰ Скрыть иконку Будильника" android:textColor="@color/text_primary" android:textSize="13sp" android:paddingEnd="8dp" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/ui_activity_system_tweaks_19" android:textColor="@color/text_primary" android:textSize="13sp" android:paddingEnd="8dp" />
                     <Switch android:id="@+id/sw_icon_alarm" style="@style/MotoSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" />
                 </LinearLayout>
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/card_stroke" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="🔵 Скрыть иконку Bluetooth" android:textColor="@color/text_primary" android:textSize="13sp" android:paddingEnd="8dp" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/ui_activity_system_tweaks_20" android:textColor="@color/text_primary" android:textSize="13sp" android:paddingEnd="8dp" />
                     <Switch android:id="@+id/sw_icon_bt" style="@style/MotoSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" />
                 </LinearLayout>
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/card_stroke" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="💳 Скрыть иконку NFC" android:textColor="@color/text_primary" android:textSize="13sp" android:paddingEnd="8dp" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/ui_activity_system_tweaks_21" android:textColor="@color/text_primary" android:textSize="13sp" android:paddingEnd="8dp" />
                     <Switch android:id="@+id/sw_icon_nfc" style="@style/MotoSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" />
                 </LinearLayout>
             </LinearLayout>
@@ -347,10 +347,10 @@
                 <Button
                     android:id="@+id/btn_icon_all_dialog"
                     android:layout_width="0dp"
-                    android:layout_height="40dp"
+                    android:layout_height="48dp"
                     android:layout_weight="1.5"
                     android:background="@drawable/btn_primary"
-                    android:text="📋 Выбрать из 17 иконок..."
+                    android:text="@string/ui_activity_system_tweaks_22"
                     android:textAllCaps="false"
                     android:textColor="#FFFFFF"
                     android:textSize="12sp"
@@ -360,10 +360,10 @@
                 <Button
                     android:id="@+id/btn_icon_reset_all"
                     android:layout_width="0dp"
-                    android:layout_height="40dp"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
                     android:background="@drawable/btn_chip"
-                    android:text="🔄 Показать все"
+                    android:text="@string/ui_activity_system_tweaks_23"
                     android:textAllCaps="false"
                     android:textColor="@color/accent_yellow"
                     android:textSize="11sp"
@@ -383,7 +383,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Скрытые разделы RETEU и Клонатор"
+                android:text="@string/ui_activity_system_tweaks_24"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -392,7 +392,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Системные меню Motorola RETEU, доступные без Root."
+                android:text="@string/ui_activity_system_tweaks_25"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
 
@@ -400,12 +400,12 @@
                 android:id="@+id/btn_open_cloned_apps"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="44dp"
+                android:minHeight="48dp"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/btn_chip"
                 android:gravity="center"
                 android:padding="10dp"
-                android:text="👥 Клонирование любых приложений • Без Root ✓"
+                android:text="@string/ui_activity_system_tweaks_26"
                 android:textAllCaps="false"
                 android:textColor="@color/accent_green"
                 android:textSize="13sp"
@@ -415,12 +415,12 @@
                 android:id="@+id/btn_open_charge_boost"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="44dp"
+                android:minHeight="48dp"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/btn_chip"
                 android:gravity="center"
                 android:padding="10dp"
-                android:text="⚡ Ускоренная зарядка (Charge Boost) • Без Root ✓"
+                android:text="@string/ui_activity_system_tweaks_27"
                 android:textAllCaps="false"
                 android:textColor="@color/accent_blue"
                 android:textSize="12sp"
@@ -430,12 +430,12 @@
                 android:id="@+id/btn_open_display_rr"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="44dp"
+                android:minHeight="48dp"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/btn_chip"
                 android:gravity="center"
                 android:padding="10dp"
-                android:text="🔄 Частота обновления Moto (Auto Lite) • Без Root ✓"
+                android:text="@string/ui_activity_system_tweaks_28"
                 android:textAllCaps="false"
                 android:textColor="@color/accent_purple"
                 android:textSize="12sp"
@@ -445,12 +445,12 @@
                 android:id="@+id/btn_open_color_mode"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="42dp"
+                android:minHeight="48dp"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/btn_chip"
                 android:gravity="center"
                 android:padding="10dp"
-                android:text="🎨 Расширенные цветовые профили Moto • Без Root ✓"
+                android:text="@string/ui_activity_system_tweaks_29"
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
                 android:textSize="12sp" />
@@ -459,12 +459,12 @@
                 android:id="@+id/btn_open_video_enhance"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="42dp"
+                android:minHeight="48dp"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/btn_chip"
                 android:gravity="center"
                 android:padding="10dp"
-                android:text="🎬 Видеоулучшение (Video Enhancement) • Без Root ✓"
+                android:text="@string/ui_activity_system_tweaks_30"
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
                 android:textSize="12sp" />

@@ -156,13 +156,13 @@ if res.returncode != 0:
     exit(1)
 
 # Copy final release artifact
-release_apk_v36 = os.path.join(base_dir, 'LenovoMotorolovichY70_v3.6.apk')
-shutil.copy2(signed_apk, release_apk_v36)
-release_4pda = os.path.join(base_dir, '4pda_release', 'LenovoMotorolovichY70_v3.6.apk')
+release_apk_v37 = os.path.join(base_dir, 'LenovoMotorolovichY70_v3.7.apk')
+shutil.copy2(signed_apk, release_apk_v37)
+release_4pda = os.path.join(base_dir, '4pda_release', 'LenovoMotorolovichY70_v3.7.apk')
 os.makedirs(os.path.join(base_dir, '4pda_release'), exist_ok=True)
 shutil.copy2(signed_apk, release_4pda)
 
 print("\nSUCCESS! APK built, aligned and signed successfully at:")
 print(signed_apk)
-print("Release v3.6 copy created at:", release_apk_v36)
-print("APK file size:", os.path.getsize(release_apk_v36), "bytes")
+print("Release v3.7 copy created at:", release_apk_v37)
+print("APK file size:", os.path.getsize(release_apk_v37), "bytes")

@@ -32,7 +32,7 @@
             android:paddingEnd="8dp"
             android:paddingTop="3dp"
             android:paddingBottom="3dp"
-            android:text="Отключено ✓"
+            android:text="@string/ui_item_preset_app_1"
             android:textColor="@color/accent_green"
             android:textSize="11sp"
             android:textStyle="bold" />
@@ -51,7 +51,7 @@
         android:id="@+id/tv_preset_desc"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Фоновый модуль проверки лизинга/кредита"
+        android:text="@string/ui_item_preset_app_2"
         android:textColor="@color/text_secondary"
         android:textSize="12sp"
         android:layout_marginTop="4dp" />
@@ -68,7 +68,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Кредит и операторы"
+            android:text="@string/ui_item_preset_app_3"
             android:textColor="@color/text_muted"
             android:textSize="11sp" />
 
@@ -77,14 +77,14 @@
             android:layout_width="wrap_content"
             android:minWidth="95dp"
             android:layout_height="wrap_content"
-            android:minHeight="36dp"
+            android:minHeight="48dp"
             android:paddingStart="8dp"
             android:paddingEnd="8dp"
             android:paddingTop="4dp"
             android:paddingBottom="4dp"
             android:gravity="center"
             android:background="@drawable/btn_chip"
-            android:text="Включить"
+            android:text="@string/ui_item_preset_app_4"
             android:textAllCaps="false"
             android:textColor="@color/text_primary"
             android:textSize="12sp" />

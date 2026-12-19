@@ -2,7 +2,7 @@
 
 ## Назначение и платформа
 
-`LenovoMotorolovichY70 v3.6` — набор системных твиков для Lenovo Legion Y70 2026 / Motorola Edge 70 Max (`XT2611-x`, кодовое имя `avr`). Работает через Shizuku или Root; часть функций использует обычные Android API.
+`LenovoMotorolovichY70 v3.7` — набор системных твиков для Lenovo Legion Y70 2026 / Motorola Edge 70 Max (`XT2611-x`, кодовое имя `avr`). Работает через Shizuku или Root; часть функций использует обычные Android API.
 
 Целевая платформа: Snapdragon 8 Gen 5 (`SM8845` / `canoe`), Adreno 829, экран `1440×3168`, нативный DPI `520`; подтверждено живыми проверками Android 17/API 37. Camera HAL этого аппарата: основной Sony IMX917 50 Мп (биннинг до 12,5 Мп, f/1.8), ультраширокоугольный OmniVision OV08F 8 Мп (f/2.2), фронтальный GC32E1 32 Мп (биннинг до 8 Мп, f/2.2). Манифест: `minSdk 26`, `targetSdk 34`, пакет `com.moto.resolutionmaster`.
 
@@ -12,7 +12,7 @@
 - Shizuku API/AIDL `13.1.5` из локальных JAR; AndroidX Annotation `1.2.0` используется только при компиляции.
 - Python-сборка: `aapt2 → javac → D8 → упаковка assets/classes.dex → zipalign → apksig → проверка подписей и выравнивания`.
 - JDK 17+, Python 3, Windows-инструменты в `build-tools/` и `platform-tools/`.
-- Основной пакет: 50 Java-файлов, около 17 тыс. строк. Gradle, Kotlin, NDK и автотестов нет.
+- Основной пакет: 61 Java-файл, около 20 тыс. строк. Gradle, Kotlin, NDK и автотестов нет.
 
 ## Карта каталогов
 
@@ -65,7 +65,10 @@ Activity → модульный Helper → Android API / Binder / ShellHelper
 | Клонатор | `AppCloneActivity.java`, `AppCloneHelper.java`, `CloneLaunchActivity.java`; профиль `CLONE`, install-existing, pinned shortcut |
 | Game Downscale | `GameDownscaleActivity.java`, `GameDownscaleHelper.java`; per-app `am compat` + `moto_perf`, shell-first при Shizuku/Root; прямой Binder только без shell и с одной кэшированной проверкой |
 | Тач | `TouchRateActivity.java`, `TouchRateHelper.java`, `TouchRateService.java`; Root `swipe_responsiveness` `3→4/5`, reapply, Live/getevent-тестер |
-| Temp Root | `TempRootActivity.java`, `TempRootHelper.java`, `activity_temp_root.xml`; внешний Shark `com.shark.kty` 90+, точные kernel-профили, проверка `su`/`uid=0`, журнал и разблокировка Root-функций |
+| Temp Root | `TempRootActivity.java`, `TempRootHelper.java`, `activity_temp_root.xml`; внешний Shark `com.shark.kty` 90+, точные kernel-профили, сертификат, проверка `su`/`uid=0`, журнал и разблокировка Root-функций |
+| Инструменты | `ToolsActivity`, `BackupHelper/Activity`, `DiagnosticsHelper/Activity/Provider`, `HistoryHelper/Activity`; JSON backup, диагностический ZIP, история и откат |
+| Игровые профили | `GameProfileHelper.java`, `GameProfileActivity.java`; ручные профили масштаба, герцовки, тача и Bypass |
+| Material 3 | Общие `values*`, `MaterialMotionHelper`, shared-axis anim, Dynamic Color, Day/Night и adaptive padding |
 | RU/EN | `BaseActivity.java`, `LocalizationHelper.java`, `ResolutionMasterApplication.java`, `assets/en_translations.json`, `res/values-en/`; переключатель в шапке, локализация Activity/диалогов/Toast/уведомлений |
 | IMS | `ImsTunerActivity.java`, `ImsTunerHelper.java`, `ImsTunerInstrumentation.java`, `ImsBootJobService.java`; CarrierConfig/ImsMmTelManager/APN через `am instrument` |
 

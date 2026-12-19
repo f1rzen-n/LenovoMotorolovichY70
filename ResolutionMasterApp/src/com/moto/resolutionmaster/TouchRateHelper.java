@@ -130,6 +130,7 @@ public class TouchRateHelper {
             return new ApplyResult(false, "?",
                 "Требуется Root (узел 0660 system:system закрыт для Shizuku UID 2000)");
         }
+        int previousMode = getDesiredMode(context);
 
         String existsOut = ShellHelper.runCommandWithOutput(context,
             "[ -e " + NODE_SWIPE_RESPONSIVENESS + " ] && echo OK");
@@ -146,6 +147,7 @@ public class TouchRateHelper {
             if (savePreference) {
                 setDesiredMode(context, MODE_STOCK);
                 TouchRateService.stop(context);
+                if (ok) HistoryHelper.recordTouch(context, previousMode);
             }
             return new ApplyResult(ok, val, ok
                 ? "Сброшено в сток ~130 Гц (swipe_responsiveness = 0)"
@@ -171,6 +173,7 @@ public class TouchRateHelper {
             if (isAutoReapplyEnabled(context)) {
                 TouchRateService.start(context);
             }
+            HistoryHelper.recordTouch(context, previousMode);
         }
         Log.i(TAG, "applyMode(" + mode + ") -> readback=" + val);
         return new ApplyResult(ok, val, ok

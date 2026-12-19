@@ -2,7 +2,7 @@
 
 ## Основной проект
 
-`LenovoMotorolovichY70` — Android-приложение `com.moto.resolutionmaster`, чистый Java/XML, без Gradle. Актуальная версия: `3.6` (`versionCode 36`), исходники: `ResolutionMasterApp/`.
+`LenovoMotorolovichY70` — Android-приложение `com.moto.resolutionmaster`, чистый Java/XML, без Gradle. Актуальная версия: `3.7` (`versionCode 37`), исходники: `ResolutionMasterApp/`.
 
 Окружение: Windows + Git Bash, JDK 17+, Python 3. Android SDK/ADB и Shizuku API 13.1.5 лежат локально в `build-tools/`, `platform-tools/`, `shizuku_libs/`.
 
@@ -22,11 +22,11 @@ python compile_nfc_dex.py
 
 # Подключение, установка и запуск
 ./platform-tools/adb.exe devices
-./platform-tools/adb.exe install -r -g LenovoMotorolovichY70_v3.6.apk
+./platform-tools/adb.exe install -r -g LenovoMotorolovichY70_v3.7.apk
 ./platform-tools/adb.exe shell am start -n com.moto.resolutionmaster/.MainMenuActivity
 
 # При нескольких устройствах добавить -s SERIAL
-./platform-tools/adb.exe -s SERIAL install -r -g LenovoMotorolovichY70_v3.6.apk
+./platform-tools/adb.exe -s SERIAL install -r -g LenovoMotorolovichY70_v3.7.apk
 
 # Базовая диагностика
 ./platform-tools/adb.exe shell logcat -s AndroidRuntime:E ResolutionMaster:D NfcFixHelper:I ImsTuner:I
@@ -34,8 +34,8 @@ python compile_nfc_dex.py
 
 Результат сборки:
 - `ResolutionMasterApp/ResolutionMaster_signed.apk`
-- `LenovoMotorolovichY70_v3.6.apk`
-- `4pda_release/LenovoMotorolovichY70_v3.6.apk`
+- `LenovoMotorolovichY70_v3.7.apk`
+- `4pda_release/LenovoMotorolovichY70_v3.7.apk`
 
 Автоматических тестов и Gradle-задач нет. Проверка — сборка, установка и ручной ADB-прогон на целевом телефоне. Настольного запуска приложения нет.
 
@@ -47,8 +47,8 @@ python compile_nfc_dex.py
 - Соблюдать приоритет доступа `Root → Shizuku` из `ShellHelper`. Долгие shell/Binder/пакетные операции выполнять вне UI-потока.
 - Не сообщать об успехе без подтверждения системой: читать состояние после записи, обрабатывать отказ SELinux/прав. Root-only функции явно помечать в UI.
 - Сохранять безопасные механизмы: откат разрешения через 15 секунд, откат NFC/Debloater, отложенный `ImsBootJobService`, повторное применение тача после включения экрана.
-- При изменении версии синхронно обновлять `ResolutionMasterApp/AndroidManifest.xml`, `build_apk.py`, `ResolutionMasterApp/res/layout/activity_main_menu.xml`, `README.md` и имя релизного APK.
-- Сохранять русские названия и указание авторства `nik.reneyj`; сторонние алгоритмы атрибутировать по `README.md`.
+- При изменении версии синхронно обновлять `ResolutionMasterApp/AndroidManifest.xml`, `build_apk.py`, `ResolutionMasterApp/res/layout/activity_main_menu.xml`, `README.md`, `README.en.md` и имя релизного APK.
+- Сохранять русские названия и указание авторства `nik.reneyj`; сторонние алгоритмы атрибутировать по `README.md` и `README.en.md`.
 - Не добавлять токены, пароли и другие учётные данные в Git, документацию или файлы памяти. Публикацию GitHub выполнять только по запросу пользователя.
 - Temp Root реализуется через внешний Shark (`com.shark.kty`), без эксплойта в основном APK. Разрешать запуск только для явно перечисленных точных `uname -r`; новые профили добавлять только после проверки источника и read-only probe. Не запускать провайдер автоматически из BootReceiver/Service. Root-функции активировать только после readback `su` с `uid=0`.
 

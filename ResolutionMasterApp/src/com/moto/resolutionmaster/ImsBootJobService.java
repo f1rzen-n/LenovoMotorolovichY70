@@ -26,7 +26,7 @@ public class ImsBootJobService extends JobService {
             if (js == null) return;
             JobInfo info = new JobInfo.Builder(JOB_ID, new ComponentName(ctx, ImsBootJobService.class))
                     .setMinimumLatency(minLatencyMs)
-                    .setOverrideDeadline(minLatencyMs + 45_000L)
+                    .setOverrideDeadline(minLatencyMs + 150_000L)
                     .build();
             js.schedule(info);
             Log.i(TAG, "Scheduled ImsBootJobService in " + (minLatencyMs / 1000L) + "s");

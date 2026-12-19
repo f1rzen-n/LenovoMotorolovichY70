@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg_dark" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp" android:paddingTop="28dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingBottom="16dp">
+            <Button android:id="@+id/btn_back" android:layout_width="wrap_content" android:layout_height="48dp"
+                android:background="@drawable/btn_chip" android:text="@string/ui_activity_diagnostics_1" android:textColor="@color/accent_blue" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:gravity="end" android:text="@string/ui_activity_diagnostics_2" android:textColor="@color/text_primary"
+                android:textSize="22sp" android:textStyle="bold" />
+        </LinearLayout>
+        <TextView android:id="@+id/tv_diagnostics_device" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/card_bg" android:padding="18dp" android:fontFamily="monospace"
+            android:text="@string/ui_activity_diagnostics_3" android:textColor="@color/text_secondary" android:textSize="12sp"
+            android:textIsSelectable="true" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:orientation="vertical" android:background="@drawable/card_bg" android:padding="20dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/ui_activity_diagnostics_4" android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:text="@string/ui_activity_diagnostics_5"
+                android:textColor="@color/text_secondary" android:textSize="14sp" />
+            <Button android:id="@+id/btn_diagnostics_create" android:layout_width="match_parent" android:layout_height="48dp"
+                android:layout_marginTop="16dp" android:background="@drawable/btn_primary" android:textColor="#FFFFFF"
+                android:text="@string/ui_activity_diagnostics_6" />
+            <Button android:id="@+id/btn_diagnostics_share" android:layout_width="match_parent" android:layout_height="48dp"
+                android:layout_marginTop="10dp" android:background="@drawable/btn_green" android:textColor="#FFFFFF"
+                android:enabled="false" android:alpha="0.4" android:text="@string/ui_activity_diagnostics_7" />
+        </LinearLayout>
+        <TextView android:id="@+id/tv_diagnostics_status" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:background="@drawable/card_hud_bg" android:padding="16dp"
+            android:text="@string/ui_activity_diagnostics_8" android:textColor="@color/accent_cyan" android:textSize="14sp" android:textIsSelectable="true" />
+    </LinearLayout>
+</ScrollView>

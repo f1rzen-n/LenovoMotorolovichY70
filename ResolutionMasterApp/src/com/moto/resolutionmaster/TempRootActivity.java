@@ -22,6 +22,7 @@ public class TempRootActivity extends BaseActivity {
     private TextView tvKernel;
     private TextView tvProfile;
     private TextView tvProvider;
+    private TextView tvCertificate;
     private TextView tvLog;
     private Button btnAction;
     private Button btnCheckRoot;
@@ -45,6 +46,7 @@ public class TempRootActivity extends BaseActivity {
         tvKernel = findViewById(R.id.tv_temp_root_kernel);
         tvProfile = findViewById(R.id.tv_temp_root_profile);
         tvProvider = findViewById(R.id.tv_temp_root_provider);
+        tvCertificate = findViewById(R.id.tv_temp_root_certificate);
         tvLog = findViewById(R.id.tv_temp_root_log);
         btnAction = findViewById(R.id.btn_temp_root_action);
         btnCheckRoot = findViewById(R.id.btn_temp_root_check);
@@ -127,9 +129,13 @@ public class TempRootActivity extends BaseActivity {
             return;
         }
         if (!mState.provider.launchable) return;
+        if (!mState.provider.signatureTrusted) {
+            showProviderTrustDialog();
+            return;
+        }
         LocalizationHelper.dialogBuilder(this)
             .setTitle("Запуск Shark")
-            .setMessage("Откроется внешний провайдер Shark. Запуск Temp Root выполняется только после вашего действия в Shark.\n\nCVE-2026-98260 использует уязвимость ядра: возможны kernel panic и перезагрузка. После завершения вернитесь в LenovoMotorolovichY70 для проверки uid=0.")
+            .setMessage("Откроется внешний провайдер Shark. Запуск Temp Root выполняется только после вашего действия в Shark.\n\nПеред One-Click Root выполните read-only probe, если он доступен в вашей версии Shark. Shark не передаёт результат probe в наше приложение.\n\nCVE-2026-98260 использует уязвимость ядра: возможны kernel panic и перезагрузка. После завершения вернитесь в LenovoMotorolovichY70 для проверки uid=0.")
             .setPositiveButton("Открыть Shark", new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
@@ -140,6 +146,31 @@ public class TempRootActivity extends BaseActivity {
                         appendLog("Запуск Shark отклонён проверкой совместимости.");
                         refreshState(false);
                     }
+                }
+            })
+            .setNegativeButton("Отмена", null)
+            .show();
+    }
+
+    private void showProviderTrustDialog() {
+        if (mState == null) return;
+        final TempRootHelper.ProviderInfo provider = mState.provider;
+        String title = provider.signaturePinned ? "Сертификат Shark изменился" : "Доверие сертификату Shark";
+        String message = "Проверьте SHA-256 сертификата установленного Shark и подтвердите его только для полученного из доверенного источника APK.\n\n"
+            + (provider.certificateSha256.isEmpty() ? "Сертификат не удалось прочитать" : provider.certificateSha256)
+            + "\n\nПри обновлении с тем же сертификатом повторное подтверждение не потребуется.";
+        LocalizationHelper.dialogBuilder(this)
+            .setTitle(title)
+            .setMessage(message)
+            .setPositiveButton("Доверять сертификат", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    if (TempRootHelper.trustProviderCertificate(TempRootActivity.this)) {
+                        appendLog("Сертификат Shark подтверждён пользователем: " + provider.certificateSha256);
+                    } else {
+                        appendLog("Не удалось подтвердить сертификат Shark.");
+                    }
+                    refreshState(false);
                 }
             })
             .setNegativeButton("Отмена", null)
@@ -188,8 +219,17 @@ public class TempRootActivity extends BaseActivity {
             tvProvider.setTextColor(0xFFEF4444);
         } else {
             tvProvider.setText("Shark: " + state.provider.versionName + " ("
-                + state.provider.versionCode + ") • готов ✓");
-            tvProvider.setTextColor(0xFF10B981);
+                + state.provider.versionCode + (state.provider.signatureTrusted ? ") • готов ✓" : ") • требуется доверие"));
+            tvProvider.setTextColor(state.provider.signatureTrusted ? 0xFF10B981 : 0xFFF59E0B);
+        }
+        if (!state.provider.installed) {
+            tvCertificate.setText("SHA-256 сертификата: провайдер не установлен");
+            tvCertificate.setTextColor(0xFF6B7280);
+        } else {
+            tvCertificate.setText("SHA-256: " + (state.provider.certificateSha256.isEmpty()
+                ? "не удалось прочитать" : state.provider.certificateSha256)
+                + (state.provider.signatureTrusted ? " • доверен ✓" : " • требуется подтверждение"));
+            tvCertificate.setTextColor(state.provider.signatureTrusted ? 0xFF10B981 : 0xFFF59E0B);
         }
 
         if (state.root) {
@@ -221,6 +261,10 @@ public class TempRootActivity extends BaseActivity {
         } else if (!state.provider.launchable) {
             btnAction.setText("Shark недоступен");
             btnAction.setEnabled(false);
+        } else if (!state.provider.signatureTrusted) {
+            btnAction.setText(state.provider.signaturePinned
+                ? "Проверить новый сертификат" : "Подтвердить сертификат Shark");
+            btnAction.setEnabled(true);
         } else {
             btnAction.setText("Открыть Shark для Temp Root");
             btnAction.setEnabled(true);

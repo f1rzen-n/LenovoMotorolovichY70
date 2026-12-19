@@ -259,10 +259,10 @@ public final class ImsTunerHelper {
         String target = ctx.getPackageName() + "/.ImsTunerInstrumentation";
         String noRestartFlag = Build.VERSION.SDK_INT >= 34 ? " --no-restart" : "";
         String cmd = "am instrument -w --no-hidden-api-checks" + noRestartFlag + " " + extraArgs + " " + target;
-        String out = ShellHelper.runCommandWithOutput(ctx, cmd);
+        String out = ShellHelper.runCommandWithOutput(ctx, cmd, 120000L);
         if (Build.VERSION.SDK_INT >= 34 && out != null && out.contains("setActiveInstrumentation")) {
             cmd = "am instrument -w --no-hidden-api-checks " + extraArgs + " " + target;
-            out = ShellHelper.runCommandWithOutput(ctx, cmd);
+            out = ShellHelper.runCommandWithOutput(ctx, cmd, 120000L);
         }
         if (out == null) out = "";
         String resLine = extractLineValue(out, "INSTRUMENTATION_RESULT: result=");
