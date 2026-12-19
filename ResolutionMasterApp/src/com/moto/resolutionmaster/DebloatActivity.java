@@ -20,7 +20,7 @@ import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DebloatActivity extends Activity {
+public class DebloatActivity extends BaseActivity {
 
     private Button btnTabPreset;
     private Button btnTabManual;
@@ -277,7 +277,7 @@ public class DebloatActivity extends Activity {
             "• Для кого: Проверено сообществом (эталон Y70)\n" +
             "• Что внутри: Эталонный список из 111 пакетов для сообщества 4PDA, настроенный и проверенный на Legion Y70.";
 
-        new AlertDialog.Builder(this)
+        LocalizationHelper.dialogBuilder(this)
             .setTitle("Таблица сценариев очистки")
             .setMessage(msg)
             .setPositiveButton("Понятно", null)
@@ -385,9 +385,9 @@ public class DebloatActivity extends Activity {
                                                         } else {
                                                             msg = item.title + " включен";
                                                         }
-                                                        Toast.makeText(DebloatActivity.this, msg, Toast.LENGTH_SHORT).show();
+                                                        LocalizationHelper.toast(DebloatActivity.this, msg, Toast.LENGTH_SHORT).show();
                                                     } else {
-                                                        Toast.makeText(DebloatActivity.this, "Ошибка (требуются права Shizuku/Root)", Toast.LENGTH_SHORT).show();
+                                                        LocalizationHelper.toast(DebloatActivity.this, "Ошибка (требуются права Shizuku/Root)", Toast.LENGTH_SHORT).show();
                                                     }
                                                     refreshPresetList();
                                                 }
@@ -415,7 +415,7 @@ public class DebloatActivity extends Activity {
     private void confirmBatchPreset(final boolean applyPreset) {
         if (!applyPreset) {
             // Restore all packages of current preset
-            new AlertDialog.Builder(this)
+            LocalizationHelper.dialogBuilder(this)
                 .setTitle("Включить пакеты?")
                 .setMessage("Все приложения из текущего пресета («" + DebloatPreset.getPresetTitle(currentPresetType) + "») будут снова включены.")
                 .setPositiveButton("Включить все", new DialogInterface.OnClickListener() {
@@ -456,7 +456,7 @@ public class DebloatActivity extends Activity {
             "• Будет включено обратно: " + toEnable.size() + " приложений\n\n" +
             "🛡️ Родной лаунчер Launcher3 и важные системные службы гарантированно защищены.";
 
-        new AlertDialog.Builder(this)
+        LocalizationHelper.dialogBuilder(this)
             .setTitle("Применить пресет?")
             .setMessage(msg)
             .setPositiveButton("Применить", new DialogInterface.OnClickListener() {
@@ -472,7 +472,7 @@ public class DebloatActivity extends Activity {
     private void executeApplyPreset(final List<String> toDisable, final List<String> toEnable) {
         final int totalOperations = toDisable.size() + toEnable.size();
         if (totalOperations == 0) {
-            Toast.makeText(this, "Все приложения уже точно соответствуют выбранному пресету!", Toast.LENGTH_SHORT).show();
+            LocalizationHelper.toast(this, "Все приложения уже точно соответствуют выбранному пресету!", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -522,8 +522,8 @@ public class DebloatActivity extends Activity {
                     public void run() {
                         if (pbPresetBatch != null) pbPresetBatch.setVisibility(View.GONE);
                         refreshPresetList();
-                        Toast.makeText(DebloatActivity.this, 
-                            "Пресет применен! Отключено: " + finalDisabled + ", Включено обратно: " + finalEnabled, 
+                        LocalizationHelper.toast(DebloatActivity.this,
+                            "Пресет применен! Отключено: " + finalDisabled + ", Включено обратно: " + finalEnabled,
                             Toast.LENGTH_LONG).show();
                     }
                 });
@@ -541,7 +541,7 @@ public class DebloatActivity extends Activity {
         }
 
         if (toEnable.isEmpty()) {
-            Toast.makeText(this, "Все приложения пресета уже включены!", Toast.LENGTH_SHORT).show();
+            LocalizationHelper.toast(this, "Все приложения пресета уже включены!", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -569,7 +569,7 @@ public class DebloatActivity extends Activity {
                     public void run() {
                         if (pbPresetBatch != null) pbPresetBatch.setVisibility(View.GONE);
                         refreshPresetList();
-                        Toast.makeText(DebloatActivity.this, "Включено " + successCount + " из " + total + " пакетов пресета.", Toast.LENGTH_LONG).show();
+                        LocalizationHelper.toast(DebloatActivity.this, "Включено " + successCount + " из " + total + " пакетов пресета.", Toast.LENGTH_LONG).show();
                     }
                 });
             }
@@ -582,7 +582,7 @@ public class DebloatActivity extends Activity {
             "⚡ Полный откат к стоку (Включить ВСЕ приложения устройства)"
         };
 
-        new AlertDialog.Builder(this)
+        LocalizationHelper.dialogBuilder(this)
             .setTitle("Откат отключенных приложений")
             .setItems(options, new DialogInterface.OnClickListener() {
                 @Override
@@ -618,11 +618,11 @@ public class DebloatActivity extends Activity {
         }
 
         if (toEnable.isEmpty()) {
-            Toast.makeText(this, "Все приложения уже включены! Система находится в заводском состоянии.", Toast.LENGTH_SHORT).show();
+            LocalizationHelper.toast(this, "Все приложения уже включены! Система находится в заводском состоянии.", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        new AlertDialog.Builder(this)
+        LocalizationHelper.dialogBuilder(this)
             .setTitle("Полный откат к заводскому стоку?")
             .setMessage(
                 "Будет включено обратно " + toEnable.size() + " системных приложений и служб Lenovo, Motorola и Google.\n\n" +
@@ -671,7 +671,7 @@ public class DebloatActivity extends Activity {
                         if (isAppsLoaded) {
                             loadInstalledApps();
                         }
-                        new AlertDialog.Builder(DebloatActivity.this)
+                        LocalizationHelper.dialogBuilder(DebloatActivity.this)
                             .setTitle("Откат успешно выполнен! 🔄")
                             .setMessage("Включено обратно: " + successCount + " из " + total + " приложений.\n\nВсе заводские службы восстановлены.")
                             .setPositiveButton("Отлично", null)
@@ -715,9 +715,9 @@ public class DebloatActivity extends Activity {
                                                     app.isEnabled = enable;
                                                     appListAdapter.notifyDataSetChanged();
                                                     String state = enable ? "включено" : "отключено";
-                                                    Toast.makeText(DebloatActivity.this, app.label + " " + state, Toast.LENGTH_SHORT).show();
+                                                    LocalizationHelper.toast(DebloatActivity.this, app.label + " " + state, Toast.LENGTH_SHORT).show();
                                                 } else {
-                                                    Toast.makeText(DebloatActivity.this, "Ошибка! Проверьте Shizuku/Root", Toast.LENGTH_SHORT).show();
+                                                    LocalizationHelper.toast(DebloatActivity.this, "Ошибка! Проверьте Shizuku/Root", Toast.LENGTH_SHORT).show();
                                                 }
                                             }
                                         });

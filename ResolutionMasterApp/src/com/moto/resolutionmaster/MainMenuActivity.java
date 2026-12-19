@@ -22,12 +22,13 @@ import android.widget.Toast;
 
 import rikka.shizuku.Shizuku;
 
-public class MainMenuActivity extends Activity {
+public class MainMenuActivity extends BaseActivity {
 
     private final Handler mHandler = new Handler(Looper.getMainLooper());
 
     // Top Header & Privilege Button
     private Button btnHeaderPrivilege;
+    private Button btnLanguage;
 
     // HUD Views
     private TextView tvMenuRes;
@@ -60,6 +61,7 @@ public class MainMenuActivity extends Activity {
     private LinearLayout cardMenuTweaks;
     private LinearLayout cardMenuGameDownscale;
     private LinearLayout cardMenuTouch;
+    private LinearLayout cardMenuTempRoot;
     private LinearLayout cardMenuIms;
 
     // Subtitle Status TextViews
@@ -74,6 +76,7 @@ public class MainMenuActivity extends Activity {
     private TextView tvSubTweaks;
     private TextView tvSubGameDownscale;
     private TextView tvSubTouch;
+    private TextView tvSubTempRoot;
     private TextView tvSubIms;
 
     private final ContentObserver mSettingsObserver =
@@ -156,6 +159,7 @@ public class MainMenuActivity extends Activity {
 
     private void initViews() {
         btnHeaderPrivilege = findViewById(R.id.btn_header_privilege);
+        btnLanguage = findViewById(R.id.btn_language);
 
         // HUD
         tvMenuRes = findViewById(R.id.tv_menu_res);
@@ -187,6 +191,7 @@ public class MainMenuActivity extends Activity {
         cardMenuTweaks = findViewById(R.id.card_menu_tweaks);
         cardMenuGameDownscale = findViewById(R.id.card_menu_gamedownscale);
         cardMenuTouch = findViewById(R.id.card_menu_touch);
+        cardMenuTempRoot = findViewById(R.id.card_menu_temproot);
         cardMenuIms = findViewById(R.id.card_menu_ims);
 
         // Subtitles
@@ -201,6 +206,7 @@ public class MainMenuActivity extends Activity {
         tvSubTweaks = findViewById(R.id.tv_sub_tweaks);
         tvSubGameDownscale = findViewById(R.id.tv_sub_gamedownscale);
         tvSubTouch = findViewById(R.id.tv_sub_touch);
+        tvSubTempRoot = findViewById(R.id.tv_sub_temproot);
         tvSubIms = findViewById(R.id.tv_sub_ims);
     }
 
@@ -305,6 +311,16 @@ public class MainMenuActivity extends Activity {
             });
         }
 
+        // Temp Root provider integration
+        if (cardMenuTempRoot != null) {
+            cardMenuTempRoot.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    startActivity(new Intent(MainMenuActivity.this, TempRootActivity.class));
+                }
+            });
+        }
+
         // 12. Touch Polling Rate (Root)
         if (cardMenuTouch != null) {
             cardMenuTouch.setOnClickListener(new View.OnClickListener() {
@@ -321,6 +337,17 @@ public class MainMenuActivity extends Activity {
                 @Override
                 public void onClick(View v) {
                     startActivity(new Intent(MainMenuActivity.this, ImsTunerActivity.class));
+                }
+            });
+        }
+
+        // Language switch
+        if (btnLanguage != null) {
+            btnLanguage.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    LocalizationHelper.toggleLanguage(MainMenuActivity.this);
+                    recreate();
                 }
             });
         }
@@ -349,6 +376,9 @@ public class MainMenuActivity extends Activity {
     }
 
     private void updateStatus() {
+        if (btnLanguage != null) {
+            btnLanguage.setText(LocalizationHelper.getToggleLabel(this));
+        }
         // 1. Resolution & DPI
         Point realSize = DisplayManagerHelper.getCurrentResolution(this);
         int currentDpi = DisplayManagerHelper.getCurrentDensity(this);
@@ -554,6 +584,7 @@ public class MainMenuActivity extends Activity {
                 final int imsCount = ImsTunerHelper.countEnabledSims(MainMenuActivity.this);
                 final boolean imsPriv = isRoot || ShellHelper.isShizukuPermissionGranted();
                 final int desiredTouch = TouchRateHelper.getDesiredMode(MainMenuActivity.this);
+                final TempRootHelper.State tempRootState = TempRootHelper.readState(MainMenuActivity.this, false);
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
@@ -664,6 +695,20 @@ public class MainMenuActivity extends Activity {
                                 tvSubTouch.setTextColor(0xFFF59E0B);
                             }
                         }
+                        if (tvSubTempRoot != null) {
+                            if (isRoot) {
+                                tvSubTempRoot.setText("Root подтверждён ✓ • Root-функции доступны");
+                                tvSubTempRoot.setTextColor(0xFF10B981);
+                            } else if (tempRootState.kernelSupported) {
+                                tvSubTempRoot.setText(tempRootState.provider.isReady()
+                                    ? "Kernel поддержан • Shark готов"
+                                    : "Kernel поддержан • Требуется Shark 2.0+");
+                                tvSubTempRoot.setTextColor(0xFFF59E0B);
+                            } else {
+                                tvSubTempRoot.setText("Kernel не поддерживается • Диагностика и журнал");
+                                tvSubTempRoot.setTextColor(0xFFEF4444);
+                            }
+                        }
                         if (tvSubIms != null) {
                             if (imsCount > 0) {
                                 tvSubIms.setText("Патч активен для SIM: " + imsCount + " ✓");
@@ -714,7 +759,7 @@ public class MainMenuActivity extends Activity {
         final boolean isInstalled = ShellHelper.isShizukuInstalled(this);
         final boolean isRoot = mLastRootAvailable;
 
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        AlertDialog.Builder builder = LocalizationHelper.dialogBuilder(this);
 
         if (isShizukuPerm) {
             builder.setTitle("Shizuku подключен ✓");

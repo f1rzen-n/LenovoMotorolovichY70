@@ -19,7 +19,7 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
-public class EyeCareActivity extends Activity {
+public class EyeCareActivity extends BaseActivity {
 
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private boolean mUpdatingUI = false;
@@ -110,7 +110,7 @@ public class EyeCareActivity extends Activity {
                                 public void run() {
                                     updateUI();
                                     boolean active = EyeCareHelper.isDcDimmingActive(EyeCareActivity.this);
-                                    Toast.makeText(EyeCareActivity.this,
+                                    LocalizationHelper.toast(EyeCareActivity.this,
                                         hasRoot ? ("DC Dimming: " + (active ? "Вкл ✓" : "Выкл"))
                                                 : "Системный ключ dc_dimming обновлён (sysfs panelDC требует Root)",
                                         Toast.LENGTH_SHORT).show();
@@ -138,7 +138,7 @@ public class EyeCareActivity extends Activity {
                                 public void run() {
                                     updateUI();
                                     boolean active = EyeCareHelper.isNightLightActive(EyeCareActivity.this);
-                                    Toast.makeText(EyeCareActivity.this, "Ночной режим: " + (active ? "Вкл 🌙" : "Выкл"), Toast.LENGTH_SHORT).show();
+                                    LocalizationHelper.toast(EyeCareActivity.this, "Ночной режим: " + (active ? "Вкл 🌙" : "Выкл"), Toast.LENGTH_SHORT).show();
                                 }
                             });
                         }
@@ -161,7 +161,7 @@ public class EyeCareActivity extends Activity {
                                 public void run() {
                                     updateUI();
                                     boolean active = EyeCareHelper.isExtraDimActive(EyeCareActivity.this);
-                                    Toast.makeText(EyeCareActivity.this, "Экстра-затемнение: " + (active ? "Вкл 🌑" : "Выкл"), Toast.LENGTH_SHORT).show();
+                                    LocalizationHelper.toast(EyeCareActivity.this, "Экстра-затемнение: " + (active ? "Вкл 🌑" : "Выкл"), Toast.LENGTH_SHORT).show();
                                 }
                             });
                         }
@@ -273,7 +273,7 @@ public class EyeCareActivity extends Activity {
                                 @Override
                                 public void run() {
                                     updateUI();
-                                    Toast.makeText(EyeCareActivity.this,
+                                    LocalizationHelper.toast(EyeCareActivity.this,
                                         resState ? "💡 Связка активна: яркость 30% + Extra Dim" : "🔄 Связка отключена",
                                         Toast.LENGTH_SHORT).show();
                                 }
@@ -329,7 +329,7 @@ public class EyeCareActivity extends Activity {
                             runOnUiThread(new Runnable() {
                                 @Override public void run() {
                                     updateUI();
-                                    Toast.makeText(EyeCareActivity.this, "Частота зафиксирована: 120 Гц", Toast.LENGTH_SHORT).show();
+                                    LocalizationHelper.toast(EyeCareActivity.this, "Частота зафиксирована: 120 Гц", Toast.LENGTH_SHORT).show();
                                 }
                             });
                         }
@@ -349,7 +349,7 @@ public class EyeCareActivity extends Activity {
                             runOnUiThread(new Runnable() {
                                 @Override public void run() {
                                     updateUI();
-                                    Toast.makeText(EyeCareActivity.this, "Частота зафиксирована: 144 Гц", Toast.LENGTH_SHORT).show();
+                                    LocalizationHelper.toast(EyeCareActivity.this, "Частота зафиксирована: 144 Гц", Toast.LENGTH_SHORT).show();
                                 }
                             });
                         }
@@ -370,7 +370,7 @@ public class EyeCareActivity extends Activity {
                                 @Override public void run() {
                                     updateUI();
                                     boolean active = EyeCareHelper.isDcDimmingActive(EyeCareActivity.this);
-                                    Toast.makeText(EyeCareActivity.this, "DC Dimming: " + (active ? "Вкл 👁️" : "Выкл"), Toast.LENGTH_SHORT).show();
+                                    LocalizationHelper.toast(EyeCareActivity.this, "DC Dimming: " + (active ? "Вкл 👁️" : "Выкл"), Toast.LENGTH_SHORT).show();
                                 }
                             });
                         }
@@ -442,7 +442,7 @@ public class EyeCareActivity extends Activity {
                         } else {
                             msg = "🎨 Матрица OLED: " + EyeCareHelper.formatOledRgbLabel(new int[]{rPct, gPct, bPct});
                         }
-                        Toast.makeText(EyeCareActivity.this, msg, Toast.LENGTH_SHORT).show();
+                        LocalizationHelper.toast(EyeCareActivity.this, msg, Toast.LENGTH_SHORT).show();
                     }
                 });
             }
@@ -457,7 +457,7 @@ public class EyeCareActivity extends Activity {
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        Toast.makeText(EyeCareActivity.this, "Аппаратная яркость матрицы: " + percent + "%", Toast.LENGTH_SHORT).show();
+                        LocalizationHelper.toast(EyeCareActivity.this, "Аппаратная яркость матрицы: " + percent + "%", Toast.LENGTH_SHORT).show();
                     }
                 });
             }
@@ -478,7 +478,7 @@ public class EyeCareActivity extends Activity {
                     @Override
                     public void run() {
                         if (result == EyeCareHelper.RESULT_NEED_OVERLAY_PERM) {
-                            new AlertDialog.Builder(EyeCareActivity.this)
+                            LocalizationHelper.dialogBuilder(EyeCareActivity.this)
                                 .setTitle("Разрешение «Поверх других окон»")
                                 .setMessage("Без Root-доступа подъём уровня чёрного OLED (#040404) работает через аппаратный слой SurfaceFlinger (HWC).\n\nРазрешите отображение поверх других окон (или подключите Shizuku).")
                                 .setPositiveButton("Открыть настройки", new DialogInterface.OnClickListener() {
@@ -494,16 +494,16 @@ public class EyeCareActivity extends Activity {
                                 .setNegativeButton("Отмена", null)
                                 .show();
                         } else if (result == EyeCareHelper.RESULT_OK_ROOT) {
-                            Toast.makeText(EyeCareActivity.this, "✨ Подъём чёрного активен (SurfaceFlinger Root): " + EyeCareHelper.formatBlackFloorLabel(true, level), Toast.LENGTH_SHORT).show();
+                            LocalizationHelper.toast(EyeCareActivity.this, "✨ Подъём чёрного активен (SurfaceFlinger Root): " + EyeCareHelper.formatBlackFloorLabel(true, level), Toast.LENGTH_SHORT).show();
                         } else if (result == EyeCareHelper.RESULT_OK_OVERLAY) {
                             if (needNotifPerm && Build.VERSION.SDK_INT >= 33) {
                                 try {
                                     requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1003);
                                 } catch (Throwable ignored) {}
                             }
-                            Toast.makeText(EyeCareActivity.this, "✨ Подъём чёрного активен (HWC Layer без Root): " + EyeCareHelper.formatBlackFloorLabel(true, level), Toast.LENGTH_SHORT).show();
+                            LocalizationHelper.toast(EyeCareActivity.this, "✨ Подъём чёрного активен (HWC Layer без Root): " + EyeCareHelper.formatBlackFloorLabel(true, level), Toast.LENGTH_SHORT).show();
                         } else {
-                            Toast.makeText(EyeCareActivity.this, "Подъём уровня чёрного отключён (#000000)", Toast.LENGTH_SHORT).show();
+                            LocalizationHelper.toast(EyeCareActivity.this, "Подъём уровня чёрного отключён (#000000)", Toast.LENGTH_SHORT).show();
                         }
                         mHandler.postDelayed(new Runnable() {
                             @Override public void run() { updateUI(); }

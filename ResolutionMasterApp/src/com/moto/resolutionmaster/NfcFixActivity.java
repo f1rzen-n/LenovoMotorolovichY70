@@ -11,7 +11,7 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
-public class NfcFixActivity extends Activity {
+public class NfcFixActivity extends BaseActivity {
 
     private final Handler mHandler = new Handler(Looper.getMainLooper());
 
@@ -78,7 +78,7 @@ public class NfcFixActivity extends Activity {
                 @Override
                 public void onClick(View v) {
                     if (!ShellHelper.isShizukuPermissionGranted() && !ShellHelper.isRootAvailable()) {
-                        new AlertDialog.Builder(NfcFixActivity.this)
+                        LocalizationHelper.dialogBuilder(NfcFixActivity.this)
                             .setTitle("Требуется Shizuku или Root")
                             .setMessage("Для активации фикса NFC выберите удобный вариант:\n\n" +
                                 "1. Shizuku (без ПК) — активируйте Shizuku через «Беспроводную отладку», и фикс применится в 1 клик прямо на телефоне.\n\n" +
@@ -116,7 +116,7 @@ public class NfcFixActivity extends Activity {
                                 public void run() {
                                     applyNfcInfoToViews(updatedInfo);
                                     if (ok || updatedInfo.status == NfcFixHelper.NfcStatus.FIXED_100_PERCENT) {
-                                        new AlertDialog.Builder(NfcFixActivity.this)
+                                        LocalizationHelper.dialogBuilder(NfcFixActivity.this)
                                             .setTitle("Фикс NFC успешно применён! ⚡")
                                             .setMessage("Таблица маршрутизации контроллера перенаправлена на Host Android (DH, DH, DH):\n\n" +
                                                 "• Empty AID ➔ 0x00 (DH)\n" +
@@ -127,7 +127,7 @@ public class NfcFixActivity extends Activity {
                                             .setPositiveButton("Отлично", null)
                                             .show();
                                     } else {
-                                        Toast.makeText(NfcFixActivity.this, "Ошибка применения фикса (проверьте права Shizuku/Root)", Toast.LENGTH_LONG).show();
+                                        LocalizationHelper.toast(NfcFixActivity.this, "Ошибка применения фикса (проверьте права Shizuku/Root)", Toast.LENGTH_LONG).show();
                                     }
                                 }
                             });
@@ -150,13 +150,13 @@ public class NfcFixActivity extends Activity {
                 public void onClick(View v) {
                     java.io.File zip = NfcFixHelper.exportModuleZip(NfcFixActivity.this);
                     if (zip != null && zip.exists()) {
-                        new AlertDialog.Builder(NfcFixActivity.this)
+                        LocalizationHelper.dialogBuilder(NfcFixActivity.this)
                             .setTitle("ZIP-модуль создан! 📦")
                             .setMessage("Файл успешно сохранен в папку Загрузки:\n\n" + zip.getAbsolutePath() + "\n\nКак прошить:\n1. Откройте приложение Magisk (или KernelSU / APatch)\n2. Перейдите во вкладку «Модули»\n3. Нажмите «Установить из хранилища» и выберите этот ZIP\n4. Перезагрузите устройство.")
                             .setPositiveButton("Отлично", null)
                             .show();
                     } else {
-                        Toast.makeText(NfcFixActivity.this, "Не удалось сохранить ZIP-архив", Toast.LENGTH_SHORT).show();
+                        LocalizationHelper.toast(NfcFixActivity.this, "Не удалось сохранить ZIP-архив", Toast.LENGTH_SHORT).show();
                     }
                 }
             });
@@ -211,7 +211,7 @@ public class NfcFixActivity extends Activity {
     }
 
     private void showNfcRollbackDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        AlertDialog.Builder builder = LocalizationHelper.dialogBuilder(this);
         builder.setTitle("Откат фикса NFC к заводскому стоку");
         builder.setMessage(
             "Откат вернет маршруты NFC к исходному заводскому состоянию (eSE1):\n\n" +
@@ -245,13 +245,13 @@ public class NfcFixActivity extends Activity {
                                 public void run() {
                                     applyNfcInfoToViews(updatedInfo);
                                     if (ok || updatedInfo.status == NfcFixHelper.NfcStatus.FACTORY_STOCK) {
-                                        new AlertDialog.Builder(NfcFixActivity.this)
+                                        LocalizationHelper.dialogBuilder(NfcFixActivity.this)
                                             .setTitle("NFC возвращен к стоку! 🔄")
                                             .setMessage("Маршруты контроллера успешно переведены в заводской режим (eSE1, eSE1, eSE1). Перезагрузка не требуется.")
                                             .setPositiveButton("Понятно", null)
                                             .show();
                                     } else {
-                                        Toast.makeText(NfcFixActivity.this, "Сброс выполнен", Toast.LENGTH_SHORT).show();
+                                        LocalizationHelper.toast(NfcFixActivity.this, "Сброс выполнен", Toast.LENGTH_SHORT).show();
                                     }
                                 }
                             });
@@ -273,13 +273,13 @@ public class NfcFixActivity extends Activity {
             public void onClick(DialogInterface dialog, int which) {
                 java.io.File zip = NfcFixHelper.exportRollbackZip(NfcFixActivity.this);
                 if (zip != null && zip.exists()) {
-                    new AlertDialog.Builder(NfcFixActivity.this)
+                    LocalizationHelper.dialogBuilder(NfcFixActivity.this)
                         .setTitle("ZIP отката создан! 📦")
                         .setMessage("Файл успешно сохранен в Загрузки:\n\n" + zip.getAbsolutePath() + "\n\nПрошейте этот архив в Magisk / KernelSU (Модули -> Установить из хранилища) для возврата к стоку.")
                         .setPositiveButton("Понятно", null)
                         .show();
                 } else {
-                    Toast.makeText(NfcFixActivity.this, "Не удалось создать ZIP отката", Toast.LENGTH_SHORT).show();
+                    LocalizationHelper.toast(NfcFixActivity.this, "Не удалось создать ZIP отката", Toast.LENGTH_SHORT).show();
                 }
             }
         });

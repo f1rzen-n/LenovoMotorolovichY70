@@ -18,7 +18,7 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
-public class NetworkSpeedActivity extends Activity {
+public class NetworkSpeedActivity extends BaseActivity {
 
     private static final int REQ_POST_NOTIFICATIONS = 1002;
     private final Handler mHandler = new Handler(Looper.getMainLooper());
@@ -91,7 +91,7 @@ public class NetworkSpeedActivity extends Activity {
                     if (mUpdatingUI) return;
                     NetworkSpeedHelper.setHideOnIdleEnabled(NetworkSpeedActivity.this, isChecked);
                     updateUI();
-                    Toast.makeText(NetworkSpeedActivity.this,
+                    LocalizationHelper.toast(NetworkSpeedActivity.this,
                         isChecked ? "💤 Индикатор будет скрываться при 0 КБ/с" : "📶 Индикатор виден всегда",
                         Toast.LENGTH_SHORT).show();
                 }
@@ -105,7 +105,7 @@ public class NetworkSpeedActivity extends Activity {
                     if (mUpdatingUI) return;
                     NetworkSpeedHelper.setAutoStartEnabled(NetworkSpeedActivity.this, isChecked);
                     updateUI();
-                    Toast.makeText(NetworkSpeedActivity.this,
+                    LocalizationHelper.toast(NetworkSpeedActivity.this,
                         isChecked ? "🔄 Автозапуск после перезагрузки: Вкл" : "🔄 Автозапуск: Выкл",
                         Toast.LENGTH_SHORT).show();
                 }
@@ -119,7 +119,7 @@ public class NetworkSpeedActivity extends Activity {
                     if (mUpdatingUI) return;
                     NetworkSpeedHelper.setBitsMode(NetworkSpeedActivity.this, isChecked);
                     updateUI();
-                    Toast.makeText(NetworkSpeedActivity.this,
+                    LocalizationHelper.toast(NetworkSpeedActivity.this,
                         isChecked ? "📊 Единицы: Кбит/с • Мбит/с" : "📊 Единицы: КБ/с • МБ/с",
                         Toast.LENGTH_SHORT).show();
                 }
@@ -138,7 +138,7 @@ public class NetworkSpeedActivity extends Activity {
                                 @Override
                                 public void run() {
                                     updateUI();
-                                    Toast.makeText(NetworkSpeedActivity.this,
+                                    LocalizationHelper.toast(NetworkSpeedActivity.this,
                                         "👁️ Вид индикатора: " + NetworkSpeedHelper.getIconModeLabel(mode),
                                         Toast.LENGTH_SHORT).show();
                                 }
@@ -202,10 +202,10 @@ public class NetworkSpeedActivity extends Activity {
                             if (android.os.Build.VERSION.SDK_INT >= 33) {
                                 requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, REQ_POST_NOTIFICATIONS);
                             } else {
-                                Toast.makeText(NetworkSpeedActivity.this, "Разрешите уведомления для отображения скорости", Toast.LENGTH_LONG).show();
+                                LocalizationHelper.toast(NetworkSpeedActivity.this, "Разрешите уведомления для отображения скорости", Toast.LENGTH_LONG).show();
                             }
                         } else if (result == NetworkSpeedHelper.RESULT_NEED_OVERLAY_PERM) {
-                            new AlertDialog.Builder(NetworkSpeedActivity.this)
+                            LocalizationHelper.dialogBuilder(NetworkSpeedActivity.this)
                                 .setTitle("Разрешение «Поверх других окон»")
                                 .setMessage("Чтобы закрепить скорость интернета справа у батареи, разрешите отображение поверх других окон (или подключите Shizuku).")
                                 .setPositiveButton("Открыть настройки", new DialogInterface.OnClickListener() {
@@ -221,11 +221,11 @@ public class NetworkSpeedActivity extends Activity {
                                 .setNegativeButton("Отмена", null)
                                 .show();
                         } else if (result == NetworkSpeedHelper.RESULT_OK_NATIVE_ROOT) {
-                            Toast.makeText(NetworkSpeedActivity.this, "📶 Нативный индикатор скорости Motorola активирован (Root)!", Toast.LENGTH_SHORT).show();
+                            LocalizationHelper.toast(NetworkSpeedActivity.this, "📶 Нативный индикатор скорости Motorola активирован (Root)!", Toast.LENGTH_SHORT).show();
                         } else if (result == NetworkSpeedHelper.RESULT_OK_SERVICE) {
-                            Toast.makeText(NetworkSpeedActivity.this, "📶 Скорость интернета в статус-баре включена!", Toast.LENGTH_SHORT).show();
+                            LocalizationHelper.toast(NetworkSpeedActivity.this, "📶 Скорость интернета в статус-баре включена!", Toast.LENGTH_SHORT).show();
                         } else {
-                            Toast.makeText(NetworkSpeedActivity.this, "Индикатор скорости отключён", Toast.LENGTH_SHORT).show();
+                            LocalizationHelper.toast(NetworkSpeedActivity.this, "Индикатор скорости отключён", Toast.LENGTH_SHORT).show();
                         }
                         mHandler.postDelayed(new Runnable() {
                             @Override

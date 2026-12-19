@@ -23,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class AppCloneActivity extends Activity {
+public class AppCloneActivity extends BaseActivity {
 
     private TextView tvCloneStatus;
     private EditText etSearch;
@@ -90,7 +90,7 @@ public class AppCloneActivity extends Activity {
                                 @Override
                                 public void run() {
                                     if (!res.launched) {
-                                        Toast.makeText(AppCloneActivity.this, res.message, Toast.LENGTH_LONG).show();
+                                        LocalizationHelper.toast(AppCloneActivity.this, res.message, Toast.LENGTH_LONG).show();
                                     }
                                 }
                             });
@@ -127,16 +127,16 @@ public class AppCloneActivity extends Activity {
                 @Override
                 public void onClick(View v) {
                     if (!ShellHelper.isShizukuPermissionGranted() && !ShellHelper.isRootAvailable()) {
-                        Toast.makeText(AppCloneActivity.this, "Требуется Shizuku или Root", Toast.LENGTH_SHORT).show();
+                        LocalizationHelper.toast(AppCloneActivity.this, "Требуется Shizuku или Root", Toast.LENGTH_SHORT).show();
                         return;
                     }
-                    new AlertDialog.Builder(AppCloneActivity.this)
+                    LocalizationHelper.dialogBuilder(AppCloneActivity.this)
                         .setTitle("Удалить профиль клона?")
                         .setMessage("Полностью удалит системный профиль CloneApps (" + activeCloneUsers + ") вместе со всеми клонированными приложениями, данными и фоновыми системными копиями (Google Play, Gboard и т.д.).")
                         .setPositiveButton("Удалить профиль", new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int which) {
-                                Toast.makeText(AppCloneActivity.this, "⏳ Удаление профиля клона...", Toast.LENGTH_SHORT).show();
+                                LocalizationHelper.toast(AppCloneActivity.this, "⏳ Удаление профиля клона...", Toast.LENGTH_SHORT).show();
                                 new Thread(new Runnable() {
                                     @Override
                                     public void run() {
@@ -144,7 +144,7 @@ public class AppCloneActivity extends Activity {
                                         runOnUiThread(new Runnable() {
                                             @Override
                                             public void run() {
-                                                Toast.makeText(AppCloneActivity.this, res.message, Toast.LENGTH_LONG).show();
+                                                LocalizationHelper.toast(AppCloneActivity.this, res.message, Toast.LENGTH_LONG).show();
                                                 loadData();
                                             }
                                         });
@@ -249,7 +249,7 @@ public class AppCloneActivity extends Activity {
 
     private void onAppClicked(final AppCloneHelper.CloneAppItem item) {
         if (!ShellHelper.isShizukuPermissionGranted() && !ShellHelper.isRootAvailable()) {
-            Toast.makeText(this, "Подключите Shizuku на главном экране", Toast.LENGTH_LONG).show();
+            LocalizationHelper.toast(this, "Подключите Shizuku на главном экране", Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -259,7 +259,7 @@ public class AppCloneActivity extends Activity {
                 "📌 Ярлык на рабочий стол",
                 "🗑️ Удалить клон"
             };
-            new AlertDialog.Builder(this)
+            LocalizationHelper.dialogBuilder(this)
                 .setTitle(item.label + " (Клон #" + item.cloneUserId + ")")
                 .setItems(actions, new DialogInterface.OnClickListener() {
                     @Override
@@ -274,7 +274,7 @@ public class AppCloneActivity extends Activity {
                                         @Override
                                         public void run() {
                                             if (!res.success) {
-                                                Toast.makeText(AppCloneActivity.this, res.message, Toast.LENGTH_LONG).show();
+                                                LocalizationHelper.toast(AppCloneActivity.this, res.message, Toast.LENGTH_LONG).show();
                                             }
                                         }
                                     });
@@ -283,7 +283,7 @@ public class AppCloneActivity extends Activity {
                         } else if (which == 1) {
                             AppCloneHelper.CloneResult pinRes = AppCloneHelper.pinCloneShortcut(
                                 AppCloneActivity.this, item.packageName, item.label, item.cloneUserId);
-                            Toast.makeText(AppCloneActivity.this, pinRes.message, Toast.LENGTH_LONG).show();
+                            LocalizationHelper.toast(AppCloneActivity.this, pinRes.message, Toast.LENGTH_LONG).show();
                         } else if (which == 2) {
                             new Thread(new Runnable() {
                                 @Override
@@ -293,7 +293,7 @@ public class AppCloneActivity extends Activity {
                                     runOnUiThread(new Runnable() {
                                         @Override
                                         public void run() {
-                                            Toast.makeText(AppCloneActivity.this, res.message, Toast.LENGTH_SHORT).show();
+                                            LocalizationHelper.toast(AppCloneActivity.this, res.message, Toast.LENGTH_SHORT).show();
                                             loadData();
                                         }
                                     });
@@ -305,13 +305,13 @@ public class AppCloneActivity extends Activity {
                 .setNegativeButton("Отмена", null)
                 .show();
         } else {
-            new AlertDialog.Builder(this)
+            LocalizationHelper.dialogBuilder(this)
                 .setTitle("Клонировать " + item.label + "?")
                 .setMessage("Пакет: " + item.packageName + "\n\nСоздаст независимую копию в системном профиле CLONE без Root.\n\n⚠️ Штатный лаунчер Motorola RETEU не показывает иконки CLONE в меню всех приложений — сразу после создания мы предложим закрепить ярлык «" + item.label + " (Клон)» на рабочем столе (также его можно запустить или закрепить повторно прямо из этого списка).")
                 .setPositiveButton("Создать клон", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        Toast.makeText(AppCloneActivity.this, "⏳ Создание клона...", Toast.LENGTH_SHORT).show();
+                        LocalizationHelper.toast(AppCloneActivity.this, "⏳ Создание клона...", Toast.LENGTH_SHORT).show();
                         new Thread(new Runnable() {
                             @Override
                             public void run() {
@@ -323,10 +323,10 @@ public class AppCloneActivity extends Activity {
                                         if (res.success && res.cloneUserId > 0) {
                                             AppCloneHelper.CloneResult pinRes = AppCloneHelper.pinCloneShortcut(
                                                 AppCloneActivity.this, item.packageName, item.label, res.cloneUserId);
-                                            Toast.makeText(AppCloneActivity.this,
+                                            LocalizationHelper.toast(AppCloneActivity.this,
                                                 res.message + "\n" + pinRes.message, Toast.LENGTH_LONG).show();
                                         } else {
-                                            Toast.makeText(AppCloneActivity.this, res.message, Toast.LENGTH_LONG).show();
+                                            LocalizationHelper.toast(AppCloneActivity.this, res.message, Toast.LENGTH_LONG).show();
                                         }
                                         loadData();
                                     }

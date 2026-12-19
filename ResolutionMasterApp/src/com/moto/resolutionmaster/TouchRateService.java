@@ -98,10 +98,10 @@ public class TouchRateService extends Service {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(
                 CHANNEL_ID,
-                "Отклик сенсора 300+ Гц",
+                LocalizationHelper.t("Отклик сенсора 300+ Гц"),
                 NotificationManager.IMPORTANCE_MIN
             );
-            channel.setDescription("Автовосстановление частоты опроса тача после пробуждения экрана");
+            channel.setDescription(LocalizationHelper.t("Автовосстановление частоты опроса тача после пробуждения экрана"));
             channel.enableVibration(false);
             channel.setShowBadge(false);
             NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
@@ -122,8 +122,8 @@ public class TouchRateService extends Service {
 
             int desired = TouchRateHelper.getDesiredMode(this);
             builder.setSmallIcon(R.drawable.ic_cat_touch)
-                   .setContentTitle("Отклик сенсора (Root)")
-                   .setContentText("Автовосстановление: " + TouchRateHelper.getModeLabel(desired))
+                   .setContentTitle(LocalizationHelper.t("Отклик сенсора (Root)"))
+                   .setContentText(LocalizationHelper.t("Автовосстановление: " + TouchRateHelper.getModeLabel(desired)))
                    .setContentIntent(pi)
                    .setOngoing(true);
 

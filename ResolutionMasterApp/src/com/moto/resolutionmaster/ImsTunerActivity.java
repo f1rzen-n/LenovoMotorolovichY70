@@ -18,7 +18,7 @@ import java.util.List;
  * Activity for unlocking VoLTE, VoWiFi, VoNR, 5G SA, Cross-SIM, ViLTE, UT/LTE+,
  * and optional IMS APN via {@link ImsTunerInstrumentation}.
  */
-public class ImsTunerActivity extends Activity {
+public class ImsTunerActivity extends BaseActivity {
 
     private Button btnBack;
     private Button btnSim1;
@@ -242,7 +242,7 @@ public class ImsTunerActivity extends Activity {
 
     private void applyCurrentSim() {
         if (mBusy || mSims.isEmpty()) {
-            if (mSims.isEmpty()) Toast.makeText(this, "Нет активной SIM для применения", Toast.LENGTH_SHORT).show();
+            if (mSims.isEmpty()) LocalizationHelper.toast(this, "Нет активной SIM для применения", Toast.LENGTH_SHORT).show();
             return;
         }
         final ImsTunerHelper.SimStatus sim = mSims.get(mSelectedIdx);
@@ -280,10 +280,10 @@ public class ImsTunerActivity extends Activity {
                                         + (apn ? ", +IMS APN" : "")
                                         + ") • IMS: " + (reg ? "Зарегистрирован ✓" : "Ожидает");
                             } catch (Throwable ignored) {}
-                            Toast.makeText(ImsTunerActivity.this, msg, Toast.LENGTH_LONG).show();
+                            LocalizationHelper.toast(ImsTunerActivity.this, msg, Toast.LENGTH_LONG).show();
                             loadData();
                         } else {
-                            Toast.makeText(ImsTunerActivity.this, "Ошибка: " + res.error, Toast.LENGTH_LONG).show();
+                            LocalizationHelper.toast(ImsTunerActivity.this, "Ошибка: " + res.error, Toast.LENGTH_LONG).show();
                         }
                     }
                 });
@@ -305,10 +305,10 @@ public class ImsTunerActivity extends Activity {
                     public void run() {
                         setBusy(false, null);
                         if (res.ok) {
-                            Toast.makeText(ImsTunerActivity.this, "Профиль SIM сброшен на сток ✓", Toast.LENGTH_SHORT).show();
+                            LocalizationHelper.toast(ImsTunerActivity.this, "Профиль SIM сброшен на сток ✓", Toast.LENGTH_SHORT).show();
                             loadData();
                         } else {
-                            Toast.makeText(ImsTunerActivity.this, "Ошибка сброса: " + res.error, Toast.LENGTH_LONG).show();
+                            LocalizationHelper.toast(ImsTunerActivity.this, "Ошибка сброса: " + res.error, Toast.LENGTH_LONG).show();
                         }
                     }
                 });

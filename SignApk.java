@@ -1,4 +1,5 @@
 import com.android.apksig.ApkSigner;
+import com.android.apksig.ApkVerifier;
 import java.io.File;
 import java.io.FileInputStream;
 import java.security.KeyStore;
@@ -33,6 +34,18 @@ public class SignApk {
                 .setV3SigningEnabled(true);
 
         builder.build().sign();
-        System.out.println("Signed APK with v1, v2, v3 schemes successfully!");
+
+        ApkVerifier.Result verification = new ApkVerifier.Builder(outApk)
+                .setMinCheckedPlatformVersion(23)
+                .build()
+                .verify();
+        boolean allSchemesVerified = verification.isVerified()
+                && verification.isVerifiedUsingV1Scheme()
+                && verification.isVerifiedUsingV2Scheme()
+                && verification.isVerifiedUsingV3Scheme();
+        if (!allSchemesVerified) {
+            throw new IllegalStateException("APK signature verification failed: " + verification.getErrors());
+        }
+        System.out.println("Signed and verified APK with v1, v2, v3 schemes successfully!");
     }
 }

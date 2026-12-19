@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class GameDownscaleActivity extends Activity {
+public class GameDownscaleActivity extends BaseActivity {
 
     private TextView tvServiceStatus;
     private CheckBox cbForceStop;
@@ -205,7 +205,7 @@ public class GameDownscaleActivity extends Activity {
             }
         }
 
-        new AlertDialog.Builder(this)
+        LocalizationHelper.dialogBuilder(this)
             .setTitle(item.label)
             .setItems(labels, new DialogInterface.OnClickListener() {
                 @Override
@@ -222,7 +222,7 @@ public class GameDownscaleActivity extends Activity {
                                 public void run() {
                                     item.currentRatio = res.actualRatio;
                                     adapter.notifyDataSetChanged();
-                                    Toast.makeText(GameDownscaleActivity.this, res.message, Toast.LENGTH_SHORT).show();
+                                    LocalizationHelper.toast(GameDownscaleActivity.this, res.message, Toast.LENGTH_SHORT).show();
                                 }
                             });
                         }
@@ -239,7 +239,7 @@ public class GameDownscaleActivity extends Activity {
             if (item.currentRatio < 0.99f) modified.add(item);
         }
         if (modified.isEmpty()) {
-            Toast.makeText(this, "Все приложения уже на 100%", Toast.LENGTH_SHORT).show();
+            LocalizationHelper.toast(this, "Все приложения уже на 100%", Toast.LENGTH_SHORT).show();
             return;
         }
         new Thread(new Runnable() {
@@ -258,7 +258,7 @@ public class GameDownscaleActivity extends Activity {
                     @Override
                     public void run() {
                         adapter.notifyDataSetChanged();
-                        Toast.makeText(GameDownscaleActivity.this,
+                        LocalizationHelper.toast(GameDownscaleActivity.this,
                             "Сброшено в 100%: " + okCount + " из " + modified.size(), Toast.LENGTH_SHORT).show();
                     }
                 });

@@ -33,6 +33,7 @@ java = find_tool('java')
 keytool = find_tool('keytool')
 
 aapt2 = os.path.join(bt_dir, 'aapt2.exe')
+zipalign = os.path.join(bt_dir, 'zipalign.exe')
 r8 = os.path.join(bt_dir, 'r8.jar')
 android_jar = os.path.join(bt_dir, 'android.jar')
 apksig_jar = os.path.join(bt_dir, 'apksig.jar')
@@ -44,6 +45,10 @@ if os.path.exists(compiled_res):
 unaligned_apk = os.path.join(app_dir, 'ResolutionMaster_unaligned.apk')
 if os.path.exists(unaligned_apk):
     os.remove(unaligned_apk)
+
+aligned_apk = os.path.join(app_dir, 'ResolutionMaster_aligned.apk')
+if os.path.exists(aligned_apk):
+    os.remove(aligned_apk)
 
 signed_apk = os.path.join(app_dir, 'ResolutionMaster_signed.apk')
 if os.path.exists(signed_apk):
@@ -67,10 +72,16 @@ print("aapt2 link:", res.stdout, res.stderr)
 if res.returncode != 0:
     exit(1)
 
-# Collect Shizuku JARs
-shizuku_jars = sorted(glob.glob(os.path.join(shizuku_dir, '*.jar')))
+# Collect Shizuku JARs and the compile-only AndroidX annotation metadata
+shizuku_jars = sorted(
+    j for j in glob.glob(os.path.join(shizuku_dir, '*.jar'))
+    if not os.path.basename(j).startswith('annotation-')
+)
+annotation_jar = os.path.join(shizuku_dir, 'annotation-1.2.0.jar')
+if not os.path.exists(annotation_jar):
+    raise FileNotFoundError("Missing compile-only dependency: " + annotation_jar)
 print("Found Shizuku JARs:", [os.path.basename(j) for j in shizuku_jars])
-javac_cp = f"{android_jar};{';'.join(shizuku_jars)}"
+javac_cp = f"{android_jar};{';'.join(shizuku_jars + [annotation_jar])}"
 
 # Step 3: Compile Java with javac (-encoding UTF-8)
 print("3. Compiling Java sources with javac (UTF-8)...")
@@ -112,32 +123,46 @@ with zipfile.ZipFile(unaligned_apk, 'a') as apk:
                 apk.write(full_path, rel_path)
                 print(f"   Added {rel_path} ({os.path.getsize(full_path)} bytes)")
 
-# Step 6: Create debug keystore if not exists
+# Step 6: Align uncompressed entries before signing
+print("6. Aligning APK with zipalign...")
+res = subprocess.run([zipalign, '-f', '-p', '4', unaligned_apk, aligned_apk], capture_output=True, text=True, encoding='utf-8', errors='replace')
+print("zipalign:", res.stdout, res.stderr)
+if res.returncode != 0:
+    exit(1)
+
+# Step 7: Create debug keystore if not exists
 keystore = os.path.join(base_dir, 'debug.keystore')
 if not os.path.exists(keystore):
-    print("6. Creating debug keystore...")
+    print("7. Creating debug keystore...")
     subprocess.run([keytool, '-genkey', '-v', '-keystore', keystore, '-storepass', 'android', '-alias', 'androiddebugkey', '-keypass', 'android', '-keyalg', 'RSA', '-keysize', '2048', '-validity', '10000', '-dname', 'CN=Android Debug,O=Android,C=US'], capture_output=True)
 
-# Step 7: Sign APK with ApkSigner (v1, v2, v3)
-print("7. Signing APK with v1, v2, v3 schemes...")
+# Step 8: Sign APK with ApkSigner (v1, v2, v3)
+print("8. Signing APK with v1, v2, v3 schemes...")
 sign_apk_class = os.path.join(base_dir, 'SignApk.class')
 sign_apk_java = os.path.join(base_dir, 'SignApk.java')
-if not os.path.exists(sign_apk_class):
+if not os.path.exists(sign_apk_class) or os.path.getmtime(sign_apk_java) > os.path.getmtime(sign_apk_class):
     subprocess.run([javac, '-cp', apksig_jar, sign_apk_java], check=True)
 
-res = subprocess.run([java, '-cp', f'{apksig_jar};{base_dir}', 'SignApk', unaligned_apk, signed_apk, keystore, 'android', 'androiddebugkey'], capture_output=True, text=True, encoding='utf-8', errors='replace')
+res = subprocess.run([java, '-cp', f'{apksig_jar};{base_dir}', 'SignApk', aligned_apk, signed_apk, keystore, 'android', 'androiddebugkey'], capture_output=True, text=True, encoding='utf-8', errors='replace')
 print("ApkSigner:", res.stdout, res.stderr)
 if res.returncode != 0:
     exit(1)
 
+# Step 9: Verify that signing preserved ZIP alignment
+print("9. Verifying signed APK alignment...")
+res = subprocess.run([zipalign, '-c', '-p', '4', signed_apk], capture_output=True, text=True, encoding='utf-8', errors='replace')
+print("zipalign verify:", res.stdout, res.stderr)
+if res.returncode != 0:
+    exit(1)
+
 # Copy final release artifact
-release_apk_v35 = os.path.join(base_dir, 'LenovoMotorolovichY70_v3.5.apk')
-shutil.copy2(signed_apk, release_apk_v35)
-release_4pda = os.path.join(base_dir, '4pda_release', 'LenovoMotorolovichY70_v3.5.apk')
+release_apk_v36 = os.path.join(base_dir, 'LenovoMotorolovichY70_v3.6.apk')
+shutil.copy2(signed_apk, release_apk_v36)
+release_4pda = os.path.join(base_dir, '4pda_release', 'LenovoMotorolovichY70_v3.6.apk')
 os.makedirs(os.path.join(base_dir, '4pda_release'), exist_ok=True)
 shutil.copy2(signed_apk, release_4pda)
 
-print("\nSUCCESS! APK built and signed successfully at:")
+print("\nSUCCESS! APK built, aligned and signed successfully at:")
 print(signed_apk)
-print("Release v3.5 copy created at:", release_apk_v35)
-print("APK file size:", os.path.getsize(release_apk_v35), "bytes")
+print("Release v3.6 copy created at:", release_apk_v36)
+print("APK file size:", os.path.getsize(release_apk_v36), "bytes")

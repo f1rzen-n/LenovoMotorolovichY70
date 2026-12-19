@@ -98,10 +98,10 @@ public class ResolutionTileService extends TileService {
         }
 
         tile.setState(Tile.STATE_ACTIVE);
-        tile.setLabel(label);
+        tile.setLabel(LocalizationHelper.t(label));
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            tile.setSubtitle(subtitle);
+            tile.setSubtitle(LocalizationHelper.t(subtitle));
         }
 
         try {

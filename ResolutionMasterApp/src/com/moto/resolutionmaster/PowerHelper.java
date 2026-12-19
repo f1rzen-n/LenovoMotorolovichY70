@@ -425,7 +425,7 @@ public class PowerHelper {
         String dur = "";
         int dp = val.indexOf("duration:");
         if (dp > 0) dur = " (" + shortenDuration(val.substring(dp + 9).trim()) + ")";
-        return label + ": " + mahPart + " мАч" + dur;
+        return label + ": " + mahPart + " mAh" + dur;
     }
 
     private static String compactTimes(String rest) {
@@ -433,16 +433,16 @@ public class PowerHelper {
         StringBuilder sb = new StringBuilder();
         Matcher fg = Pattern.compile("fg:\\s*([0-9.,]+)\\s*\\(([^)]+)\\)").matcher(rest);
         if (fg.find()) {
-            sb.append("акт ").append(fg.group(1)).append("мАч (").append(shortenDuration(fg.group(2))).append(")");
+            sb.append("акт ").append(fg.group(1)).append("mAh (").append(shortenDuration(fg.group(2))).append(")");
         }
         Matcher fgs = Pattern.compile("fgs:\\s*([0-9.,]+)\\s*\\(([^)]+)\\)").matcher(rest);
         if (fgs.find()) {
             if (sb.length() > 0) sb.append(" • ");
-            sb.append("службы ").append(fgs.group(1)).append("мАч");
+            sb.append("службы ").append(fgs.group(1)).append("mAh");
         }
         Matcher bg = Pattern.compile("bg:\\s*([0-9.,]+)").matcher(rest);
         if (bg.find() && sb.length() == 0) {
-            sb.append("фон ").append(bg.group(1)).append(" мАч");
+            sb.append("фон ").append(bg.group(1)).append(" mAh");
         }
         return sb.toString();
     }

@@ -81,10 +81,10 @@ public class RefreshRateTileService extends TileService {
         }
 
         tile.setState(state);
-        tile.setLabel(numberStr);
+        tile.setLabel(LocalizationHelper.t(numberStr));
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            tile.setSubtitle(subtitle);
+            tile.setSubtitle(LocalizationHelper.t(subtitle));
         }
 
         try {

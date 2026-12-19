@@ -2,16 +2,16 @@
   <img src="logo.png" width="128" height="128" alt="LenovoMotorolovichY70 Logo">
 </p>
 
-<h1 align="center">LenovoMotorolovichY70 v3.5</h1>
+<h1 align="center">LenovoMotorolovichY70 v3.6</h1>
 
 <p align="center">
   <a href="https://github.com/f1rzen-n"><img src="https://img.shields.io/badge/Author-nik.reneyj%20(@f1rzen--n)-blueviolet.svg" alt="Author"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Version-v3.5-purple.svg" alt="Version"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Version-v3.6-purple.svg" alt="Version"></a>
   <a href="#"><img src="https://img.shields.io/badge/Platform-Android%2012%2B-green.svg" alt="Platform"></a>
   <a href="#"><img src="https://img.shields.io/badge/Device-Lenovo%20Legion%20Y70%20%7C%20Moto%20Edge%2070%20Max-blue.svg" alt="Device"></a>
-  <a href="#"><img src="https://img.shields.io/badge/SoC-Snapdragon%208%2B%20Gen%201-orange.svg" alt="SoC"></a>
+  <a href="#"><img src="https://img.shields.io/badge/SoC-Snapdragon%208%20Gen%205-orange.svg" alt="SoC"></a>
   <a href="#"><img src="https://img.shields.io/badge/Access-Shizuku%20(No%20Root)%20%7C%20Root-red.svg" alt="Access"></a>
-  <a href="#"><img src="https://img.shields.io/badge/APK%20Size-~1068%20KB-brightgreen.svg" alt="APK Size"></a>
+  <a href="#"><img src="https://img.shields.io/badge/APK%20Size-~1260%20KB-brightgreen.svg" alt="APK Size"></a>
   <a href="#"><img src="https://img.shields.io/badge/Telemetry-None%20%2F%20No%20Ads-success.svg" alt="Telemetry"></a>
   <a href="https://4pda.to/forum/index.php?showtopic=1121132"><img src="https://img.shields.io/badge/Forum-4PDA-blue.svg" alt="4PDA"></a>
 </p>
@@ -73,6 +73,17 @@
 ### 10. Фикс NFC
 * Маршрутизация NFC на процессор хоста (DH 0x00) для 100% терминалов РФ по методу [stepchansky на 4PDA](https://4pda.to/forum/index.php?showtopic=1121132&view=findpost&p=146040708).
 
+### 11. Temp Root через внешний Shark
+* Экран определяет прошивку и точный `uname -r`, проверяет версию провайдера `com.shark.kty`, ведёт журнал и после возврата из Shark подтверждает Root через фактический вывод `su` с `uid=0`.
+* Root-функции питания и тача открываются только после подтверждения; основной APK не содержит эксплойт и ничего не запускает автоматически.
+* Допускаются только два опубликованных Motorola kernel-профиля: `ab14987696` и `ab15950084`. Остальные версии, включая текущий `ab16880834`, блокируются до появления отдельного профиля.
+* Провайдер: [CYB3R0ID694/Shark-Moto](https://github.com/CYB3R0ID694/Shark-Moto) (GPL-3.0). Возможны kernel panic и перезагрузка; Play Integrity и работа банковских приложений не гарантируются.
+
+### 12. Русский и английский интерфейс
+* Кнопка `RU/EN` в шапке главного экрана переключает язык и сохраняет выбор. Начальный язык соответствует системной локали.
+* Локализованы все Activity, динамические статусы, диалоги, Toast, Quick Settings и уведомления. Названия установленных приложений остаются в исходном виде.
+* Локальный словарь содержит 1464 строки и не требует сети. Для обновления переводов после изменения UI: `python generate_english_strings.py`.
+
 ---
 
 ## Ссылки на 4PDA
@@ -84,13 +95,14 @@
 
 ## Сборка
 
-Проект компилируется автономным скриптом на Python (требуется установленный JDK 17+):
+Проект компилируется автономным скриптом на Python (требуется установленный JDK 17+).
+Пайплайн: `aapt2 → javac → D8 → zipalign (-p 4) → ApkSigner (v1/v2/v3) → проверка подписей и выравнивания подписанного APK`.
 
 ```bash
 python build_apk.py
 ```
 
-Готовый файл: `LenovoMotorolovichY70_v3.5.apk`.
+Готовый файл: `LenovoMotorolovichY70_v3.6.apk`.
 
 ---
 

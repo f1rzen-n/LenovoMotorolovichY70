@@ -129,10 +129,10 @@ public class AodTimeoutService extends Service {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(
                 CHANNEL_ID,
-                "Умное затухание AOD",
+                LocalizationHelper.t("Умное затухание AOD"),
                 NotificationManager.IMPORTANCE_MIN
             );
-            channel.setDescription("Фоновый таймер экономии заряда Always On Display");
+            channel.setDescription(LocalizationHelper.t("Фоновый таймер экономии заряда Always On Display"));
             channel.enableVibration(false);
             channel.setShowBadge(false);
             NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
@@ -158,8 +158,8 @@ public class AodTimeoutService extends Service {
             }
 
             builder.setSmallIcon(R.drawable.ic_cat_aod)
-                   .setContentTitle("Умное затухание AOD")
-                   .setContentText("Таймер: " + AodTimeoutHelper.getTimeoutSeconds(this) + " сек")
+                   .setContentTitle(LocalizationHelper.t("Умное затухание AOD"))
+                   .setContentText(LocalizationHelper.t("Таймер: " + AodTimeoutHelper.getTimeoutSeconds(this) + " сек"))
                    .setContentIntent(pi)
                    .setOngoing(true);
 

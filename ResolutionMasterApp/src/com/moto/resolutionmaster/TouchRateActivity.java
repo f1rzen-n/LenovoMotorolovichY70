@@ -21,7 +21,7 @@ import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Locale;
 
-public class TouchRateActivity extends Activity {
+public class TouchRateActivity extends BaseActivity {
 
     private TextView tvRootBadge;
     private TextView tvTouchStatus;
@@ -181,7 +181,7 @@ public class TouchRateActivity extends Activity {
                     public void run() {
                         setActionButtonsEnabled(true);
                         if (tvTouchLog != null) tvTouchLog.setText(res.message);
-                        Toast.makeText(TouchRateActivity.this, res.message, Toast.LENGTH_SHORT).show();
+                        LocalizationHelper.toast(TouchRateActivity.this, res.message, Toast.LENGTH_SHORT).show();
                         refreshStatus();
                     }
                 });

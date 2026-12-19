@@ -14,7 +14,7 @@ import java.util.List;
  * Lightweight invisible trampoline Activity started by pinned Home Screen shortcuts
  * for cloned apps (android.os.usertype.profile.CLONE).
  */
-public class CloneLaunchActivity extends Activity {
+public class CloneLaunchActivity extends BaseActivity {
 
     public static final String ACTION_LAUNCH_CLONE = "com.moto.resolutionmaster.LAUNCH_CLONE";
     public static final String EXTRA_PKG = "clone_pkg";
@@ -41,7 +41,7 @@ public class CloneLaunchActivity extends Activity {
         }
 
         if (pkg == null || pkg.trim().isEmpty() || uid <= 0) {
-            Toast.makeText(this, "Некорректный ярлык клона", Toast.LENGTH_SHORT).show();
+            LocalizationHelper.toast(this, "Некорректный ярлык клона", Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
@@ -89,7 +89,7 @@ public class CloneLaunchActivity extends Activity {
         new Handler(Looper.getMainLooper()).post(new Runnable() {
             @Override
             public void run() {
-                Toast.makeText(getApplicationContext(), msg, Toast.LENGTH_LONG).show();
+                LocalizationHelper.toast(getApplicationContext(), msg, Toast.LENGTH_LONG).show();
                 finish();
             }
         });

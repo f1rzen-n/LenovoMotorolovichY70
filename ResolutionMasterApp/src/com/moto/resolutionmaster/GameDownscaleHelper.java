@@ -35,6 +35,9 @@ public class GameDownscaleHelper {
     private static final int TX_GET_APP_OPT_STATE = 5;
     private static final int TX_SET_APP_OPT_STATE = 17;
 
+    private static boolean sMotoPerfBinderProbed;
+    private static IBinder sMotoPerfBinder;
+
     private static final long CHANGE_DOWNSCALED = 168419799L; // 0x0a09e1d7
 
     // Exact supported ratios and AOSP/Moto CompatChangeIds from GameDownscale.java
@@ -89,15 +92,20 @@ public class GameDownscaleHelper {
         }
     }
 
-    private static IBinder getMotoPerfBinder(Context context) {
+    private static synchronized IBinder getMotoPerfBinder(Context context) {
+        if (sMotoPerfBinderProbed) return sMotoPerfBinder;
+        if (isShellDownscaleAvailable()) return null;
+
+        sMotoPerfBinderProbed = true;
         DisplayManagerHelper.bypassHiddenApi(context);
         try {
             Class<?> smClass = Class.forName("android.os.ServiceManager");
             Method getService = smClass.getMethod("getService", String.class);
-            return (IBinder) getService.invoke(null, SERVICE_MOTO_PERF);
+            sMotoPerfBinder = (IBinder) getService.invoke(null, SERVICE_MOTO_PERF);
         } catch (Throwable ignored) {
-            return null;
+            sMotoPerfBinder = null;
         }
+        return sMotoPerfBinder;
     }
 
     public static boolean isDirectBinderAvailable(Context context) {
@@ -177,7 +185,7 @@ public class GameDownscaleHelper {
     public static float getAppDownscale(Context context, String packageName) {
         if (context == null || packageName == null) return 1.0f;
 
-        // 1. Direct Binder if SELinux allows
+        // 1. Direct Binder fallback when no shell backend is active
         IBinder binder = getMotoPerfBinder(context);
         if (binder != null) {
             Parcel data = Parcel.obtain();
@@ -235,7 +243,7 @@ public class GameDownscaleHelper {
         int targetIdx = getRatioIndex(rawRatio);
         float target = SUPPORTED_RATIOS[targetIdx];
 
-        // 1. Direct Binder path if accessible
+        // 1. Direct Binder path when no shell backend is active
         IBinder binder = getMotoPerfBinder(context);
         if (binder != null) {
             Parcel data = Parcel.obtain();

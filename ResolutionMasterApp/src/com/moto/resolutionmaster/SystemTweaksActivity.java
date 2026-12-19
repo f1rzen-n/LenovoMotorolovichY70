@@ -15,7 +15,7 @@ import android.widget.Toast;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-public class SystemTweaksActivity extends Activity {
+public class SystemTweaksActivity extends BaseActivity {
 
     private boolean mUpdatingUI = false;
 
@@ -127,7 +127,7 @@ public class SystemTweaksActivity extends Activity {
                                 @Override
                                 public void run() {
                                     refreshIconBlacklistUI();
-                                    Toast.makeText(SystemTweaksActivity.this, "Все системные иконки возвращены ✓", Toast.LENGTH_SHORT).show();
+                                    LocalizationHelper.toast(SystemTweaksActivity.this, "Все системные иконки возвращены ✓", Toast.LENGTH_SHORT).show();
                                 }
                             });
                         }
@@ -149,7 +149,7 @@ public class SystemTweaksActivity extends Activity {
                                 @Override
                                 public void run() {
                                     refreshStates();
-                                    Toast.makeText(SystemTweaksActivity.this,
+                                    LocalizationHelper.toast(SystemTweaksActivity.this,
                                         ok ? (isChecked ? "⏱️ Секунды в часах включены ✓" : "⏱️ Секунды в часах отключены")
                                            : "Требуется Shizuku или WRITE_SECURE_SETTINGS",
                                         Toast.LENGTH_SHORT).show();
@@ -177,7 +177,7 @@ public class SystemTweaksActivity extends Activity {
                                     public void run() {
                                         swHideNavbar.setEnabled(true);
                                         refreshStates();
-                                        Toast.makeText(SystemTweaksActivity.this,
+                                        LocalizationHelper.toast(SystemTweaksActivity.this,
                                             "Требуется Root (или Shizuku) для переключения панели навигации", Toast.LENGTH_LONG).show();
                                     }
                                 });
@@ -190,9 +190,9 @@ public class SystemTweaksActivity extends Activity {
                                     swHideNavbar.setEnabled(true);
                                     refreshStates();
                                     if (res.applied) {
-                                        Toast.makeText(SystemTweaksActivity.this, res.message, Toast.LENGTH_SHORT).show();
+                                        LocalizationHelper.toast(SystemTweaksActivity.this, res.message, Toast.LENGTH_SHORT).show();
                                     } else if (res.blockedByMotoPermission) {
-                                        new AlertDialog.Builder(SystemTweaksActivity.this)
+                                        LocalizationHelper.dialogBuilder(SystemTweaksActivity.this)
                                             .setTitle("Требуется Root (или меню Moto)")
                                             .setMessage("В прошивке Motorola RETEU ключ hide_gesture_pill защищён системной подписью (без Root SystemUI сразу возвращает оверлей hidegestural назад).\n\n" +
                                                 "• Нажмите «Открыть навигацию Moto», чтобы переключить скрытие полосы штатно.\n" +
@@ -206,7 +206,7 @@ public class SystemTweaksActivity extends Activity {
                                             .setNegativeButton("Понятно", null)
                                             .show();
                                     } else {
-                                        Toast.makeText(SystemTweaksActivity.this, res.message, Toast.LENGTH_LONG).show();
+                                        LocalizationHelper.toast(SystemTweaksActivity.this, res.message, Toast.LENGTH_LONG).show();
                                     }
                                 }
                             });
@@ -238,7 +238,7 @@ public class SystemTweaksActivity extends Activity {
                             public void run() {
                                 refreshStates();
                                 if (!res.launched) {
-                                    Toast.makeText(SystemTweaksActivity.this, res.message, Toast.LENGTH_LONG).show();
+                                    LocalizationHelper.toast(SystemTweaksActivity.this, res.message, Toast.LENGTH_LONG).show();
                                 }
                             }
                         });
@@ -332,7 +332,7 @@ public class SystemTweaksActivity extends Activity {
                             @Override
                             public void run() {
                                 refreshIconBlacklistUI();
-                                Toast.makeText(SystemTweaksActivity.this,
+                                LocalizationHelper.toast(SystemTweaksActivity.this,
                                     title + ": " + (shouldHide ? "Скрыта в статус-баре ✓" : "Показана"),
                                     Toast.LENGTH_SHORT).show();
                             }
@@ -373,7 +373,7 @@ public class SystemTweaksActivity extends Activity {
             checked[i] = current.contains(slots[i].slot);
         }
 
-        new AlertDialog.Builder(this)
+        LocalizationHelper.dialogBuilder(this)
             .setTitle("Отметьте иконки, которые нужно СКРЫТЬ")
             .setMultiChoiceItems(names, checked, new DialogInterface.OnMultiChoiceClickListener() {
                 @Override
@@ -397,7 +397,7 @@ public class SystemTweaksActivity extends Activity {
                                 @Override
                                 public void run() {
                                     refreshIconBlacklistUI();
-                                    Toast.makeText(SystemTweaksActivity.this, "Статус-бар обновлён ✓", Toast.LENGTH_SHORT).show();
+                                    LocalizationHelper.toast(SystemTweaksActivity.this, "Статус-бар обновлён ✓", Toast.LENGTH_SHORT).show();
                                 }
                             });
                         }

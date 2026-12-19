@@ -192,10 +192,10 @@ public class BlackFloorOverlayService extends Service {
             if (nm != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 NotificationChannel channel = new NotificationChannel(
                     CHANNEL_ID,
-                    "Анти-шлейф OLED (Black Floor)",
+                    LocalizationHelper.t("Анти-шлейф OLED (Black Floor)"),
                     NotificationManager.IMPORTANCE_MIN
                 );
-                channel.setDescription("Удерживает микро-уровень чёрного для устранения шлейфов OLED");
+                channel.setDescription(LocalizationHelper.t("Удерживает микро-уровень чёрного для устранения шлейфов OLED"));
                 channel.setShowBadge(false);
                 nm.createNotificationChannel(channel);
             }
@@ -222,16 +222,16 @@ public class BlackFloorOverlayService extends Service {
 
             Notification notif = builder
                 .setSmallIcon(R.drawable.ic_tile)
-                .setContentTitle(sPaused
+                .setContentTitle(LocalizationHelper.t(sPaused
                     ? "Анти-шлейф OLED на паузе"
-                    : ("Анти-шлейф OLED активен (" + hex + ")"))
-                .setContentText(sPaused
+                    : ("Анти-шлейф OLED активен (" + hex + ")")))
+                .setContentText(LocalizationHelper.t(sPaused
                     ? "Оверлей временно скрыт для нажатий в Play/банках"
-                    : "Если Google Play не нажимается — нажмите «Пауза»")
+                    : "Если Google Play не нажимается — нажмите «Пауза»"))
                 .setOngoing(true)
                 .setContentIntent(pi)
-                .addAction(0, sPaused ? "▶ Возобновить" : "⏸ Пауза", piPause)
-                .addAction(0, "✕ Выкл.", piStop)
+                .addAction(0, LocalizationHelper.t(sPaused ? "▶ Возобновить" : "⏸ Пауза"), piPause)
+                .addAction(0, LocalizationHelper.t("✕ Выкл."), piStop)
                 .build();
 
             if (Build.VERSION.SDK_INT >= 34) {

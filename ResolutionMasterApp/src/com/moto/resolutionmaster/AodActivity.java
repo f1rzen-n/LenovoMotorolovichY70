@@ -11,7 +11,7 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
-public class AodActivity extends Activity {
+public class AodActivity extends BaseActivity {
 
     private boolean mUpdatingUI = false;
 
@@ -145,7 +145,7 @@ public class AodActivity extends Activity {
                                 @Override
                                 public void run() {
                                     updateUI();
-                                    Toast.makeText(AodActivity.this,
+                                    LocalizationHelper.toast(AodActivity.this,
                                         isChecked ? "♾️ Always On Display включён" : "⛔ Always On Display полностью отключён",
                                         Toast.LENGTH_SHORT).show();
                                 }
@@ -179,7 +179,7 @@ public class AodActivity extends Activity {
                                 @Override
                                 public void run() {
                                     updateUI();
-                                    Toast.makeText(AodActivity.this,
+                                    LocalizationHelper.toast(AodActivity.this,
                                         isChecked ? "🌙 Умное затухание AOD включено" : "Умное затухание AOD остановлено",
                                         Toast.LENGTH_SHORT).show();
                                 }
@@ -203,7 +203,7 @@ public class AodActivity extends Activity {
 
                 AodTimeoutHelper.setTimeoutSeconds(AodActivity.this, secs);
                 updateUI();
-                Toast.makeText(AodActivity.this, "AOD гаснет через " + secs + " сек", Toast.LENGTH_SHORT).show();
+                LocalizationHelper.toast(AodActivity.this, "AOD гаснет через " + secs + " сек", Toast.LENGTH_SHORT).show();
             }
         };
 
@@ -236,7 +236,7 @@ public class AodActivity extends Activity {
                 @Override
                 public void onClick(View v) {
                     if (!AodTimeoutHelper.openMotoAmbientSettings(AodActivity.this)) {
-                        Toast.makeText(AodActivity.this, "Системный экран AOD не найден", Toast.LENGTH_SHORT).show();
+                        LocalizationHelper.toast(AodActivity.this, "Системный экран AOD не найден", Toast.LENGTH_SHORT).show();
                     }
                 }
             });
@@ -247,7 +247,7 @@ public class AodActivity extends Activity {
                 @Override
                 public void onClick(View v) {
                     if (!AodTimeoutHelper.openMotoLockScreenPersonalize(AodActivity.this)) {
-                        Toast.makeText(AodActivity.this, "Настройки экрана блокировки не найдены", Toast.LENGTH_SHORT).show();
+                        LocalizationHelper.toast(AodActivity.this, "Настройки экрана блокировки не найдены", Toast.LENGTH_SHORT).show();
                     }
                 }
             });
@@ -275,7 +275,7 @@ public class AodActivity extends Activity {
                             @Override
                             public void run() {
                                 updateUI();
-                                Toast.makeText(AodActivity.this,
+                                LocalizationHelper.toast(AodActivity.this,
                                     ok ? (label + ": " + (isChecked ? "Вкл ✓" : "Выкл"))
                                        : "Ошибка записи (проверьте Shizuku)",
                                     Toast.LENGTH_SHORT).show();
@@ -419,7 +419,7 @@ public class AodActivity extends Activity {
     }
 
     private void showSecureSettingsDialog() {
-        new AlertDialog.Builder(this)
+        LocalizationHelper.dialogBuilder(this)
             .setTitle("Требуются права доступа")
             .setMessage("Для управления Always On Display приложению требуется Shizuku, Root или разрешение WRITE_SECURE_SETTINGS.\n\nПодключите Shizuku на главном экране или предоставьте права через ADB.")
             .setPositiveButton("Понятно", null)

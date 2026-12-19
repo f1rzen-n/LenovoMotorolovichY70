@@ -1,0 +1,147 @@
+package com.moto.resolutionmaster;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
+public final class TempRootHelper {
+
+    public static final String PROVIDER_PACKAGE = "com.shark.kty";
+    public static final String PROVIDER_URL = "https://github.com/CYB3R0ID694/Shark-Moto";
+    public static final long MIN_PROVIDER_VERSION_CODE = 90L;
+
+    private static final String KERNEL_MOTOROLA_R26 =
+        "6.12.58-android16-6-gb0a9599c6c01-ab14987696-4k";
+    private static final String KERNEL_MOTOROLA_R59 =
+        "6.12.58-android16-6-g09eda8c8505a-ab15950084-4k";
+
+    private static final Set<String> SUPPORTED_KERNELS = new HashSet<>(Arrays.asList(
+        KERNEL_MOTOROLA_R26,
+        KERNEL_MOTOROLA_R59
+    ));
+
+    private TempRootHelper() {}
+
+    public static final class ProviderInfo {
+        public boolean installed;
+        public boolean versionSupported;
+        public boolean launchable;
+        public long versionCode;
+        public String versionName = "—";
+
+        public boolean isReady() {
+            return installed && versionSupported && launchable;
+        }
+    }
+
+    public static final class State {
+        public String firmware;
+        public String kernel;
+        public boolean kernelSupported;
+        public String profileLabel;
+        public ProviderInfo provider;
+        public boolean root;
+        public String rootIdentity = "";
+    }
+
+    public static String getKernelRelease() {
+        String release = "";
+        try (BufferedReader reader = new BufferedReader(new FileReader("/proc/version"))) {
+            String line = reader.readLine();
+            if (line != null && line.startsWith("Linux version ")) {
+                String[] parts = line.split(" ");
+                if (parts.length >= 3) release = parts[2].trim();
+            }
+        } catch (Throwable ignored) {}
+        if (release.isEmpty()) {
+            try {
+                String value = System.getProperty("os.version", "");
+                if (value != null) release = value.trim();
+            } catch (Throwable ignored) {}
+        }
+        return release.isEmpty() ? "unknown" : release;
+    }
+
+    public static String getFirmware() {
+        String display = Build.DISPLAY == null ? "" : Build.DISPLAY.trim();
+        return display.isEmpty() ? Build.FINGERPRINT : display;
+    }
+
+    public static boolean isKernelSupported(String kernel) {
+        return kernel != null && SUPPORTED_KERNELS.contains(kernel.trim());
+    }
+
+    public static String getProfileLabel(String kernel) {
+        if (KERNEL_MOTOROLA_R59.equals(kernel)) {
+            return "Motorola GKI r59 • A171WWH.15-43";
+        }
+        if (KERNEL_MOTOROLA_R26.equals(kernel)) {
+            return "Motorola GKI r26 • initial shipping";
+        }
+        return "Профиль отсутствует";
+    }
+
+    public static ProviderInfo getProviderInfo(Context context) {
+        ProviderInfo info = new ProviderInfo();
+        try {
+            PackageManager pm = context.getPackageManager();
+            PackageInfo pkg = pm.getPackageInfo(PROVIDER_PACKAGE, 0);
+            info.installed = true;
+            info.versionCode = Build.VERSION.SDK_INT >= 28
+                ? pkg.getLongVersionCode() : pkg.versionCode;
+            if (pkg.versionName != null && !pkg.versionName.trim().isEmpty()) {
+                info.versionName = pkg.versionName.trim();
+            }
+            info.versionSupported = info.versionCode >= MIN_PROVIDER_VERSION_CODE;
+            info.launchable = pkg.applicationInfo != null && pkg.applicationInfo.enabled
+                && pm.getLaunchIntentForPackage(PROVIDER_PACKAGE) != null;
+        } catch (PackageManager.NameNotFoundException ignored) {
+        } catch (Throwable ignored) {}
+        return info;
+    }
+
+    public static State readState(Context context, boolean checkRoot) {
+        State state = new State();
+        state.firmware = getFirmware();
+        state.kernel = getKernelRelease();
+        state.kernelSupported = isKernelSupported(state.kernel);
+        state.profileLabel = getProfileLabel(state.kernel);
+        state.provider = getProviderInfo(context);
+        if (checkRoot) {
+            state.rootIdentity = readRootIdentity(context);
+            state.root = !state.rootIdentity.isEmpty();
+        }
+        return state;
+    }
+
+    public static String readRootIdentity(Context context) {
+        if (!ShellHelper.isRootAvailable()) return "";
+        String output = ShellHelper.runCommandWithOutput(context, "id");
+        if (output == null) return "";
+        String identity = output.trim();
+        return identity.contains("uid=0(") ? identity : "";
+    }
+
+    public static boolean launchProvider(Context context) {
+        if (!isKernelSupported(getKernelRelease())) return false;
+        ProviderInfo info = getProviderInfo(context);
+        if (!info.isReady()) return false;
+        try {
+            Intent intent = context.getPackageManager().getLaunchIntentForPackage(PROVIDER_PACKAGE);
+            if (intent == null) return false;
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            context.startActivity(intent);
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+}

@@ -128,6 +128,10 @@ public class ShellHelper {
         }
     }
 
+    public static void invalidateRootCache() {
+        sLastRootCheckMs = 0L;
+    }
+
     public static boolean isShizukuInstalled(Context context) {
         try {
             context.getPackageManager().getPackageInfo(SHIZUKU_PACKAGE, 0);

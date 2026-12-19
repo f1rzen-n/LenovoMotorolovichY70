@@ -24,7 +24,7 @@ import android.widget.Toast;
 import java.util.List;
 import java.util.Locale;
 
-public class AudioActivity extends Activity {
+public class AudioActivity extends BaseActivity {
 
     private boolean mUpdatingUI = false;
 
@@ -106,7 +106,7 @@ public class AudioActivity extends Activity {
                                 public void run() {
                                     updateUI();
                                     boolean disabled = AudioHelper.isBluetoothAbsoluteVolumeDisabled(AudioActivity.this);
-                                    Toast.makeText(AudioActivity.this,
+                                    LocalizationHelper.toast(AudioActivity.this,
                                         "Раздельная громкость BT: " + (disabled ? "Включена 🎧" : "Выключена (Сток)"),
                                         Toast.LENGTH_SHORT).show();
                                 }
@@ -134,7 +134,7 @@ public class AudioActivity extends Activity {
                                 public void run() {
                                     updateUI();
                                     boolean bypassed = AudioHelper.isSafeVolumeBypassed(AudioActivity.this);
-                                    Toast.makeText(AudioActivity.this,
+                                    LocalizationHelper.toast(AudioActivity.this,
                                         "Обход лимита громкости: " + (bypassed ? "Активен 🛡️" : "Выключен (Сток)"),
                                         Toast.LENGTH_SHORT).show();
                                 }
@@ -205,7 +205,7 @@ public class AudioActivity extends Activity {
                                 @Override
                                 public void run() {
                                     updateUI();
-                                    Toast.makeText(AudioActivity.this,
+                                    LocalizationHelper.toast(AudioActivity.this,
                                         "Применено! Переподключите BT-наушники для сброса потолка громкости",
                                         Toast.LENGTH_LONG).show();
                                 }
@@ -232,7 +232,7 @@ public class AudioActivity extends Activity {
                                     public void run() {
                                         swAudioKsuModule.setEnabled(true);
                                         updateUI();
-                                        Toast.makeText(AudioActivity.this,
+                                        LocalizationHelper.toast(AudioActivity.this,
                                             "🔒 Для создания /data/adb/modules/ksu_bt_audio требуется Root", Toast.LENGTH_LONG).show();
                                     }
                                 });
@@ -246,7 +246,7 @@ public class AudioActivity extends Activity {
                                 public void run() {
                                     swAudioKsuModule.setEnabled(true);
                                     updateUI();
-                                    Toast.makeText(AudioActivity.this,
+                                    LocalizationHelper.toast(AudioActivity.this,
                                         ok ? (install
                                             ? "Модуль ksu_bt_audio установлен ✓ Перезагрузите устройство для 20 шагов"
                                             : "Модуль ksu_bt_audio удалён (перезагрузите устройство)")
@@ -273,7 +273,7 @@ public class AudioActivity extends Activity {
                                 public void run() {
                                     refreshSilentScheduleUI();
                                     if (grantedViaShell) {
-                                        Toast.makeText(AudioActivity.this, "Разрешения для расписания выданы ✓", Toast.LENGTH_SHORT).show();
+                                        LocalizationHelper.toast(AudioActivity.this, "Разрешения для расписания выданы ✓", Toast.LENGTH_SHORT).show();
                                     } else if (!SilentScheduleHelper.hasPolicyAccess(AudioActivity.this)) {
                                         SilentScheduleHelper.openNotificationPolicySettings(AudioActivity.this);
                                     } else if (!SilentScheduleHelper.hasExactAlarmAccess(AudioActivity.this)) {
@@ -310,11 +310,11 @@ public class AudioActivity extends Activity {
                                 public void run() {
                                     refreshSilentScheduleUI();
                                     if (!ok && !SilentScheduleHelper.hasPolicyAccess(AudioActivity.this)) {
-                                        Toast.makeText(AudioActivity.this,
+                                        LocalizationHelper.toast(AudioActivity.this,
                                                 "Выдайте доступ «Не беспокоить» выше для режима Без звука",
                                                 Toast.LENGTH_LONG).show();
                                     } else {
-                                        Toast.makeText(AudioActivity.this,
+                                        LocalizationHelper.toast(AudioActivity.this,
                                                 "Режим: " + SilentScheduleHelper.getCurrentRingerLabel(AudioActivity.this),
                                                 Toast.LENGTH_SHORT).show();
                                     }
@@ -474,7 +474,7 @@ public class AudioActivity extends Activity {
                                     public void run() {
                                         refreshSilentScheduleUI();
                                         if (isChecked && !SilentScheduleHelper.hasPolicyAccess(AudioActivity.this)) {
-                                            Toast.makeText(AudioActivity.this,
+                                            LocalizationHelper.toast(AudioActivity.this,
                                                     "Профиль включён; выдайте доступ DND кнопкой выше",
                                                     Toast.LENGTH_LONG).show();
                                         }
@@ -623,7 +623,7 @@ public class AudioActivity extends Activity {
         android.widget.ScrollView scroller = new android.widget.ScrollView(this);
         scroller.addView(root);
 
-        AlertDialog.Builder builder = new AlertDialog.Builder(this)
+        AlertDialog.Builder builder = LocalizationHelper.dialogBuilder(this)
                 .setTitle(isNew ? "Новый профиль расписания" : "Настройка профиля")
                 .setView(scroller)
                 .setPositiveButton("Сохранить", new DialogInterface.OnClickListener() {
@@ -653,7 +653,7 @@ public class AudioActivity extends Activity {
                                     @Override
                                     public void run() {
                                         refreshSilentScheduleUI();
-                                        Toast.makeText(AudioActivity.this, "Профиль «" + draft.name + "» сохранён ✓", Toast.LENGTH_SHORT).show();
+                                        LocalizationHelper.toast(AudioActivity.this, "Профиль «" + draft.name + "» сохранён ✓", Toast.LENGTH_SHORT).show();
                                     }
                                 });
                             }
@@ -668,7 +668,7 @@ public class AudioActivity extends Activity {
                 public void onClick(DialogInterface dialog, int which) {
                     SilentScheduleHelper.deleteProfile(AudioActivity.this, existing.id);
                     refreshSilentScheduleUI();
-                    Toast.makeText(AudioActivity.this, "Профиль удалён", Toast.LENGTH_SHORT).show();
+                    LocalizationHelper.toast(AudioActivity.this, "Профиль удалён", Toast.LENGTH_SHORT).show();
                 }
             });
         }

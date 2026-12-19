@@ -14,7 +14,7 @@ import android.widget.Toast;
 
 import java.util.Locale;
 
-public class PowerActivity extends Activity {
+public class PowerActivity extends BaseActivity {
 
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private boolean mPolling = false;
@@ -145,7 +145,7 @@ public class PowerActivity extends Activity {
                                         if (isFinishing() || isDestroyed()) return;
                                         swBypassCharging.setEnabled(true);
                                         updateLiveCard();
-                                        Toast.makeText(PowerActivity.this, "Для сквозной зарядки (Bypass) требуется Root", Toast.LENGTH_SHORT).show();
+                                        LocalizationHelper.toast(PowerActivity.this, "Для сквозной зарядки (Bypass) требуется Root", Toast.LENGTH_SHORT).show();
                                     }
                                 });
                                 return;
@@ -159,7 +159,7 @@ public class PowerActivity extends Activity {
                                     swBypassCharging.setEnabled(true);
                                     updateLiveCard();
                                     if (target && ok) {
-                                        new AlertDialog.Builder(PowerActivity.this)
+                                        LocalizationHelper.dialogBuilder(PowerActivity.this)
                                             .setTitle("Сквозное питание активно! ⚡")
                                             .setMessage("Смартфон переведен на прямое питание от зарядного устройства.\n\n" +
                                                 "• Аккумулятор не заряжается и не нагревается\n" +
@@ -168,7 +168,7 @@ public class PowerActivity extends Activity {
                                             .setPositiveButton("Отлично", null)
                                             .show();
                                     } else if (target) {
-                                        new AlertDialog.Builder(PowerActivity.this)
+                                        LocalizationHelper.dialogBuilder(PowerActivity.this)
                                             .setTitle("Не удалось включить Bypass (нужен Root)")
                                             .setMessage("На этой прошивке аппаратное сквозное питание (moto_extend_service / direct_power_supply) защищено системной подписью и доступно только с Root.\n\n" +
                                                 "• Если у вас KernelSU / KSU Next: менеджер KSU не запрашивает Root автоматически! Откройте KSU Next → Суперпользователь → найдите LenovoMotorolovichY70 и выдайте доступ вручную (и при необходимости снимите Unmount).\n" +
@@ -176,7 +176,7 @@ public class PowerActivity extends Activity {
                                             .setPositiveButton("Понятно", null)
                                             .show();
                                     } else {
-                                        Toast.makeText(PowerActivity.this, "Сквозное питание отключено. Стандартная зарядка возобновлена.", Toast.LENGTH_SHORT).show();
+                                        LocalizationHelper.toast(PowerActivity.this, "Сквозное питание отключено. Стандартная зарядка возобновлена.", Toast.LENGTH_SHORT).show();
                                     }
                                 }
                             });
@@ -203,7 +203,7 @@ public class PowerActivity extends Activity {
                                 public void run() {
                                     updateLiveCard();
                                     boolean now = PowerHelper.isPowerSaveMode(PowerActivity.this);
-                                    Toast.makeText(PowerActivity.this, "Энергосбережение: " + (now ? "Включено 🔋" : "Выключено"), Toast.LENGTH_SHORT).show();
+                                    LocalizationHelper.toast(PowerActivity.this, "Энергосбережение: " + (now ? "Включено 🔋" : "Выключено"), Toast.LENGTH_SHORT).show();
                                 }
                             });
                         }
@@ -241,13 +241,13 @@ public class PowerActivity extends Activity {
             if (tvBatteryLiveMetrics != null) {
                 String dir = info.currentNowMa > 0 ? "⚡ Заряд" : (info.currentNowMa < 0 ? "📉 Разряд" : "• Покой");
                 StringBuilder m = new StringBuilder();
-                m.append(String.format(Locale.US, "%s: %d мА (средн. %d мА) • %.2f Вт",
+                m.append(String.format(Locale.US, "%s: %d mA (средн. %d mA) • %.2f W",
                     dir, info.currentNowMa, info.currentAvgMa, info.powerWatts));
                 if (info.voltageMv > 0) {
-                    m.append(String.format(Locale.US, "\nНапряжение: %d мВ (%.2f В)", info.voltageMv, info.voltageMv / 1000.0f));
+                    m.append(String.format(Locale.US, "\nНапряжение: %d mV (%.2f V)", info.voltageMv, info.voltageMv / 1000.0f));
                 }
                 if (info.chargeCounterMah > 0) {
-                    m.append(" • Остаток: ").append(info.chargeCounterMah).append(" мАч");
+                    m.append(" • Остаток: ").append(info.chargeCounterMah).append(" mAh");
                 }
                 tvBatteryLiveMetrics.setText(m.toString());
             }
@@ -270,15 +270,15 @@ public class PowerActivity extends Activity {
             if (soh > 0) h.append("\n• Здоровье АКБ (SoH): ").append(soh).append("%");
             if (t.designCapacityMah > 0 || t.fullCapacityMah > 0) {
                 h.append("\n• Ёмкость (факт / проект): ")
-                 .append(t.fullCapacityMah > 0 ? t.fullCapacityMah + " мАч" : "—")
+                 .append(t.fullCapacityMah > 0 ? t.fullCapacityMah + " mAh" : "—")
                  .append(" / ")
-                 .append(t.designCapacityMah > 0 ? t.designCapacityMah + " мАч" : "—");
+                 .append(t.designCapacityMah > 0 ? t.designCapacityMah + " mAh" : "—");
             }
             int cycles = t.cycleCount >= 0 ? t.cycleCount : info.cycleCount;
             if (cycles >= 0) h.append("\n• Циклов зарядки: ").append(cycles);
             if (t.chargeWattDesign > 0 || t.chargeWatt > 0) {
                 h.append("\n• Мощность ЗУ (тек. / макс): ")
-                 .append(t.chargeWatt).append(" Вт / ").append(t.chargeWattDesign).append(" Вт");
+                 .append(t.chargeWatt).append(" W / ").append(t.chargeWattDesign).append(" W");
             }
             if (!t.shellDataAvailable) {
                 h.append("\n• Подключите Shizuku или Root для полной статистики (SoH, циклы, SoT и топ приложений).");
@@ -321,7 +321,7 @@ public class PowerActivity extends Activity {
                     if (b.length() > 0) b.append("\n📱 Топ приложений по расходу:\n");
                     int idx = 1;
                     for (PowerHelper.AppDrainItem item : t.topApps) {
-                        b.append(String.format(Locale.US, "%d. %s — %.1f мАч", idx++, item.label, item.mah));
+                        b.append(String.format(Locale.US, "%d. %s — %.1f mAh", idx++, item.label, item.mah));
                         if (!item.details.isEmpty()) b.append(" [").append(item.details).append("]");
                         b.append("\n");
                     }

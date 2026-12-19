@@ -23,7 +23,7 @@ import android.widget.Toast;
 
 import rikka.shizuku.Shizuku;
 
-public class MainActivity extends Activity {
+public class MainActivity extends BaseActivity {
 
     private TextView tvCurrentRes;
     private TextView tvCurrentDpi;
@@ -88,9 +88,9 @@ public class MainActivity extends Activity {
                         updateShizukuUI();
                         updateStatusUI();
                         if (ShellHelper.isShizukuPermissionGranted()) {
-                            Toast.makeText(MainActivity.this, "Доступ Shizuku получен! Тайлы шторки активированы.", Toast.LENGTH_SHORT).show();
+                            LocalizationHelper.toast(MainActivity.this, "Доступ Shizuku получен! Тайлы шторки активированы.", Toast.LENGTH_SHORT).show();
                         } else {
-                            Toast.makeText(MainActivity.this, "Доступ Shizuku отклонен", Toast.LENGTH_SHORT).show();
+                            LocalizationHelper.toast(MainActivity.this, "Доступ Shizuku отклонен", Toast.LENGTH_SHORT).show();
                         }
                     }
                 });
@@ -402,7 +402,7 @@ public class MainActivity extends Activity {
                 public void onClick(View v) {
                     if (selectedQhdDpi == DisplayManagerHelper.QHD_DENSITY) {
                         DisplayManagerHelper.resetResolution(MainActivity.this);
-                        Toast.makeText(MainActivity.this, getString(R.string.toast_restored), Toast.LENGTH_SHORT).show();
+                        LocalizationHelper.toast(MainActivity.this, getString(R.string.toast_restored), Toast.LENGTH_SHORT).show();
                         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
                             @Override
                             public void run() {
@@ -514,7 +514,7 @@ public class MainActivity extends Activity {
             getString(R.string.source_4pda)
         };
 
-        new AlertDialog.Builder(this)
+        LocalizationHelper.dialogBuilder(this)
             .setTitle(getString(R.string.dialog_download_title))
             .setItems(sources, new DialogInterface.OnClickListener() {
                 @Override
@@ -541,7 +541,7 @@ public class MainActivity extends Activity {
     private void applyRefreshRate(final float rate, final String label) {
         if (ShellHelper.isShizukuRunning() && !ShellHelper.isShizukuPermissionGranted()) {
             ShellHelper.requestShizukuPermission();
-            Toast.makeText(this, "Предоставьте доступ в появившемся окне Shizuku", Toast.LENGTH_LONG).show();
+            LocalizationHelper.toast(this, "Предоставьте доступ в появившемся окне Shizuku", Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -554,7 +554,7 @@ public class MainActivity extends Activity {
                     public void run() {
                         if (isFinishing() || isDestroyed()) return;
                         if (ok) {
-                            Toast.makeText(MainActivity.this, getString(R.string.toast_fps_applied, label), Toast.LENGTH_SHORT).show();
+                            LocalizationHelper.toast(MainActivity.this, getString(R.string.toast_fps_applied, label), Toast.LENGTH_SHORT).show();
                             new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
                                 @Override
                                 public void run() {
@@ -583,7 +583,7 @@ public class MainActivity extends Activity {
         boolean installed = ShellHelper.isShizukuInstalled(this);
         String shizukuActionText = installed ? getString(R.string.btn_shizuku_open) : getString(R.string.btn_shizuku_download);
 
-        new AlertDialog.Builder(this)
+        LocalizationHelper.dialogBuilder(this)
             .setTitle(getString(R.string.dialog_fps_title, modeName))
             .setMessage(getString(R.string.dialog_fps_msg, adbCmd))
             .setPositiveButton(shizukuActionText, new DialogInterface.OnClickListener() {
@@ -600,7 +600,7 @@ public class MainActivity extends Activity {
                 @Override
                 public void onClick(DialogInterface d, int which) {
                     ShellHelper.copyToClipboard(MainActivity.this, adbCmd, "ADB Command");
-                    Toast.makeText(MainActivity.this, getString(R.string.toast_copied), Toast.LENGTH_SHORT).show();
+                    LocalizationHelper.toast(MainActivity.this, getString(R.string.toast_copied), Toast.LENGTH_SHORT).show();
                 }
             })
             .setNegativeButton(getString(R.string.dialog_fps_close), null)
@@ -661,14 +661,14 @@ public class MainActivity extends Activity {
             rollbackTimer.cancel();
         }
 
-        final AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        final AlertDialog.Builder builder = LocalizationHelper.dialogBuilder(this);
         builder.setTitle(getString(R.string.dialog_confirm_title));
         builder.setMessage(getString(R.string.dialog_confirm_msg, profileName, 15));
         builder.setPositiveButton(getString(R.string.dialog_keep), new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 if (rollbackTimer != null) rollbackTimer.cancel();
-                Toast.makeText(MainActivity.this, getString(R.string.toast_saved), Toast.LENGTH_SHORT).show();
+                LocalizationHelper.toast(MainActivity.this, getString(R.string.toast_saved), Toast.LENGTH_SHORT).show();
                 updateStatusUI();
             }
         });
@@ -677,7 +677,7 @@ public class MainActivity extends Activity {
             public void onClick(DialogInterface dialog, int which) {
                 if (rollbackTimer != null) rollbackTimer.cancel();
                 DisplayManagerHelper.resetResolution(MainActivity.this);
-                Toast.makeText(MainActivity.this, getString(R.string.toast_restored), Toast.LENGTH_SHORT).show();
+                LocalizationHelper.toast(MainActivity.this, getString(R.string.toast_restored), Toast.LENGTH_SHORT).show();
                 new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
                     @Override
                     public void run() {
@@ -704,7 +704,7 @@ public class MainActivity extends Activity {
                 if (confirmDialog != null && confirmDialog.isShowing()) {
                     confirmDialog.dismiss();
                     DisplayManagerHelper.resetResolution(MainActivity.this);
-                    Toast.makeText(MainActivity.this, getString(R.string.toast_timeout), Toast.LENGTH_LONG).show();
+                    LocalizationHelper.toast(MainActivity.this, getString(R.string.toast_timeout), Toast.LENGTH_LONG).show();
                     new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
                         @Override
                         public void run() {
@@ -729,7 +729,7 @@ public class MainActivity extends Activity {
                             @Override
                             public void run() {
                                 if (isFinishing() || isDestroyed()) return;
-                                Toast.makeText(MainActivity.this, "Разрешение WRITE_SECURE_SETTINGS выдано автоматически!", Toast.LENGTH_SHORT).show();
+                                LocalizationHelper.toast(MainActivity.this, "Разрешение WRITE_SECURE_SETTINGS выдано автоматически!", Toast.LENGTH_SHORT).show();
                                 updateStatusUI();
                             }
                         });
@@ -749,7 +749,7 @@ public class MainActivity extends Activity {
     }
 
     private void showPermissionNeededDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        AlertDialog.Builder builder = LocalizationHelper.dialogBuilder(this);
         builder.setTitle(getString(R.string.perm_title));
         builder.setMessage(getString(R.string.perm_msg));
 
@@ -768,7 +768,7 @@ public class MainActivity extends Activity {
                                     @Override
                                     public void run() {
                                         if (ok && !isFinishing() && !isDestroyed()) {
-                                            Toast.makeText(MainActivity.this, "Разрешение успешно выдано! Тайлы шторки активны.", Toast.LENGTH_SHORT).show();
+                                            LocalizationHelper.toast(MainActivity.this, "Разрешение успешно выдано! Тайлы шторки активны.", Toast.LENGTH_SHORT).show();
                                             updateStatusUI();
                                         }
                                     }
@@ -784,7 +784,7 @@ public class MainActivity extends Activity {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 ShellHelper.copyToClipboard(MainActivity.this, ShellHelper.ADB_GRANT_COMMAND, "ADB Command");
-                Toast.makeText(MainActivity.this, getString(R.string.toast_copied), Toast.LENGTH_SHORT).show();
+                LocalizationHelper.toast(MainActivity.this, getString(R.string.toast_copied), Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -929,7 +929,7 @@ public class MainActivity extends Activity {
                     public void run() {
                         if (isFinishing() || isDestroyed()) return;
                         if (!ok) {
-                            Toast.makeText(MainActivity.this,
+                            LocalizationHelper.toast(MainActivity.this,
                                 "Требуется Shizuku или разрешение «Изменение системных настроек»",
                                 Toast.LENGTH_SHORT).show();
                             try {
@@ -966,7 +966,7 @@ public class MainActivity extends Activity {
                         if (ok) {
                             updateStatusUI();
                         } else {
-                            Toast.makeText(MainActivity.this, "Требуется Shizuku или WRITE_SECURE_SETTINGS", Toast.LENGTH_SHORT).show();
+                            LocalizationHelper.toast(MainActivity.this, "Требуется Shizuku или WRITE_SECURE_SETTINGS", Toast.LENGTH_SHORT).show();
                         }
                     }
                 });

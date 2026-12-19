@@ -822,8 +822,8 @@ public class NetworkSpeedService extends Service {
             builder.setSmallIcon(Icon.createWithBitmap(bmp));
         }
 
-        builder.setContentTitle(title)
-            .setContentText(body)
+        builder.setContentTitle(LocalizationHelper.t(title))
+            .setContentText(LocalizationHelper.t(body))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setShowWhen(false)
@@ -851,8 +851,8 @@ public class NetworkSpeedService extends Service {
 
         Bitmap bmp = renderDirectionalSpeedBitmap(txPerSec, bitsMode, false);
         builder.setSmallIcon(Icon.createWithBitmap(bmp))
-            .setContentTitle(title)
-            .setContentText(body)
+            .setContentTitle(LocalizationHelper.t(title))
+            .setContentText(LocalizationHelper.t(body))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setShowWhen(false)
@@ -1046,10 +1046,10 @@ public class NetworkSpeedService extends Service {
 
         NotificationChannel visibleChannel = new NotificationChannel(
             CHANNEL_VISIBLE,
-            "Скорость интернета (Статус-бар)",
+            LocalizationHelper.t("Скорость интернета (Статус-бар)"),
             NotificationManager.IMPORTANCE_DEFAULT
         );
-        visibleChannel.setDescription("Показывает живую скорость интернета в статус-баре");
+        visibleChannel.setDescription(LocalizationHelper.t("Показывает живую скорость интернета в статус-баре"));
         visibleChannel.setShowBadge(false);
         visibleChannel.setSound(null, null);
         visibleChannel.enableVibration(false);
@@ -1059,10 +1059,10 @@ public class NetworkSpeedService extends Service {
 
         NotificationChannel hiddenChannel = new NotificationChannel(
             CHANNEL_HIDDEN,
-            "Скорость интернета (Шторка / Скрыта при простое)",
+            LocalizationHelper.t("Скорость интернета (Шторка / Скрыта при простое)"),
             NotificationManager.IMPORTANCE_MIN
         );
-        hiddenChannel.setDescription("Держит статистику в шторке без иконки слева");
+        hiddenChannel.setDescription(LocalizationHelper.t("Держит статистику в шторке без иконки слева"));
         hiddenChannel.setShowBadge(false);
         hiddenChannel.setSound(null, null);
         hiddenChannel.enableVibration(false);
