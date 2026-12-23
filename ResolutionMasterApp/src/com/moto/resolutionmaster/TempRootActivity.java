@@ -21,6 +21,7 @@ public class TempRootActivity extends BaseActivity {
     private TextView tvFirmware;
     private TextView tvKernel;
     private TextView tvProfile;
+    private TextView tvCompatibility;
     private TextView tvProvider;
     private TextView tvCertificate;
     private TextView tvLog;
@@ -45,6 +46,7 @@ public class TempRootActivity extends BaseActivity {
         tvFirmware = findViewById(R.id.tv_temp_root_firmware);
         tvKernel = findViewById(R.id.tv_temp_root_kernel);
         tvProfile = findViewById(R.id.tv_temp_root_profile);
+        tvCompatibility = findViewById(R.id.tv_temp_root_compatibility);
         tvProvider = findViewById(R.id.tv_temp_root_provider);
         tvCertificate = findViewById(R.id.tv_temp_root_certificate);
         tvLog = findViewById(R.id.tv_temp_root_log);
@@ -135,7 +137,7 @@ public class TempRootActivity extends BaseActivity {
         }
         LocalizationHelper.dialogBuilder(this)
             .setTitle("Запуск Shark")
-            .setMessage("Откроется внешний провайдер Shark. Запуск Temp Root выполняется только после вашего действия в Shark.\n\nПеред One-Click Root выполните read-only probe, если он доступен в вашей версии Shark. Shark не передаёт результат probe в наше приложение.\n\nCVE-2026-98260 использует уязвимость ядра: возможны kernel panic и перезагрузка. После завершения вернитесь в LenovoMotorolovichY70 для проверки uid=0.")
+            .setMessage("Откроется внешний провайдер Shark. Запуск Temp Root выполняется только после вашего действия в Shark.\n\nПеред One-Click Root выполните read-only probe, если он доступен в вашей версии Shark. Shark не передаёт результат probe в наше приложение.\n\nCVE-2026-98260 использует уязвимость ядра: возможны kernel panic и перезагрузка. OTA может закрыть уязвимость; после любого обновления не запускайте Shark до новой проверки профиля. После завершения вернитесь в LenovoMotorolovichY70 для проверки uid=0.")
             .setPositiveButton("Открыть Shark", new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
@@ -206,6 +208,13 @@ public class TempRootActivity extends BaseActivity {
             ? "Профиль: " + state.profileLabel + " ✓"
             : "Профиль отсутствует. Запуск Temp Root заблокирован для этого kernel.");
         tvProfile.setTextColor(state.kernelSupported ? 0xFF10B981 : 0xFFEF4444);
+        if (tvCompatibility != null) {
+            tvCompatibility.setText(LocalizationHelper.t(TempRootHelper.getCompatibilityNotice(state)));
+            boolean knownUnsupportedFirmware = state.firmware != null
+                && state.firmware.contains("A171WWH.15-55");
+            tvCompatibility.setTextColor(knownUnsupportedFirmware ? 0xFFEF4444
+                : (state.kernelSupported ? 0xFFF59E0B : 0xFF9CA3AF));
+        }
 
         if (!state.provider.installed) {
             tvProvider.setText("Shark: не установлен • требуется версия 2.0+ (90+)");
@@ -235,7 +244,7 @@ public class TempRootActivity extends BaseActivity {
         if (state.root) {
             tvStatus.setText("Temp Root подтверждён ✓ • Root-функции разблокированы");
             tvStatus.setTextColor(0xFF10B981);
-            tvRootIdentity.setText(state.rootIdentity + "\nRoot действует до перезагрузки.");
+            tvRootIdentity.setText(state.rootIdentity + "\nRoot действует до полной перезагрузки. OTA может убрать совместимость Temp Root.");
             tvRootIdentity.setTextColor(0xFF10B981);
         } else {
             tvStatus.setText(state.kernelSupported

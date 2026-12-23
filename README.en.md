@@ -2,18 +2,18 @@
   <img src="logo.png" width="128" height="128" alt="LenovoMotorolovichY70 Logo">
 </p>
 
-<h1 align="center">LenovoMotorolovichY70 v3.7</h1>
+<h1 align="center">LenovoMotorolovichY70 v3.8</h1>
 
 <p align="center"><b><a href="README.md">Русский</a> | English</b></p>
 
 <p align="center">
   <a href="https://github.com/f1rzen-n"><img src="https://img.shields.io/badge/Author-nik.reneyj%20(@f1rzen--n)-blueviolet.svg" alt="Author"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Version-v3.7-purple.svg" alt="Version"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Version-v3.8-purple.svg" alt="Version"></a>
   <a href="#"><img src="https://img.shields.io/badge/Platform-Android%2012%2B-green.svg" alt="Platform"></a>
   <a href="#"><img src="https://img.shields.io/badge/Device-Lenovo%20Legion%20Y70%20%7C%20Moto%20Edge%2070%20Max-blue.svg" alt="Device"></a>
   <a href="#"><img src="https://img.shields.io/badge/SoC-Snapdragon%208%20Gen%205-orange.svg" alt="SoC"></a>
   <a href="#"><img src="https://img.shields.io/badge/Access-Shizuku%20(No%20Root)%20%7C%20Root-red.svg" alt="Access"></a>
-  <a href="#"><img src="https://img.shields.io/badge/APK%20Size-~1416%20KB-brightgreen.svg" alt="APK Size"></a>
+  <a href="#"><img src="https://img.shields.io/badge/APK%20Size-~1485%20KB-brightgreen.svg" alt="APK Size"></a>
   <a href="#"><img src="https://img.shields.io/badge/Telemetry-None%20%2F%20No%20Ads-success.svg" alt="Telemetry"></a>
   <a href="https://4pda.to/forum/index.php?showtopic=1121132"><img src="https://img.shields.io/badge/Forum-4PDA-blue.svg" alt="4PDA"></a>
 </p>
@@ -40,7 +40,7 @@
 
 ### 2. Smart Always On Display fade
 * Master AOD switch (`doze_always_on`) and adaptive system AOD controls without Root, including capability detection through `framework-res`, `SystemUI` and firmware sensors, plus shortcuts to Motorola AOD and lock-screen settings.
-* Configurable AOD fade timeout (5 / 10 / 15 / 30 / 60 seconds) and optional AOD retention while charging.
+* Configurable timeout (5 / 10 / 15 / 30 / 60 seconds), an 800 ms SurfaceControl fade through Root/Shizuku and optional AOD retention while charging. Turning the screen on cancels the animation; AOD is restored for the next lock after unlocking or opening the app. Access and write errors are shown on the screen. An enabled service automatically restarts when the app is opened. The fade starts 2 seconds after locking so it finishes before Motorola enters `DOZE_SUSPEND`; the selected timeout controls when AOD is disabled. The black layer stays until the device is fully awake to prevent Motorola from showing the clock in `DOZE_SUSPEND`, and is removed automatically when the screen turns on.
 
 ### 3. Display, eye care and OLED RGB calibration
 * **DC Dimming:** hardware flicker-free mode through `/sys/class/drm/card0-DSI-1/panelDC` (Root).
@@ -84,7 +84,7 @@
 ### 12. Russian and English interface
 * The `RU/EN` button in the main-screen header switches and saves the language. The initial language follows the system locale.
 * All activities, dynamic statuses, dialogs, toasts, Quick Settings and notifications are localized. Installed app names remain unchanged.
-* The offline dictionary contains 1,583 strings. After changing UI text, regenerate translations with `python generate_english_strings.py`.
+* The offline dictionary contains 1,665 strings. After changing UI text, regenerate translations with `python generate_english_strings.py`.
 
 ### 13. Tools, backup and game profiles
 * JSON settings backup through SAF with typed values, format validation, preview and import confirmation; Shark trust and secrets are excluded.
@@ -96,6 +96,15 @@
 * Rounded and asymmetric accent cards, pill buttons, ripples, spring-like press feedback and shared-axis transitions.
 * Dynamic Color on Android 12+, automatic light/dark theme matching the system and adaptive padding for tablets and large screens.
 * Larger touch targets, updated typography and accessible disabled/loading/error states.
+* Compact system summary and live-status cards, grouped sections, shared `MenuCard`/`HudStatus` styles and tighter spacing.
+* A single 60/90/120/144/Auto refresh-rate selector with highlighting and an accessibility `selected` state; advanced Root and Shizuku controls follow below.
+
+### 15. Operation verification and diagnostics in v3.8
+* Refresh rate: `system/global/secure` and `user_preferred_refresh_rate` synchronization, settings readback and a requested-versus-actual display. Individual games may still cap FPS through their own code or SurfaceFlinger.
+* **Root SurfaceFlinger enforcement:** a dedicated daemon based on `get/setDesiredDisplayModeSpecs` restores `primaryRanges/appRequestRanges` after per-app policy changes. Supports 60/90/120/144 Hz, PID/range readback, rate changes without restart and original-specs restoration on stop. Manual start only, with no boot autostart.
+* Debloater: a moderate default preset, explicit warnings for Google Photos, Moto Gametime, Moto App and carrier components, plus partial-failure reporting.
+* Diagnostic ZIP now includes bounded `display`, `batterystats` and `nfc` snapshots. NFC apply and rollback require routing readback before reporting success.
+* Temp Root explicitly blocks unverified `A171WWH.15-55`; Bluetooth diagnostics show AVRCP and distinguish full from partial application.
 
 ---
 
@@ -116,7 +125,7 @@ Pipeline: `aapt2 → javac → D8 → zipalign (-p 4) → ApkSigner (v1/v2/v3) �
 python build_apk.py
 ```
 
-Output: `LenovoMotorolovichY70_v3.7.apk`.
+Output: `LenovoMotorolovichY70_v3.8.apk`.
 
 ---
 

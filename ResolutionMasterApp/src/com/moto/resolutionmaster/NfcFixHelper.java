@@ -21,9 +21,9 @@ public class NfcFixHelper {
     public static final String DEX_TARGET = "/data/local/tmp/nfc-fix.dex";
 
     public enum NfcStatus {
-        FIXED_100_PERCENT, // DH, DH, DH — Works on 100% Russian POS terminals
-        LEGACY_FIX,        // DH, DH, eSE1 — Fails on empty AID / old terminals
-        FACTORY_STOCK,     // eSE1, eSE1, eSE1 — Stock Chinese routing, fails
+        FIXED_100_PERCENT, // DH, DH, DH — confirmed host routing for the community NFC fix
+        LEGACY_FIX,        // DH, DH, eSE1 — incomplete routing on affected terminals
+        FACTORY_STOCK,     // eSE1, eSE1, eSE1 — factory secure-element routing
         NFC_OFF,           // NFC is disabled in settings
         UNKNOWN            // Shell / dumpsys unavailable
     }
@@ -39,11 +39,11 @@ public class NfcFixHelper {
         public String getDisplayStatus() {
             switch (status) {
                 case FIXED_100_PERCENT:
-                    return "Фикс активен (DH, DH, DH — 100% терминалов РФ) ✓";
+                    return "Маршруты фикса подтверждены (DH, DH, DH) ✓";
                 case LEGACY_FIX:
-                    return "Устаревший фикс (DH, DH, eSE1 — сбои на пустых AID)";
+                    return "Неполный фикс (DH, DH, eSE1 — проверьте Empty AID)";
                 case FACTORY_STOCK:
-                    return "Заводской сток (eSE1 — сбои на кассах РФ)";
+                    return "Заводская маршрутизация (eSE1)";
                 case NFC_OFF:
                     return "NFC выключен в настройках смартфона";
                 default:
@@ -205,6 +205,9 @@ public class NfcFixHelper {
         }
 
         boolean success = output != null && output.contains("result=ok");
+        if (success) {
+            success = getLiveRoutingInfo(context).status == NfcStatus.FIXED_100_PERCENT;
+        }
         if (success) HistoryHelper.recordNfc(context);
         return success;
     }
@@ -232,7 +235,8 @@ public class NfcFixHelper {
             ShellHelper.runCommand(context, "rm -rf " + MODULE_PATH + " /data/adb/modules/fix_nfc_on_Lenovo_Legion_Y70");
         }
 
-        return output != null && output.contains("result=ok");
+        boolean success = output != null && output.contains("result=ok");
+        return success && getLiveRoutingInfo(context).status == NfcStatus.FACTORY_STOCK;
     }
 
     public static File exportModuleZip(Context context) {
@@ -262,7 +266,7 @@ public class NfcFixHelper {
                 "version=v2.5\n" +
                 "versionCode=250\n" +
                 "author=LenovoMotorolovich & Community\n" +
-                "description=Эталонный фикс NFC для Lenovo Legion Y70: перенаправляет Empty AID, ISO-DEP и Tech A/B на Host Android (DH 0x00). 100% терминалов РФ.\n";
+                "description=Фикс NFC для Lenovo Legion Y70: перенаправляет Empty AID, ISO-DEP и Tech A/B на Host Android (DH 0x00). Проверяйте маршруты и реальную оплату.\n";
 
             String serviceSh = 
                 "#!/system/bin/sh\n" +
@@ -277,7 +281,7 @@ public class NfcFixHelper {
                 "ui_print() { echo \"$1\"; }\n" +
                 "ui_print \"************************************************\"\n" +
                 "ui_print \"* Lenovo Y70 NFC Master Fix v2.5 (DH, DH, DH)  *\"\n" +
-                "ui_print \"* 100% Russian POS Terminals (Mir Pay / СБПэй) *\"\n" +
+                "ui_print \"* Host routing for affected POS terminals *\"\n" +
                 "ui_print \"************************************************\"\n" +
                 "MODDIR=/data/adb/modules/moto_y70_nfc_fix\n" +
                 "mkdir -p $MODDIR\n" +

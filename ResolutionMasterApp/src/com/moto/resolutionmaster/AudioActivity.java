@@ -200,13 +200,15 @@ public class AudioActivity extends BaseActivity {
                     new Thread(new Runnable() {
                         @Override
                         public void run() {
-                            AudioHelper.applyFullBtAudioFix(AudioActivity.this);
+                            final boolean applied = AudioHelper.applyFullBtAudioFix(AudioActivity.this);
                             runOnUiThread(new Runnable() {
                                 @Override
                                 public void run() {
                                     updateUI();
                                     LocalizationHelper.toast(AudioActivity.this,
-                                        "Применено! Переподключите BT-наушники для сброса потолка громкости",
+                                        applied
+                                            ? "Обе настройки подтверждены ✓ Переподключите BT-устройство. Громкость зависит также от самих наушников/колонки."
+                                            : "Одна или обе настройки не подтверждены. Проверьте диагностику и права Shizuku/Root.",
                                         Toast.LENGTH_LONG).show();
                                 }
                             });
@@ -362,7 +364,10 @@ public class AudioActivity extends BaseActivity {
                                 "\nSTREAM_MUSIC Max шагов = " + d.streamMaxSteps + (d.propVolSteps.isEmpty() ? "" : " (prop=" + d.propVolSteps + ")") +
                                 "\npersist.bluetooth.disableabsvol = " + (d.propDisableAbsVol.isEmpty() ? missingPropNote : d.propDisableAbsVol) +
                                 "\naudio.safemedia.bypass = " + (d.propSafeBypass.isEmpty() ? missingPropNote : d.propSafeBypass) +
+                                "\nbluetooth_avrcp_version = " + (d.avrcpVersion.isEmpty() ? "—" : d.avrcpVersion)
+                                    + (d.avrcpProp.isEmpty() ? "" : " (prop=" + d.avrcpProp + ")") +
                                 "\nKSU-модуль ksu_bt_audio = " + (d.ksuModuleInstalled ? "Установлен ✓" : "Нет") +
+                                "\nИзменение AVRCP и системных флагов не гарантирует одинаковую громкость на всех наушниках и колонках." +
                                 (d.hasRoot ? "" : "\n⚠️ Без Root prop-флаги закрыты SELinux: при переподключении BT-устройство может вернуть свой потолок (докрутите громкость кнопками на самих наушниках) или поставьте KSU-модуль с Root.")
                             );
                         }

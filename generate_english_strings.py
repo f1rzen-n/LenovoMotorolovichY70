@@ -59,6 +59,17 @@ OVERRIDES = {
     "Шрифт": "Font",
     " • Шрифт ": " • Font ",
     " (Фикс.)": " (Fixed)",
+    "Запрос: ": "Request: ",
+    " → фактически: ": " → actual: ",
+    "Фактически: ": "Actual: ",
+    "Запрошено системе: ": "Requested: ",
+    " Гц • Сейчас на этом экране: ": " Hz • Current screen: ",
+    " Гц\nПоддерживаемый максимум дисплея: ": " Hz\nDisplay maximum: ",
+    "Поддерживаемый максимум дисплея: ": "Display maximum: ",
+    "Режим: Авто • Сейчас на этом экране: ": "Mode: Auto • Current screen: ",
+    "\nДругие приложения и игры могут сами ограничивать частоту экрана или FPS. Проверяйте режим внутри нужного приложения.": "\nOther apps and games may limit display refresh rate or FPS. Check the mode inside the target app.",
+    "\nДругие приложения и игры могут самостоятельно ограничивать частоту экрана или FPS. Проверяйте режим внутри нужного приложения.": "\nOther apps and games may limit display refresh rate or FPS. Check the mode inside the target app.",
+    "\nСистема и приложения могут динамически менять частоту.": "\nThe system and apps may change the refresh rate dynamically.",
     " (Сток)": " (Stock)",
     "Батарея: ": "Battery: ",
     "Громкость: ": "Volume: ",
@@ -206,16 +217,24 @@ def translate(value):
     raise RuntimeError(f"{value}: {last_error}")
 
 
+def normalize_resource(value):
+    value = re.sub(r"\\+n", "\n", value)
+    value = re.sub(r"\\+t", "\t", value)
+    value = re.sub(r"\\+r", "\r", value)
+    return re.sub(r"\\+'", "'", value)
+
+
 def read_resource_values(path):
     values = {}
     if path.exists():
         root = ET.parse(path).getroot()
         for element in root.findall("string"):
-            values[element.attrib["name"]] = element.text or ""
+            values[element.attrib["name"]] = normalize_resource(element.text or "")
     return values
 
 
 def escape_resource(value):
+    value = normalize_resource(value)
     value = value.replace("\\", "\\\\").replace("\n", "\\n").replace("\t", "\\t")
     return html.escape(value.replace("'", "\\'"), quote=False)
 
@@ -262,6 +281,13 @@ def migrate_layout_strings(translations):
         updated = pattern.sub(replace, text)
         if updated != text:
             path.write_text(updated, encoding="utf-8")
+    for name, raw in defaults.items():
+        normalized = raw.replace("\\n", "\n").replace("\\t", "\t")
+        translated = translations.get(raw, translations.get(normalized))
+        if translated is not None:
+            english[name] = translated
+        elif not CYRILLIC.search(raw):
+            english[name] = raw
     write_ui_resources(defaults, english)
     print(f"Migrated {migrated} static XML strings; total UI resources: {len(defaults)}", flush=True)
 
@@ -276,6 +302,7 @@ def write_resources(translations):
         translated = translations.get(value, translations.get(normalized, value))
         if not CYRILLIC.search(value):
             translated = value
+        translated = normalize_resource(translated)
         translated = translated.replace("\\", "\\\\").replace("\n", "\\n").replace("\t", "\\t")
         translated = translated.replace("'", "\\'")
         translated = html.escape(translated, quote=False)

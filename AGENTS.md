@@ -2,7 +2,7 @@
 
 ## Основной проект
 
-`LenovoMotorolovichY70` — Android-приложение `com.moto.resolutionmaster`, чистый Java/XML, без Gradle. Актуальная версия: `3.7` (`versionCode 37`), исходники: `ResolutionMasterApp/`.
+`LenovoMotorolovichY70` — Android-приложение `com.moto.resolutionmaster`, чистый Java/XML, без Gradle. Актуальная версия: `3.8` (`versionCode 38`), исходники: `ResolutionMasterApp/`.
 
 Окружение: Windows + Git Bash, JDK 17+, Python 3. Android SDK/ADB и Shizuku API 13.1.5 лежат локально в `build-tools/`, `platform-tools/`, `shizuku_libs/`.
 
@@ -20,13 +20,19 @@ python generate_english_strings.py
 # Только после изменения NFC helper; затем повторить build_apk.py
 python compile_nfc_dex.py
 
+# Оба helper пересобираются автоматически в build_apk.py
+# Отдельная пересборка после изменения refresh_helper_source/RefreshRoot.java:
+python compile_refresh_dex.py
+# Отдельная пересборка после изменения aod_helper_source/AodFade.java:
+python compile_aod_dex.py
+
 # Подключение, установка и запуск
 ./platform-tools/adb.exe devices
-./platform-tools/adb.exe install -r -g LenovoMotorolovichY70_v3.7.apk
+./platform-tools/adb.exe install -r -g LenovoMotorolovichY70_v3.8.apk
 ./platform-tools/adb.exe shell am start -n com.moto.resolutionmaster/.MainMenuActivity
 
 # При нескольких устройствах добавить -s SERIAL
-./platform-tools/adb.exe -s SERIAL install -r -g LenovoMotorolovichY70_v3.7.apk
+./platform-tools/adb.exe -s SERIAL install -r -g LenovoMotorolovichY70_v3.8.apk
 
 # Базовая диагностика
 ./platform-tools/adb.exe shell logcat -s AndroidRuntime:E ResolutionMaster:D NfcFixHelper:I ImsTuner:I
@@ -34,8 +40,8 @@ python compile_nfc_dex.py
 
 Результат сборки:
 - `ResolutionMasterApp/ResolutionMaster_signed.apk`
-- `LenovoMotorolovichY70_v3.7.apk`
-- `4pda_release/LenovoMotorolovichY70_v3.7.apk`
+- `LenovoMotorolovichY70_v3.8.apk`
+- `4pda_release/LenovoMotorolovichY70_v3.8.apk`
 
 Автоматических тестов и Gradle-задач нет. Проверка — сборка, установка и ручной ADB-прогон на целевом телефоне. Настольного запуска приложения нет.
 
@@ -51,6 +57,8 @@ python compile_nfc_dex.py
 - Сохранять русские названия и указание авторства `nik.reneyj`; сторонние алгоритмы атрибутировать по `README.md` и `README.en.md`.
 - Не добавлять токены, пароли и другие учётные данные в Git, документацию или файлы памяти. Публикацию GitHub выполнять только по запросу пользователя.
 - Temp Root реализуется через внешний Shark (`com.shark.kty`), без эксплойта в основном APK. Разрешать запуск только для явно перечисленных точных `uname -r`; новые профили добавлять только после проверки источника и read-only probe. Не запускать провайдер автоматически из BootReceiver/Service. Root-функции активировать только после readback `su` с `uid=0`.
+- Root-удержание частоты использует `refresh-root.dex` и `get/setDesiredDisplayModeSpecs` только после явного действия пользователя и проверки `su`. Не добавлять автозапуск после reboot; сохранять backup/restore specs, PID/range readback и остановку через control-файл. Не заменять бинарники SurfaceFlinger и не ослаблять SELinux.
+- AOD fade использует короткоживущий `aod-fade.dex` через Root/Shizuku и SurfaceControl; обычный `TYPE_APPLICATION_OVERLAY` скрывается на Moto lockscreen. `FADE_START_DELAY_MS=2000` нужен для завершения анимации до `DOZE_SUSPEND` (~4,5 с на Moto); выбранный таймер задаёт отдельный момент отключения через `mDisableAtElapsed`. После отключения `key_aod_await_user_present` удерживает AOD выключенным до `USER_PRESENT`, но не блокирует новые fade-циклы. `SCREEN_ON` только отменяет fade/off и не восстанавливает AOD. Чёрный SurfaceControl-слой сохраняется после off, поскольку Moto продолжает показывать часы в `DOZE_SUSPEND`; helper проверяет `PowerManager.isInteractive` и удаляет слой при полном пробуждении. WakeLock освобождается после off, helper и слой должны отсутствовать после `SCREEN_ON`. Activity под lockscreen также не должна включать AOD. `AodTimeoutHelper.ensureServiceRunning()` восстанавливает службу при открытии главного меню/AOD без дублей через `sStartRequested`. После изменений проверять видимые кадры, readback, удержание чёрного слоя, очистку при пробуждении и повторный цикл. Реальный Root и `keepOnCharging=true` пока не проверены.
 
 ## Что нельзя менять без миграции и явного запроса
 
@@ -59,6 +67,8 @@ python compile_nfc_dex.py
 - Приоритет Root/Shizuku, коды Binder-транзакций и аппаратные пути без проверки на целевой прошивке.
 - `ResolutionMasterApp/src/com/moto/resolutionmaster/R.java`: генерируется `aapt2`, вручную не редактировать.
 - `ResolutionMasterApp/assets/nfc-fix.dex`: генерируется из `nfc_helper_source/NfcFix.java` и `AndroidNfcBackend.java`, вручную не править бинарник.
+- `ResolutionMasterApp/assets/refresh-root.dex`: генерируется `compile_refresh_dex.py` из `refresh_helper_source/RefreshRoot.java`, вручную не править бинарник.
+- `ResolutionMasterApp/assets/aod-fade.dex`: генерируется `compile_aod_dex.py` из `aod_helper_source/AodFade.java`, вручную не править бинарник.
 - Не включать в основной APK материалы `A17/`, `GCam_LegionY70/`, `4pda_release/`, старые APK и исследовательские DEX.
 
 ## Проверка изменений

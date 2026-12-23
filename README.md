@@ -2,18 +2,18 @@
   <img src="logo.png" width="128" height="128" alt="LenovoMotorolovichY70 Logo">
 </p>
 
-<h1 align="center">LenovoMotorolovichY70 v3.7</h1>
+<h1 align="center">LenovoMotorolovichY70 v3.8</h1>
 
 <p align="center"><b>Русский | <a href="README.en.md">English</a></b></p>
 
 <p align="center">
   <a href="https://github.com/f1rzen-n"><img src="https://img.shields.io/badge/Author-nik.reneyj%20(@f1rzen--n)-blueviolet.svg" alt="Author"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Version-v3.7-purple.svg" alt="Version"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Version-v3.8-purple.svg" alt="Version"></a>
   <a href="#"><img src="https://img.shields.io/badge/Platform-Android%2012%2B-green.svg" alt="Platform"></a>
   <a href="#"><img src="https://img.shields.io/badge/Device-Lenovo%20Legion%20Y70%20%7C%20Moto%20Edge%2070%20Max-blue.svg" alt="Device"></a>
   <a href="#"><img src="https://img.shields.io/badge/SoC-Snapdragon%208%20Gen%205-orange.svg" alt="SoC"></a>
   <a href="#"><img src="https://img.shields.io/badge/Access-Shizuku%20(No%20Root)%20%7C%20Root-red.svg" alt="Access"></a>
-  <a href="#"><img src="https://img.shields.io/badge/APK%20Size-~1416%20KB-brightgreen.svg" alt="APK Size"></a>
+  <a href="#"><img src="https://img.shields.io/badge/APK%20Size-~1485%20KB-brightgreen.svg" alt="APK Size"></a>
   <a href="#"><img src="https://img.shields.io/badge/Telemetry-None%20%2F%20No%20Ads-success.svg" alt="Telemetry"></a>
   <a href="https://4pda.to/forum/index.php?showtopic=1121132"><img src="https://img.shields.io/badge/Forum-4PDA-blue.svg" alt="4PDA"></a>
 </p>
@@ -40,7 +40,7 @@
 
 ### 2. Умное затухание Always On Display
 * Главный тумблер полного отключения AOD (`doze_always_on`) и адаптивные системные AOD-переключатели без Root (с автодетекцией поддержки в `framework-res` / `SystemUI` / датчиках прошивки и прямыми переходами в настройки AOD и экрана блокировки Moto).
-* Настраиваемый таймер гашения AOD (5с / 10с / 15с / 30с / 60с) и сохранение AOD на зарядке.
+* Настраиваемый таймер (5с / 10с / 15с / 30с / 60с), плавное затухание за 800 мс через SurfaceControl (Root/Shizuku) и сохранение AOD на зарядке. При включении экрана анимация отменяется; AOD восстанавливается для следующей блокировки после разблокировки или открытия приложения. Ошибки доступа и записи отображаются на экране. Включённая служба автоматически восстанавливается при открытии приложения. Затухание начинается через 2 секунды после блокировки, чтобы завершиться до `DOZE_SUSPEND` на Moto; выбранный таймер определяет момент отключения AOD. Чёрный слой удерживается до полного пробуждения, чтобы Moto не показывала часы в `DOZE_SUSPEND`, и автоматически удаляется при включении экрана.
 
 ### 3. Экран, защита глаз и калибровка OLED RGB
 * **DC Dimming:** переключение аппаратного режима без мерцания через `/sys/class/drm/card0-DSI-1/panelDC` (Root).
@@ -73,7 +73,7 @@
 * Изоляция приложений через AppOps без Root и откат в один клик.
 
 ### 10. Фикс NFC
-* Маршрутизация NFC на процессор хоста (DH 0x00) для 100% терминалов РФ по методу [stepchansky на 4PDA](https://4pda.to/forum/index.php?showtopic=1121132&view=findpost&p=146040708).
+* Маршрутизация NFC на процессор хоста (DH 0x00) для проблемных терминалов по методу [stepchansky на 4PDA](https://4pda.to/forum/index.php?showtopic=1121132&view=findpost&p=146040708); результат подтверждается системным readback и реальным тестом оплаты.
 
 ### 11. Temp Root через внешний Shark
 * Экран определяет прошивку и точный `uname -r`, проверяет версию провайдера `com.shark.kty` и SHA-256 его сертификата с явным доверием пользователя, ведёт журнал и после возврата из Shark подтверждает Root через фактический вывод `su` с `uid=0`.
@@ -84,7 +84,7 @@
 ### 12. Русский и английский интерфейс
 * Кнопка `RU/EN` в шапке главного экрана переключает язык и сохраняет выбор. Начальный язык соответствует системной локали.
 * Локализованы все Activity, динамические статусы, диалоги, Toast, Quick Settings и уведомления. Названия установленных приложений остаются в исходном виде.
-* Локальный словарь содержит 1583 строки и не требует сети. Для обновления переводов после изменения UI: `python generate_english_strings.py`.
+* Локальный словарь содержит 1665 строк и не требует сети. Для обновления переводов после изменения UI: `python generate_english_strings.py`.
 
 ### 13. Инструменты, резервное копирование и игровые профили
 * Резервное копирование настроек в JSON через SAF с типами значений, проверкой формата, предварительным просмотром и подтверждением импорта; доверие Shark и секреты не экспортируются.
@@ -96,6 +96,15 @@
 * Скруглённые и акцентные асимметричные карточки, pill-кнопки, ripple, spring-подобные нажатия и shared-axis переходы.
 * Dynamic Color на Android 12+, автоматическая светлая/тёмная тема по системе, адаптивные отступы для планшетов и больших экранов.
 * Увеличенные touch-targets, обновлённая типографика и доступные состояния disabled/loading/error.
+* Компактная главная сводка и карточки с живым статусом, сгруппированные разделы, единые `MenuCard`/`HudStatus`-стили и уменьшенные отступы.
+* Частота выбирается в одном селекторе 60/90/120/144/Auto с подсветкой и accessibility-состоянием `selected`; Root и Shizuku вынесены в расширенные настройки ниже.
+
+### 15. Подтверждение операций и диагностика v3.8
+* Герцовка: синхронизация `system/global/secure` и `user_preferred_refresh_rate`, readback настроек и отображение «запрошено → фактически». FPS конкретной игры может быть ограничен самим приложением или SurfaceFlinger.
+* **Root-удержание SurfaceFlinger:** отдельный daemon на `get/setDesiredDisplayModeSpecs` восстанавливает `primaryRanges/appRequestRanges` после per-app смены policy. 60/90/120/144 Гц, readback PID/диапазонов, смена частоты без перезапуска и восстановление исходных specs при остановке. Запуск только вручную, без автозагрузки.
+* Debloater: умеренный пресет по умолчанию, предупреждения о Google Фото, Moto Gametime, Moto App и операторских компонентах, отчёт о частичных ошибках.
+* Диагностический ZIP дополнительно содержит ограниченные снимки `display`, `batterystats` и `nfc`; NFC-фикс и откат считаются успешными только после подтверждения маршрутов.
+* Temp Root явно блокирует неподтверждённую `A171WWH.15-55`; Bluetooth-диагностика показывает AVRCP и различает полное и частичное применение.
 
 ---
 
@@ -115,7 +124,7 @@
 python build_apk.py
 ```
 
-Готовый файл: `LenovoMotorolovichY70_v3.7.apk`.
+Готовый файл: `LenovoMotorolovichY70_v3.8.apk`.
 
 ---
 

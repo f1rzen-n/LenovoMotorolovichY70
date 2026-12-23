@@ -150,6 +150,7 @@ public class MainMenuActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        AodTimeoutHelper.ensureServiceRunning(this);
         updateStatus();
     }
 
@@ -435,11 +436,17 @@ public class MainMenuActivity extends BaseActivity {
         float currentFps = DisplayManagerHelper.getCurrentRefreshRate(this);
         float configuredFps = DisplayManagerHelper.getConfiguredRefreshRate(this);
         if (tvMenuFps != null) {
-            String fpsStr = String.format(java.util.Locale.US, "%.0f Гц", currentFps);
+            String fpsStr;
             if (configuredFps > 0) {
-                fpsStr += " (Фикс.)";
+                boolean matches = DisplayManagerHelper.ratesMatch(currentFps, configuredFps);
+                fpsStr = String.format(java.util.Locale.US, "%.0f → %.0f Гц", configuredFps, currentFps);
+                if (matches) fpsStr += " (Фикс.)";
+                tvMenuFps.setTextColor(matches ? 0xFF10B981 : 0xFFF59E0B);
+            } else {
+                fpsStr = String.format(java.util.Locale.US, "%.0f Гц (Авто)", currentFps);
+                tvMenuFps.setTextColor(0xFF06B6D4);
             }
-            tvMenuFps.setText(fpsStr);
+            tvMenuFps.setText(LocalizationHelper.t(fpsStr));
         }
 
         // 3. Shizuku Status

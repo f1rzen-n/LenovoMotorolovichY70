@@ -42,13 +42,13 @@ public class DebloatPreset {
     public static String getPresetDescription(int type) {
         switch (type) {
             case TYPE_MINIMAL:
-                return "100% безопасная очистка без риска для любых функций: кредитные блокировщики (PAKS, PayJoy), мусорные иностранные операторы и рекламные установщики.";
+                return "Минимальное вмешательство: кредитные блокировщики (PAKS, PayJoy), иностранные операторские компоненты и рекламные установщики. Перед применением доступен список пакетов.";
             case TYPE_BALANCED:
-                return "Оптимальная автономность и тишина в фоне. Вся телеметрия Moto, сбор дампов, трекеры Meta и Google. Фирменные жесты Moto, камера и десктоп Ready For полностью сохраняются!";
+                return "Телеметрия Moto/Google, сборщики дампов и фоновые трекеры. Основные жесты Moto, камера и Ready For сохраняются; перед применением проверьте список.";
             case TYPE_AOSP:
-                return "Превращение в чистую систему без лишних надстроек: отключение фирменных надстроек Moto и тяжелых приложений Google, оставляя только Google Play Store. Родной лаунчер Launcher3 остаётся активным!";
+                return "Расширенная очистка Google и Moto: отключает Google Фото, Moto Gametime, Moto App и другие компоненты. Нужны замены для галереи и затронутых функций.";
             case TYPE_AUTHOR:
-                return "Эксклюзивный авторский профиль (111 пакетов), настроенный и проверенный на реальном Lenovo Legion Y70 / Moto Edge 70 Max. Идеальный баланс тишины, скорости и батареи.";
+                return "Максимально агрессивный авторский профиль (111 пакетов). Включает весь набор «Чистый»: Google Фото, Moto Gametime, Moto App, операторские компоненты и региональные службы.";
             default:
                 return "";
         }
@@ -56,10 +56,10 @@ public class DebloatPreset {
 
     public static String getPresetTarget(int type) {
         switch (type) {
-            case TYPE_MINIMAL: return "Для всех, 100% без рисков";
-            case TYPE_BALANCED: return "Максимум автономности без потери фишек Moto";
-            case TYPE_AOSP: return "Для фанатов чистого Android / Google Pixel";
-            case TYPE_AUTHOR: return "Проверено сообществом (эталон Y70)";
+            case TYPE_MINIMAL: return "Первый запуск и минимальное вмешательство";
+            case TYPE_BALANCED: return "Сокращение телеметрии с сохранением основных функций Moto";
+            case TYPE_AOSP: return "Опытные пользователи с заменами для Google/Moto-компонентов";
+            case TYPE_AUTHOR: return "Только после просмотра списка и подготовки замен";
             default: return "";
         }
     }
@@ -69,14 +69,39 @@ public class DebloatPreset {
             case TYPE_MINIMAL:
                 return "Рекламные загрузчики, кредитные хвосты (PayJoy, PAKS AppOps-freeze), иностранные операторы.";
             case TYPE_BALANCED:
-                return "Минимальный + вся телеметрия Moto/Google, предустановленный мусор, отключение Doze-трекеров, ненужные сервисы Google. Жесты и камера сохраняются!";
+                return "Минимальный + телеметрия Moto/Google, предустановленный мусор и фоновые трекеры. Жесты, камера и Gametime сохраняются.";
             case TYPE_AOSP:
-                return "Рекомендуемый + отключение надстроек Moto (Smart Connect, Freeform, Moto App, Launcher-оверлеи) с переходом на чистый AOSP/Google стиль. Launcher3 защищен!";
+                return "Баланс + Google Фото, Карты, Gmail, Moto Gametime, Moto App, Smart Connect и Freeform. Launcher3 защищён.";
             case TYPE_AUTHOR:
-                return "Эталонный список из 111 пакетов для сообщества 4PDA, настроенный и проверенный на Legion Y70.";
+                return "Чистый + операторские CarrierConfig/RCS-компоненты, региональные оверлеи и дополнительные службы. Для каждого пункта доступен ручной просмотр.";
             default:
                 return "";
         }
+    }
+
+    public static String getHighImpactWarning(String packageName) {
+        if ("com.google.android.apps.photos".equals(packageName)) {
+            return "Google Фото — установите другую галерею перед отключением";
+        }
+        if ("com.motorola.gamemode".equals(packageName)) {
+            return "Moto Gametime — игровая панель, настройки тача и обходная зарядка могут перестать работать";
+        }
+        if ("com.motorola.moto".equals(packageName) || "com.motorola.actioncore".equals(packageName)) {
+            return "Moto App / Actions — фирменные жесты и настройки Moto будут затронуты";
+        }
+        if ("com.motorola.carrierconfig".equals(packageName)
+            || "com.motorola.rcsConfigService".equals(packageName)) {
+            return "CarrierConfig / RCS — операторские функции, VoLTE/VoWiFi и сообщения требуют повторной проверки";
+        }
+        if ("com.google.android.apps.maps".equals(packageName)
+            || "com.google.android.gm".equals(packageName)
+            || "com.google.android.googlequicksearchbox".equals(packageName)) {
+            return "Google Карты / Gmail / Google Поиск — подготовьте нужные замены";
+        }
+        if ("com.motorola.smart5g".equals(packageName)) {
+            return "Moto Smart 5G — автоматическое управление 5G будет отключено";
+        }
+        return null;
     }
 
     public static List<PresetItem> getPresetList() {
@@ -185,7 +210,7 @@ public class DebloatPreset {
         put(map, "com.google.android.apps.subscriptions.red", "Google One", "Служба платной подписки Google One", "Google службы");
 
         // Лишние службы
-        put(map, "com.motorola.stylus", "MotoStylus", "Служба стилуса (не нужна без физического пера)", "Лишние службы");
+        put(map, "com.motorola.stylus", "Moto Notes / Stylus", "Заметки Moto и функции стилуса; сохраните, если используете заметки", "Лишние службы");
         put(map, "com.motorola.smartfeed", "SmartFeed", "Лента новостей в системном лаунчере", "Лишние службы");
         put(map, "com.motorola.migrateassist", "Moto Migrate Assist", "Помощник переноса со старого телефона", "Лишние службы");
         put(map, "com.motorola.demo", "Moto Demo Mode", "Демо-режим для витрин магазинов", "Лишние службы");
@@ -203,7 +228,7 @@ public class DebloatPreset {
         put(map, "com.google.android.apps.tachyon", "Google Meet (Duo)", "Видеозвонки Google Meet", "Google софт");
         put(map, "com.google.android.apps.bard", "Google Gemini (Bard)", "ИИ-ассистент Google Gemini", "Google софт");
         put(map, "com.google.android.apps.maps", "Google Карты", "Навигация и карты Google", "Google софт");
-        put(map, "com.google.android.apps.photos", "Google Фото", "Облачная галерея Google Фото", "Google софт");
+        put(map, "com.google.android.apps.photos", "Google Фото", "Галерея и облачная синхронизация; перед отключением установите другую галерею", "Google софт");
         put(map, "com.google.android.apps.docs", "Google Документы", "Офисный пакет Google Диск/Docs", "Google софт");
         put(map, "com.google.android.gm", "Gmail", "Почтовый клиент Gmail", "Google софт");
         put(map, "com.google.android.googlequicksearchbox", "Google Поиск / Ассистент", "Строка поиска и Google Assistant", "Google софт");
@@ -213,7 +238,7 @@ public class DebloatPreset {
         // Moto оболочка (отключение надстроек Moto, НО рабочий стол Launcher3 НЕ отключается!)
         put(map, "com.motorola.moto", "Moto App", "Основное приложение Moto (настройки фишек)", "Оболочка Moto");
         put(map, "com.motorola.actioncore", "Moto ActionCore", "Движок фирменных жестов Moto", "Оболочка Moto");
-        put(map, "com.motorola.gamemode", "Moto Gametime", "Игровая панель Game Mode", "Оболочка Moto");
+        put(map, "com.motorola.gamemode", "Moto Gametime", "Игровая панель, настройки тача и обходная зарядка; отключение меняет эти функции", "Оболочка Moto");
         put(map, "com.motorola.mobiledesktop", "Moto Ready For Desktop", "Десктопный режим подключения к монитору", "Оболочка Moto");
         put(map, "com.motorola.freeform", "Moto Freeform Windows", "Плавающие окна Moto", "Оболочка Moto");
         put(map, "com.motorola.smart5g", "Moto Smart 5G", "Автоматический переключатель 5G", "Оболочка Moto");

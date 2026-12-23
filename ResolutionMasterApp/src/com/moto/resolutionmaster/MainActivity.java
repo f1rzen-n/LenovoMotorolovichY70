@@ -28,6 +28,16 @@ public class MainActivity extends BaseActivity {
     private TextView tvCurrentRes;
     private TextView tvCurrentDpi;
     private TextView tvCurrentFps;
+    private TextView tvRefreshReadback;
+    private TextView tvRootRefreshStatus;
+    private Button btnRootRefreshPatch;
+    private Button btnFps144;
+    private Button btnFps120;
+    private Button btnFps90;
+    private Button btnFps60;
+    private Button btnFpsAuto;
+    private boolean mRootPatchRunning;
+    private boolean mRootPatchBusy;
     private TextView tvDaemonStatus;
     private TextView tvShizukuTitle;
     private TextView tvShizukuDesc;
@@ -126,6 +136,9 @@ public class MainActivity extends BaseActivity {
         tvCurrentRes = findViewById(R.id.tv_current_res);
         tvCurrentDpi = findViewById(R.id.tv_current_dpi);
         tvCurrentFps = findViewById(R.id.tv_current_fps);
+        tvRefreshReadback = findViewById(R.id.tv_refresh_readback);
+        tvRootRefreshStatus = findViewById(R.id.tv_root_refresh_status);
+        btnRootRefreshPatch = findViewById(R.id.btn_root_refresh_patch);
         tvDaemonStatus = findViewById(R.id.tv_daemon_status);
 
         tvShizukuTitle = findViewById(R.id.tv_shizuku_title);
@@ -161,16 +174,25 @@ public class MainActivity extends BaseActivity {
             });
         }
 
+        if (btnRootRefreshPatch != null) {
+            btnRootRefreshPatch.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    handleRootRefreshPatch();
+                }
+            });
+        }
+
         // Setup Resolution and DPI controls with SeekBars & chips
         setupDpiControls();
         setupFontAndUiScaleControls();
 
         // Refresh Rate buttons
-        Button btnFps144 = findViewById(R.id.btn_fps_144);
-        Button btnFps120 = findViewById(R.id.btn_fps_120);
-        Button btnFps90 = findViewById(R.id.btn_fps_90);
-        Button btnFps60 = findViewById(R.id.btn_fps_60);
-        Button btnFpsAuto = findViewById(R.id.btn_fps_auto);
+        btnFps144 = findViewById(R.id.btn_fps_144);
+        btnFps120 = findViewById(R.id.btn_fps_120);
+        btnFps90 = findViewById(R.id.btn_fps_90);
+        btnFps60 = findViewById(R.id.btn_fps_60);
+        btnFpsAuto = findViewById(R.id.btn_fps_auto);
 
         if (btnFps144 != null) {
             btnFps144.setOnClickListener(new View.OnClickListener() {
@@ -262,6 +284,124 @@ public class MainActivity extends BaseActivity {
         super.onResume();
         updateStatusUI();
         updateShizukuUI();
+        updateRootPatchUI();
+        queryRootPatchState();
+    }
+
+    private void handleRootRefreshPatch() {
+        if (mRootPatchBusy) return;
+        if (RootRefreshHelper.isMarkedActive(this)) {
+            runRootPatchStop();
+            return;
+        }
+        final float rate = DisplayManagerHelper.getConfiguredRefreshRate(this);
+        if (rate <= 0.0f) {
+            LocalizationHelper.toast(this, "Сначала выберите фиксированные 60, 90, 120 или 144 Гц", Toast.LENGTH_LONG).show();
+            return;
+        }
+        LocalizationHelper.dialogBuilder(this)
+            .setTitle("Включить Root-удержание частоты?")
+            .setMessage("Будет запущен Root daemon SurfaceFlinger для " + Math.round(rate)
+                + " Гц. Он восстанавливает диапазоны после переключения приложений и проверяет их каждые 750 мс.\n\n"
+                + "Режим действует до вашей остановки или перезагрузки, автозапуска нет. Видео, энергосбережение и переключение режимов панели могут измениться. При остановке сохранённые specs восстанавливаются.")
+            .setPositiveButton("Запустить", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    runRootPatchStart(rate);
+                }
+            })
+            .setNegativeButton("Отмена", null)
+            .show();
+    }
+
+    private void runRootPatchStart(final float rate) {
+        mRootPatchBusy = true;
+        updateRootPatchUI();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final RootRefreshHelper.Result result = RootRefreshHelper.start(MainActivity.this, rate);
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (isFinishing() || isDestroyed()) return;
+                        mRootPatchBusy = false;
+                        mRootPatchRunning = result.success;
+                        updateRootPatchUI();
+                        LocalizationHelper.toast(MainActivity.this, result.message, Toast.LENGTH_LONG).show();
+                        if (!result.success) queryRootPatchState();
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private void runRootPatchStop() {
+        mRootPatchBusy = true;
+        updateRootPatchUI();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final RootRefreshHelper.Result result = RootRefreshHelper.stop(MainActivity.this);
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (isFinishing() || isDestroyed()) return;
+                        mRootPatchBusy = false;
+                        mRootPatchRunning = false;
+                        updateRootPatchUI();
+                        LocalizationHelper.toast(MainActivity.this, result.message, Toast.LENGTH_LONG).show();
+                        updateStatusUI();
+                        queryRootPatchState();
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private void queryRootPatchState() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final boolean running = RootRefreshHelper.isActuallyRunning(MainActivity.this);
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (isFinishing() || isDestroyed()) return;
+                        mRootPatchRunning = running;
+                        updateRootPatchUI();
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private void updateRootPatchUI() {
+        if (tvRootRefreshStatus == null || btnRootRefreshPatch == null) return;
+        boolean marked = RootRefreshHelper.isMarkedActive(this);
+        float rate = RootRefreshHelper.getMarkedRate(this);
+        if (mRootPatchBusy) {
+            tvRootRefreshStatus.setText(LocalizationHelper.t("Выполнение Root-операции и readback..."));
+            tvRootRefreshStatus.setTextColor(0xFFF59E0B);
+        } else if (marked && mRootPatchRunning) {
+            tvRootRefreshStatus.setText(LocalizationHelper.t("Активно: " + Math.round(rate)
+                + " Гц • PID и SurfaceFlinger readback подтверждены"));
+            tvRootRefreshStatus.setTextColor(0xFF10B981);
+        } else if (marked) {
+            tvRootRefreshStatus.setText(LocalizationHelper.t(
+                "Daemon не запущен или Root недоступен. Повторите остановку для очистки состояния, затем запустите заново."));
+            tvRootRefreshStatus.setTextColor(0xFFF59E0B);
+        } else {
+            tvRootRefreshStatus.setText(LocalizationHelper.t(
+                "Выключено • для запуска потребуется подтверждённый Root (su)"));
+            tvRootRefreshStatus.setTextColor(0xFF9CA3AF);
+        }
+        btnRootRefreshPatch.setEnabled(!mRootPatchBusy);
+        btnRootRefreshPatch.setText(LocalizationHelper.t(marked
+            ? "Остановить Root-удержание и восстановить specs" : "Включить Root-удержание"));
+        btnRootRefreshPatch.setBackgroundResource(marked
+            ? R.drawable.btn_red : R.drawable.btn_purple);
+        btnRootRefreshPatch.setAlpha(mRootPatchBusy ? 0.55f : 1.0f);
     }
 
     private void updateShizukuUI() {
@@ -538,6 +678,24 @@ public class MainActivity extends BaseActivity {
             .show();
     }
 
+    private void updateRefreshButtonStates(float configuredRate) {
+        updateRefreshButtonState(btnFps144, DisplayManagerHelper.HZ_144, configuredRate);
+        updateRefreshButtonState(btnFps120, DisplayManagerHelper.HZ_120, configuredRate);
+        updateRefreshButtonState(btnFps90, DisplayManagerHelper.HZ_90, configuredRate);
+        updateRefreshButtonState(btnFps60, DisplayManagerHelper.HZ_60, configuredRate);
+        updateRefreshButtonState(btnFpsAuto, DisplayManagerHelper.HZ_AUTO, configuredRate);
+    }
+
+    private void updateRefreshButtonState(Button button, float rate, float configuredRate) {
+        if (button == null) return;
+        boolean selected = rate == DisplayManagerHelper.HZ_AUTO
+            ? configuredRate <= 0.0f
+            : configuredRate > 0.0f && DisplayManagerHelper.ratesMatch(configuredRate, rate);
+        button.setSelected(selected);
+        button.setBackgroundResource(selected ? R.drawable.btn_primary : R.drawable.btn_chip);
+        button.setTextColor(selected ? 0xFFFFFFFF : getColor(R.color.text_primary));
+    }
+
     private void applyRefreshRate(final float rate, final String label) {
         if (ShellHelper.isShizukuRunning() && !ShellHelper.isShizukuPermissionGranted()) {
             ShellHelper.requestShizukuPermission();
@@ -549,10 +707,23 @@ public class MainActivity extends BaseActivity {
             @Override
             public void run() {
                 final boolean ok = DisplayManagerHelper.setRefreshRate(MainActivity.this, rate);
+                RootRefreshHelper.Result update = null;
+                if (ok && RootRefreshHelper.isMarkedActive(MainActivity.this)) {
+                    update = RootRefreshHelper.onRateChanged(MainActivity.this, rate);
+                }
+                final RootRefreshHelper.Result rootResult = update;
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
                         if (isFinishing() || isDestroyed()) return;
+                        if (rootResult != null) {
+                            mRootPatchRunning = rate > 0.0f && rootResult.success;
+                            updateRootPatchUI();
+                            if (!rootResult.success) {
+                                LocalizationHelper.toast(MainActivity.this, rootResult.message, Toast.LENGTH_LONG).show();
+                                queryRootPatchState();
+                            }
+                        }
                         if (ok) {
                             LocalizationHelper.toast(MainActivity.this, getString(R.string.toast_fps_applied, label), Toast.LENGTH_SHORT).show();
                             new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
@@ -621,12 +792,38 @@ public class MainActivity extends BaseActivity {
         }
         syncFontAndUiScaleViews(dpi);
 
+        boolean actualMatches = configuredFps > 0.0f
+            && DisplayManagerHelper.ratesMatch(activeFps, configuredFps);
+        updateRefreshButtonStates(configuredFps);
         if (tvCurrentFps != null) {
             if (configuredFps == DisplayManagerHelper.HZ_AUTO) {
-                tvCurrentFps.setText(getString(R.string.status_fps_format, Math.round(activeFps)) + " (Авто)");
+                tvCurrentFps.setText(LocalizationHelper.t(String.format(java.util.Locale.US,
+                    "Фактически: %d Гц • Авто", Math.round(activeFps))));
+                tvCurrentFps.setTextColor(0xFF06B6D4);
             } else {
-                tvCurrentFps.setText(getString(R.string.status_fps_format, Math.round(configuredFps)) + " (Фикс.)");
+                tvCurrentFps.setText(LocalizationHelper.t(String.format(java.util.Locale.US,
+                    "Запрос: %d → фактически: %d Гц",
+                    Math.round(configuredFps), Math.round(activeFps))));
+                tvCurrentFps.setTextColor(actualMatches ? 0xFF10B981 : 0xFFF59E0B);
             }
+        }
+        if (tvRefreshReadback != null) {
+            float maximum = DisplayManagerHelper.getMaxSupportedRefreshRate(this);
+            String maximumText = maximum > 0.0f
+                ? String.format(java.util.Locale.US, "%d Гц", Math.round(maximum)) : "не удалось определить";
+            String readback;
+            if (configuredFps == DisplayManagerHelper.HZ_AUTO) {
+                readback = "Режим: Авто • Сейчас на этом экране: " + Math.round(activeFps)
+                    + " Гц\nПоддерживаемый максимум дисплея: " + maximumText
+                    + "\nСистема и приложения могут динамически менять частоту.";
+            } else {
+                readback = "Запрошено системе: " + Math.round(configuredFps)
+                    + " Гц • Сейчас на этом экране: " + Math.round(activeFps)
+                    + " Гц\nПоддерживаемый максимум дисплея: " + maximumText
+                    + "\nДругие приложения и игры могут сами ограничивать частоту экрана или FPS. Проверяйте режим внутри нужного приложения.";
+            }
+            tvRefreshReadback.setText(LocalizationHelper.t(readback));
+            tvRefreshReadback.setTextColor(configuredFps > 0.0f && !actualMatches ? 0xFFF59E0B : 0xFF9CA3AF);
         }
 
         boolean hasSecure = checkCallingOrSelfPermission("android.permission.WRITE_SECURE_SETTINGS") == PackageManager.PERMISSION_GRANTED;

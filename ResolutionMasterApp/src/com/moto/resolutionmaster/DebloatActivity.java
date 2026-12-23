@@ -28,7 +28,7 @@ public class DebloatActivity extends BaseActivity {
     private LinearLayout layoutManualTab;
 
     // Preset Views
-    private int currentPresetType = DebloatPreset.TYPE_AUTHOR;
+    private int currentPresetType = DebloatPreset.TYPE_BALANCED;
     private Button btnPresetAuthor;
     private Button btnPresetAosp;
     private Button btnPresetBalanced;
@@ -259,23 +259,13 @@ public class DebloatActivity extends BaseActivity {
     }
 
     private void showPresetComparisonDialog() {
-        String msg =
-            "══════════════════════════════\n" +
-            "1. МИНИМАЛЬНЫЙ (SAFE)\n" +
-            "• Для кого: Для всех, 100% без рисков\n" +
-            "• Что внутри: Рекламные загрузчики, кредитные хвосты (PayJoy, PAKS AppOps-freeze), иностранные операторы.\n\n" +
-            "══════════════════════════════\n" +
-            "2. БАЛАНС\n" +
-            "• Для кого: Максимум автономности без потери фишек Moto\n" +
-            "• Что внутри: Минимальный + вся телеметрия Moto/Google, предустановленный мусор, отключение Doze-трекеров, ненужные сервисы Google. Жесты и камера сохраняются!\n\n" +
-            "══════════════════════════════\n" +
-            "3. ЧИСТЫЙ\n" +
-            "• Для кого: Для фанатов чистого Android / Google Pixel\n" +
-            "• Что внутри: Рекомендуемый + отключение надстроек Moto (Smart Connect, Freeform, Moto App, Launcher-оверлеи) с переходом на чистый стиль. Лаунчер Launcher3 защищен!\n\n" +
-            "══════════════════════════════\n" +
-            "4. АВТОРСКИЙ (Y70 EDITION)\n" +
-            "• Для кого: Проверено сообществом (эталон Y70)\n" +
-            "• Что внутри: Эталонный список из 111 пакетов для сообщества 4PDA, настроенный и проверенный на Legion Y70.";
+        StringBuilder msg = new StringBuilder();
+        for (int type = DebloatPreset.TYPE_MINIMAL; type <= DebloatPreset.TYPE_AUTHOR; type++) {
+            if (msg.length() > 0) msg.append("\n\n");
+            msg.append(DebloatPreset.getPresetTitle(type))
+                .append("\n• Для кого: ").append(DebloatPreset.getPresetTarget(type))
+                .append("\n• Что внутри: ").append(DebloatPreset.getPresetWhatInside(type));
+        }
 
         LocalizationHelper.dialogBuilder(this)
             .setTitle("Таблица сценариев очистки")
@@ -412,6 +402,19 @@ public class DebloatActivity extends BaseActivity {
         }).start();
     }
 
+    private String buildHighImpactWarning(List<String> packages) {
+        java.util.Set<String> warnings = new java.util.LinkedHashSet<>();
+        for (String pkg : packages) {
+            String warning = DebloatPreset.getHighImpactWarning(pkg);
+            if (warning != null) warnings.add(warning);
+        }
+        if (warnings.isEmpty()) return "";
+        StringBuilder text = new StringBuilder("\n\n⚠️ Важные последствия:");
+        for (String warning : warnings) text.append("\n• ").append(warning);
+        text.append("\n\nПосле применения проверьте затронутые функции. Откат доступен кнопкой «Включить все» для текущего пресета.");
+        return text.toString();
+    }
+
     private void confirmBatchPreset(final boolean applyPreset) {
         if (!applyPreset) {
             // Restore all packages of current preset
@@ -454,7 +457,8 @@ public class DebloatActivity extends BaseActivity {
         String msg = "Синхронизация с профилем «" + DebloatPreset.getPresetTitle(currentPresetType) + "»:\n\n" +
             "• Будет отключено/заморожено: " + toDisable.size() + " приложений\n" +
             "• Будет включено обратно: " + toEnable.size() + " приложений\n\n" +
-            "🛡️ Родной лаунчер Launcher3 и важные системные службы гарантированно защищены.";
+            "🛡️ Launcher3 и защищённые системные службы исключены из сценария." +
+            buildHighImpactWarning(toDisable);
 
         LocalizationHelper.dialogBuilder(this)
             .setTitle("Применить пресет?")
@@ -522,8 +526,12 @@ public class DebloatActivity extends BaseActivity {
                     public void run() {
                         if (pbPresetBatch != null) pbPresetBatch.setVisibility(View.GONE);
                         refreshPresetList();
+                        boolean allOk = finalDisabled == toDisable.size() && finalEnabled == toEnable.size();
                         LocalizationHelper.toast(DebloatActivity.this,
-                            "Пресет применен! Отключено: " + finalDisabled + ", Включено обратно: " + finalEnabled,
+                            allOk
+                                ? "Пресет применён и подтверждён: отключено " + finalDisabled + ", включено " + finalEnabled
+                                : "Завершено с ошибками: отключено " + finalDisabled + " из " + toDisable.size()
+                                    + ", включено " + finalEnabled + " из " + toEnable.size(),
                             Toast.LENGTH_LONG).show();
                     }
                 });

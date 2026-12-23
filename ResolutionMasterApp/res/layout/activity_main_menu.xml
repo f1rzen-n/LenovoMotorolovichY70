@@ -12,19 +12,17 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Top Header Bar -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingBottom="4dp">
+            android:orientation="horizontal">
 
             <ImageView
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:src="@drawable/ic_launcher"
-                android:contentDescription="App Logo" />
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="App Logo"
+                android:src="@drawable/ic_launcher" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -37,23 +35,26 @@
                     android:id="@+id/tv_app_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:text="LenovoMotorolovichY70"
                     android:textColor="@color/text_primary"
-                    android:textSize="24sp"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tv_app_version"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Legion Y70 &amp; Moto Edge 70 Max v3.7"
+                    android:layout_marginTop="2dp"
+                    android:text="Legion Y70 &amp; Moto Edge 70 Max v3.8"
                     android:textColor="@color/text_muted"
                     android:textSize="11sp" />
             </LinearLayout>
 
             <Button
                 android:id="@+id/btn_language"
-                android:layout_width="54dp"
+                android:layout_width="52dp"
                 android:layout_height="48dp"
                 android:layout_marginStart="8dp"
                 android:background="@drawable/btn_chip"
@@ -67,38 +68,29 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Top Privilege Badge Button (Shizuku / Root) Centered Under Version -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
+        <Button
+            android:id="@+id/btn_header_privilege"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
             android:layout_marginTop="8dp"
-            android:layout_marginBottom="10dp">
+            android:background="@drawable/btn_badge_shizuku"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="44dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="@string/ui_activity_main_menu_1"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/btn_header_privilege"
-                android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:minHeight="48dp"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:background="@drawable/btn_badge_shizuku"
-                android:text="@string/ui_activity_main_menu_1"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:gravity="center"
-                android:clickable="true"
-                android:focusable="true" />
-        </LinearLayout>
-
-        <!-- Current Status Card (System HUD) -->
         <LinearLayout
             android:id="@+id/card_system_hud"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="10dp"
             android:background="@drawable/card_hud_bg"
             android:orientation="vertical"
             android:padding="16dp">
@@ -114,14 +106,15 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="8dp">
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:paddingEnd="8dp">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -134,15 +127,17 @@
                         android:id="@+id/tv_menu_res"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:text="1440 × 3168"
                         android:textColor="@color/text_primary"
-                        android:textSize="16sp"
+                        android:textSize="19sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tv_menu_dpi"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:text="@string/ui_activity_main_menu_4"
                         android:textColor="@color/accent_blue"
                         android:textSize="11sp" />
@@ -165,18 +160,20 @@
                         android:id="@+id/tv_menu_fps"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:text="@string/ui_activity_main_menu_6"
                         android:textColor="@color/accent_purple"
-                        android:textSize="16sp"
+                        android:textSize="17sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tv_menu_shizuku"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:text="@string/ui_activity_main_menu_7"
                         android:textColor="@color/accent_green"
-                        android:textSize="13sp" />
+                        android:textSize="11sp" />
 
                     <TextView
                         android:id="@+id/tv_menu_secure"
@@ -184,92 +181,16 @@
                         android:layout_height="wrap_content"
                         android:text="@string/ui_activity_main_menu_8"
                         android:textColor="@color/accent_green"
-                        android:textSize="11sp"
-                        android:layout_marginTop="2dp" />
+                        android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- HUD Row 2: OLED / AOD / Power / NFC -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/card_stroke"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="10dp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tv_hud_oled"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:drawableStart="@drawable/ic_cat_eyecare"
-                        android:drawablePadding="5dp"
-                        android:gravity="center_vertical"
-                        android:text="@string/ui_activity_main_menu_9"
-                        android:textColor="@color/accent_cyan"
-                        android:textSize="11sp" />
-
-                    <TextView
-                        android:id="@+id/tv_hud_aod"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:drawableStart="@drawable/ic_cat_aod"
-                        android:drawablePadding="5dp"
-                        android:gravity="center_vertical"
-                        android:text="@string/ui_activity_main_menu_10"
-                        android:textColor="@color/accent_purple"
-                        android:textSize="11sp"
-                        android:layout_marginTop="3dp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tv_hud_power"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:drawableStart="@drawable/ic_cat_power"
-                        android:drawablePadding="5dp"
-                        android:gravity="center_vertical"
-                        android:text="@string/ui_activity_main_menu_11"
-                        android:textColor="@color/accent_green"
-                        android:textSize="11sp" />
-
-                    <TextView
-                        android:id="@+id/tv_hud_nfc"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:drawableStart="@drawable/ic_cat_nfc"
-                        android:drawablePadding="5dp"
-                        android:gravity="center_vertical"
-                        android:text="@string/ui_activity_main_menu_12"
-                        android:textColor="@color/accent_blue"
-                        android:textSize="11sp"
-                        android:layout_marginTop="3dp" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- HUD Row 3: Audio / Network / Touch / Games / IMS / Tweaks -->
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/card_stroke"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="10dp" />
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="6dp"
+                android:background="@color/card_stroke" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -281,48 +202,39 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:paddingEnd="6dp">
+                    android:paddingEnd="8dp">
+
+                    <TextView
+                        android:id="@+id/tv_hud_oled"
+                        style="@style/HudStatus"
+                        android:drawableStart="@drawable/ic_cat_eyecare"
+                        android:text="@string/ui_activity_main_menu_9"
+                        android:textColor="@color/accent_cyan" />
+
+                    <TextView
+                        android:id="@+id/tv_hud_aod"
+                        style="@style/HudStatus"
+                        android:drawableStart="@drawable/ic_cat_aod"
+                        android:text="@string/ui_activity_main_menu_10"
+                        android:textColor="@color/accent_purple" />
 
                     <TextView
                         android:id="@+id/tv_hud_audio"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        style="@style/HudStatus"
                         android:drawableStart="@drawable/ic_cat_audio"
-                        android:drawablePadding="5dp"
-                        android:gravity="center_vertical"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="@string/ui_activity_main_menu_13"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="11sp" />
+                        android:text="@string/ui_activity_main_menu_13" />
 
                     <TextView
                         android:id="@+id/tv_hud_net"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        style="@style/HudStatus"
                         android:drawableStart="@drawable/ic_cat_net"
-                        android:drawablePadding="5dp"
-                        android:gravity="center_vertical"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="@string/ui_activity_main_menu_14"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="11sp"
-                        android:layout_marginTop="3dp" />
+                        android:text="@string/ui_activity_main_menu_14" />
 
                     <TextView
                         android:id="@+id/tv_hud_touch"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        style="@style/HudStatus"
                         android:drawableStart="@drawable/ic_cat_touch"
-                        android:drawablePadding="5dp"
-                        android:gravity="center_vertical"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="@string/ui_activity_main_menu_15"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="11sp"
-                        android:layout_marginTop="3dp" />
+                        android:text="@string/ui_activity_main_menu_15" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -332,951 +244,183 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/tv_hud_power"
+                        style="@style/HudStatus"
+                        android:drawableStart="@drawable/ic_cat_power"
+                        android:text="@string/ui_activity_main_menu_11"
+                        android:textColor="@color/accent_green" />
+
+                    <TextView
+                        android:id="@+id/tv_hud_nfc"
+                        style="@style/HudStatus"
+                        android:drawableStart="@drawable/ic_cat_nfc"
+                        android:text="@string/ui_activity_main_menu_12"
+                        android:textColor="@color/accent_blue" />
+
+                    <TextView
                         android:id="@+id/tv_hud_games"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        style="@style/HudStatus"
                         android:drawableStart="@drawable/ic_cat_game"
-                        android:drawablePadding="5dp"
-                        android:gravity="center_vertical"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="@string/ui_activity_main_menu_16"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="11sp" />
+                        android:text="@string/ui_activity_main_menu_16" />
 
                     <TextView
                         android:id="@+id/tv_hud_ims"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        style="@style/HudStatus"
                         android:drawableStart="@drawable/ic_cat_ims"
-                        android:drawablePadding="5dp"
-                        android:gravity="center_vertical"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="@string/ui_activity_main_menu_17"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="11sp"
-                        android:layout_marginTop="3dp" />
+                        android:text="@string/ui_activity_main_menu_17" />
 
                     <TextView
                         android:id="@+id/tv_hud_tweaks"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        style="@style/HudStatus"
                         android:drawableStart="@drawable/ic_cat_tweaks"
-                        android:drawablePadding="5dp"
-                        android:gravity="center_vertical"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="@string/ui_activity_main_menu_18"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="11sp"
-                        android:layout_marginTop="3dp" />
+                        android:text="@string/ui_activity_main_menu_18" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Section Header -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="10dp"
-            android:text="@string/ui_activity_main_menu_19"
-            android:textColor="@color/text_muted"
-            android:textSize="11sp"
-            android:textStyle="bold" />
+        <TextView style="@style/MenuSectionHeader" android:text="@string/ui_activity_main_menu_19" />
 
-        <!-- 1. Display & Resolution Card -->
-        <LinearLayout
-            android:id="@+id/card_menu_display"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/card_bg"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/btn_chip"
-                android:padding="9dp"
-                android:src="@drawable/ic_cat_display" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ui_activity_main_menu_20"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/ui_activity_main_menu_21"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tv_sub_display"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="@string/ui_activity_main_menu_22"
-                    android:textColor="@color/accent_blue"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+        <LinearLayout android:id="@+id/card_menu_display" style="@style/MenuCard">
+            <ImageView style="@style/MenuCardIcon" android:src="@drawable/ic_cat_display" />
+            <LinearLayout style="@style/MenuCardTextContainer">
+                <TextView style="@style/MenuCardTitle" android:text="@string/ui_activity_main_menu_20" />
+                <TextView android:id="@+id/tv_sub_display" style="@style/MenuCardStatus" android:text="@string/ui_activity_main_menu_22" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="›"
-                android:textColor="@color/text_muted"
-                android:textSize="22sp" />
+            <TextView style="@style/MenuCardChevron" />
         </LinearLayout>
 
-        <!-- 2. Eye Care (DC Dimming) Card -->
-        <LinearLayout
-            android:id="@+id/card_menu_eyecare"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/card_bg"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/btn_chip"
-                android:padding="9dp"
-                android:src="@drawable/ic_cat_eyecare" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ui_activity_main_menu_23"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/ui_activity_main_menu_24"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tv_sub_eyecare"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="@string/ui_activity_main_menu_25"
-                    android:textColor="@color/accent_cyan"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+        <LinearLayout android:id="@+id/card_menu_eyecare" style="@style/MenuCard">
+            <ImageView style="@style/MenuCardIcon" android:src="@drawable/ic_cat_eyecare" />
+            <LinearLayout style="@style/MenuCardTextContainer">
+                <TextView style="@style/MenuCardTitle" android:text="@string/ui_activity_main_menu_23" />
+                <TextView android:id="@+id/tv_sub_eyecare" style="@style/MenuCardStatus" android:text="@string/ui_activity_main_menu_25" android:textColor="@color/accent_cyan" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="›"
-                android:textColor="@color/text_muted"
-                android:textSize="22sp" />
+            <TextView style="@style/MenuCardChevron" />
         </LinearLayout>
 
-        <!-- 3. Always On Display Card -->
-        <LinearLayout
-            android:id="@+id/card_menu_aod"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/card_bg"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/btn_chip"
-                android:padding="9dp"
-                android:src="@drawable/ic_cat_aod" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ui_activity_main_menu_26"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/ui_activity_main_menu_27"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tv_sub_aod"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="@string/ui_activity_main_menu_28"
-                    android:textColor="@color/accent_purple"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+        <LinearLayout android:id="@+id/card_menu_aod" style="@style/MenuCard">
+            <ImageView style="@style/MenuCardIcon" android:src="@drawable/ic_cat_aod" />
+            <LinearLayout style="@style/MenuCardTextContainer">
+                <TextView style="@style/MenuCardTitle" android:text="@string/ui_activity_main_menu_26" />
+                <TextView android:id="@+id/tv_sub_aod" style="@style/MenuCardStatus" android:text="@string/ui_activity_main_menu_28" android:textColor="@color/accent_purple" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="›"
-                android:textColor="@color/text_muted"
-                android:textSize="22sp" />
+            <TextView style="@style/MenuCardChevron" />
         </LinearLayout>
 
-        <!-- 5. Power & Bypass Charging Card -->
-        <LinearLayout
-            android:id="@+id/card_menu_power"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/card_bg"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/btn_chip"
-                android:padding="9dp"
-                android:src="@drawable/ic_cat_power" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ui_activity_main_menu_29"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/ui_activity_main_menu_30"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tv_sub_power"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="@string/ui_activity_main_menu_31"
-                    android:textColor="@color/accent_green"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+        <LinearLayout android:id="@+id/card_menu_power" style="@style/MenuCard">
+            <ImageView style="@style/MenuCardIcon" android:src="@drawable/ic_cat_power" />
+            <LinearLayout style="@style/MenuCardTextContainer">
+                <TextView style="@style/MenuCardTitle" android:text="@string/ui_activity_main_menu_29" />
+                <TextView android:id="@+id/tv_sub_power" style="@style/MenuCardStatus" android:text="@string/ui_activity_main_menu_31" android:textColor="@color/accent_green" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="›"
-                android:textColor="@color/text_muted"
-                android:textSize="22sp" />
+            <TextView style="@style/MenuCardChevron" />
         </LinearLayout>
 
-        <!-- 6. Network Speed Meter Card -->
-        <LinearLayout
-            android:id="@+id/card_menu_net"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/card_bg"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
+        <TextView style="@style/MenuSectionHeader" android:text="@string/ui_activity_main_menu_59" />
 
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/btn_chip"
-                android:padding="9dp"
-                android:src="@drawable/ic_cat_net" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ui_activity_main_menu_32"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/ui_activity_main_menu_33"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tv_sub_net"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="@string/ui_activity_main_menu_34"
-                    android:textColor="@color/accent_blue"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+        <LinearLayout android:id="@+id/card_menu_net" style="@style/MenuCard">
+            <ImageView style="@style/MenuCardIcon" android:src="@drawable/ic_cat_net" />
+            <LinearLayout style="@style/MenuCardTextContainer">
+                <TextView style="@style/MenuCardTitle" android:text="@string/ui_activity_main_menu_32" />
+                <TextView android:id="@+id/tv_sub_net" style="@style/MenuCardStatus" android:text="@string/ui_activity_main_menu_34" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="›"
-                android:textColor="@color/text_muted"
-                android:textSize="22sp" />
+            <TextView style="@style/MenuCardChevron" />
         </LinearLayout>
 
-        <!-- 7. Audio & Dolby Atmos Card -->
-        <LinearLayout
-            android:id="@+id/card_menu_audio"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/card_bg"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/btn_chip"
-                android:padding="9dp"
-                android:src="@drawable/ic_cat_audio" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ui_activity_main_menu_35"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/ui_activity_main_menu_36"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tv_sub_audio"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="Dolby Atmos • Multi-Volume"
-                    android:textColor="@color/accent_purple"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+        <LinearLayout android:id="@+id/card_menu_audio" style="@style/MenuCard">
+            <ImageView style="@style/MenuCardIcon" android:src="@drawable/ic_cat_audio" />
+            <LinearLayout style="@style/MenuCardTextContainer">
+                <TextView style="@style/MenuCardTitle" android:text="@string/ui_activity_main_menu_35" />
+                <TextView android:id="@+id/tv_sub_audio" style="@style/MenuCardStatus" android:text="Dolby Atmos • Multi-Volume" android:textColor="@color/accent_purple" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="›"
-                android:textColor="@color/text_muted"
-                android:textSize="22sp" />
+            <TextView style="@style/MenuCardChevron" />
         </LinearLayout>
 
-        <!-- 8. Debloater Card -->
-        <LinearLayout
-            android:id="@+id/card_menu_debloat"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/card_bg"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/btn_chip"
-                android:padding="9dp"
-                android:src="@drawable/ic_cat_debloat" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ui_activity_main_menu_37"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/ui_activity_main_menu_38"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tv_sub_debloat"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="@string/ui_activity_main_menu_39"
-                    android:textColor="@color/accent_green"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+        <LinearLayout android:id="@+id/card_menu_debloat" style="@style/MenuCard">
+            <ImageView style="@style/MenuCardIcon" android:src="@drawable/ic_cat_debloat" />
+            <LinearLayout style="@style/MenuCardTextContainer">
+                <TextView style="@style/MenuCardTitle" android:text="@string/ui_activity_main_menu_37" />
+                <TextView android:id="@+id/tv_sub_debloat" style="@style/MenuCardStatus" android:text="@string/ui_activity_main_menu_39" android:textColor="@color/accent_green" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="›"
-                android:textColor="@color/text_muted"
-                android:textSize="22sp" />
+            <TextView style="@style/MenuCardChevron" />
         </LinearLayout>
 
-        <!-- 9. NFC Fix Card -->
-        <LinearLayout
-            android:id="@+id/card_menu_nfc"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/card_bg"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/btn_chip"
-                android:padding="9dp"
-                android:src="@drawable/ic_cat_nfc" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ui_activity_main_menu_40"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/ui_activity_main_menu_41"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tv_sub_nfc"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="@string/ui_activity_main_menu_42"
-                    android:textColor="@color/accent_green"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+        <LinearLayout android:id="@+id/card_menu_nfc" style="@style/MenuCard">
+            <ImageView style="@style/MenuCardIcon" android:src="@drawable/ic_cat_nfc" />
+            <LinearLayout style="@style/MenuCardTextContainer">
+                <TextView style="@style/MenuCardTitle" android:text="@string/ui_activity_main_menu_40" />
+                <TextView android:id="@+id/tv_sub_nfc" style="@style/MenuCardStatus" android:text="@string/ui_activity_main_menu_42" android:textColor="@color/accent_green" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="›"
-                android:textColor="@color/text_muted"
-                android:textSize="22sp" />
+            <TextView style="@style/MenuCardChevron" />
         </LinearLayout>
 
-        <!-- VoLTE / VoWiFi / 5G SA (IMS) Tuner Card -->
-        <LinearLayout
-            android:id="@+id/card_menu_ims"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/card_bg"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/btn_chip"
-                android:padding="9dp"
-                android:src="@drawable/ic_cat_ims" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="VoLTE / VoWiFi / 5G SA (IMS)"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/ui_activity_main_menu_43"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tv_sub_ims"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="@string/ui_activity_main_menu_44"
-                    android:textColor="@color/accent_cyan"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+        <LinearLayout android:id="@+id/card_menu_ims" style="@style/MenuCard">
+            <ImageView style="@style/MenuCardIcon" android:src="@drawable/ic_cat_ims" />
+            <LinearLayout style="@style/MenuCardTextContainer">
+                <TextView style="@style/MenuCardTitle" android:text="VoLTE / VoWiFi / 5G SA (IMS)" />
+                <TextView android:id="@+id/tv_sub_ims" style="@style/MenuCardStatus" android:text="@string/ui_activity_main_menu_44" android:textColor="@color/accent_cyan" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="›"
-                android:textColor="@color/text_muted"
-                android:textSize="22sp" />
+            <TextView style="@style/MenuCardChevron" />
         </LinearLayout>
 
-        <!-- 10. SystemUI Tweaks & Hidden RETEU Settings Card -->
-        <LinearLayout
-            android:id="@+id/card_menu_tweaks"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/card_bg"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/btn_chip"
-                android:padding="9dp"
-                android:src="@drawable/ic_cat_tweaks" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ui_activity_main_menu_45"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/ui_activity_main_menu_46"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tv_sub_tweaks"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="@string/ui_activity_main_menu_47"
-                    android:textColor="@color/accent_cyan"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+        <LinearLayout android:id="@+id/card_menu_tweaks" style="@style/MenuCard">
+            <ImageView style="@style/MenuCardIcon" android:src="@drawable/ic_cat_tweaks" />
+            <LinearLayout style="@style/MenuCardTextContainer">
+                <TextView style="@style/MenuCardTitle" android:text="@string/ui_activity_main_menu_45" />
+                <TextView android:id="@+id/tv_sub_tweaks" style="@style/MenuCardStatus" android:text="@string/ui_activity_main_menu_47" android:textColor="@color/accent_cyan" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="›"
-                android:textColor="@color/text_muted"
-                android:textSize="22sp" />
+            <TextView style="@style/MenuCardChevron" />
         </LinearLayout>
 
-        <!-- 11. Per-App Game Downscale Card -->
-        <LinearLayout
-            android:id="@+id/card_menu_gamedownscale"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/card_bg"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
+        <TextView style="@style/MenuSectionHeader" android:text="@string/ui_activity_main_menu_60" />
 
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/btn_chip"
-                android:padding="9dp"
-                android:src="@drawable/ic_cat_game" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ui_activity_main_menu_48"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/ui_activity_main_menu_49"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tv_sub_gamedownscale"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="@string/ui_activity_main_menu_50"
-                    android:textColor="@color/accent_purple"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+        <LinearLayout android:id="@+id/card_menu_gamedownscale" style="@style/MenuCard">
+            <ImageView style="@style/MenuCardIcon" android:src="@drawable/ic_cat_game" />
+            <LinearLayout style="@style/MenuCardTextContainer">
+                <TextView style="@style/MenuCardTitle" android:text="@string/ui_activity_main_menu_48" />
+                <TextView android:id="@+id/tv_sub_gamedownscale" style="@style/MenuCardStatus" android:text="@string/ui_activity_main_menu_50" android:textColor="@color/accent_purple" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="›"
-                android:textColor="@color/text_muted"
-                android:textSize="22sp" />
+            <TextView style="@style/MenuCardChevron" />
         </LinearLayout>
 
-        <!-- Tools Card -->
-        <LinearLayout
-            android:id="@+id/card_menu_tools"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/card_bg"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/btn_chip"
-                android:padding="9dp"
-                android:src="@drawable/ic_cat_tweaks" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ui_activity_main_menu_51"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/ui_activity_main_menu_52"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="Backup • Diagnostics • Undo • Game Profiles"
-                    android:textColor="@color/accent_cyan"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+        <LinearLayout android:id="@+id/card_menu_touch" style="@style/MenuCard">
+            <ImageView style="@style/MenuCardIcon" android:src="@drawable/ic_cat_touch" />
+            <LinearLayout style="@style/MenuCardTextContainer">
+                <TextView style="@style/MenuCardTitle" android:text="@string/ui_activity_main_menu_55" />
+                <TextView android:id="@+id/tv_sub_touch" style="@style/MenuCardStatus" android:text="@string/ui_activity_main_menu_57" android:textColor="@color/accent_yellow" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="›"
-                android:textColor="@color/text_muted"
-                android:textSize="22sp" />
+            <TextView style="@style/MenuCardChevron" />
         </LinearLayout>
 
-        <!-- Temp Root provider Card -->
-        <LinearLayout
-            android:id="@+id/card_menu_temproot"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/card_expressive_bg"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/btn_chip"
-                android:padding="9dp"
-                android:src="@drawable/ic_cat_temp_root" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Temp Root (Shark)"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/ui_activity_main_menu_53"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tv_sub_temproot"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="@string/ui_activity_main_menu_54"
-                    android:textColor="@color/accent_yellow"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+        <LinearLayout android:id="@+id/card_menu_temproot" style="@style/MenuCard" android:background="@drawable/card_expressive_bg">
+            <ImageView style="@style/MenuCardIcon" android:src="@drawable/ic_cat_temp_root" />
+            <LinearLayout style="@style/MenuCardTextContainer">
+                <TextView style="@style/MenuCardTitle" android:text="Temp Root (Shark)" />
+                <TextView android:id="@+id/tv_sub_temproot" style="@style/MenuCardStatus" android:text="@string/ui_activity_main_menu_54" android:textColor="@color/accent_yellow" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="›"
-                android:textColor="@color/text_muted"
-                android:textSize="22sp" />
+            <TextView style="@style/MenuCardChevron" />
         </LinearLayout>
 
-        <!-- 12. Touch Polling Rate (Root) Card -->
-        <LinearLayout
-            android:id="@+id/card_menu_touch"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/card_bg"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
+        <TextView style="@style/MenuSectionHeader" android:text="@string/ui_activity_main_menu_61" />
 
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/btn_chip"
-                android:padding="9dp"
-                android:src="@drawable/ic_cat_touch" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ui_activity_main_menu_55"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/ui_activity_main_menu_56"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tv_sub_touch"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="@string/ui_activity_main_menu_57"
-                    android:textColor="@color/accent_yellow"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+        <LinearLayout android:id="@+id/card_menu_tools" style="@style/MenuCard">
+            <ImageView style="@style/MenuCardIcon" android:src="@drawable/ic_cat_tweaks" />
+            <LinearLayout style="@style/MenuCardTextContainer">
+                <TextView style="@style/MenuCardTitle" android:text="@string/ui_activity_main_menu_51" />
+                <TextView style="@style/MenuCardStatus" android:text="Backup • Diagnostics • Undo • Game Profiles" android:textColor="@color/accent_cyan" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="›"
-                android:textColor="@color/text_muted"
-                android:textSize="22sp" />
+            <TextView style="@style/MenuCardChevron" />
         </LinearLayout>
 
-        <!-- Community Footer with Author Credits -->
         <LinearLayout
             android:id="@+id/layout_footer_author"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:padding="16dp"
             android:clickable="true"
-            android:focusable="true">
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <TextView
                 android:id="@+id/tv_app_author"
@@ -1295,6 +439,5 @@
                 android:textColor="@color/text_muted"
                 android:textSize="11sp" />
         </LinearLayout>
-
     </LinearLayout>
 </ScrollView>

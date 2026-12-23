@@ -36,7 +36,7 @@
     <string name="ui_activity_audio_10" formatted="false">🎛️ Микшер Multi-Volume</string>
     <string name="ui_activity_audio_11" formatted="false">Глубокий фикс BT и 20 шагов громкости</string>
     <string name="ui_activity_audio_12" formatted="false">Загрузка диагностики...</string>
-    <string name="ui_activity_audio_13" formatted="false">• После включения «Раздельной BT» уровень на самих наушниках можно докрутить отдельно (до переподключения).\\\\\\\\n• Для сброса ro.config.media_vol_steps=20 (плавная шкала вместо 15 шагов) и persist-флагов на старте нужен модуль Magisk/KSU (Root).</string>
+    <string name="ui_activity_audio_13" formatted="false">• После включения «Раздельной BT» уровень на самих наушниках можно докрутить отдельно (до переподключения).\n• Для сброса ro.config.media_vol_steps=20 (плавная шкала вместо 15 шагов) и persist-флагов на старте нужен модуль Magisk/KSU (Root).</string>
     <string name="ui_activity_audio_14" formatted="false">⚡ Применить оба фикса (Без Root • Shizuku)</string>
     <string name="ui_activity_audio_15" formatted="false">📦 Модуль ksu_bt_audio (20 шагов + BT)</string>
     <string name="ui_activity_audio_16" formatted="false">🔒 Требуется Root (Magisk / KernelSU)</string>
@@ -49,7 +49,7 @@
     <string name="ui_activity_audio_22" formatted="false">➕ Новый профиль</string>
     <string name="ui_activity_audio_23" formatted="false">🔕 Тихо сейчас</string>
     <string name="ui_activity_audio_3" formatted="false">Звук и Bluetooth</string>
-    <string name="ui_activity_audio_4" formatted="false">• Раздельная громкость BT (Disable Absolute Volume): отвязка громкости телефона от наушников/колонок (решает проблему тихого звука)\\\\\\\\n• Обход лимита громкости: отключение всплывающего предупреждения и принудительного занижения уровня звука\\\\\\\\n• Доступ к расширенному микшеру и эффектам Dolby Atmos</string>
+    <string name="ui_activity_audio_4" formatted="false">• Раздельная громкость BT (Disable Absolute Volume): отвязка громкости телефона от наушников/колонок (может помочь при тихом звуке; результат зависит от BT-устройства)\n• Обход лимита громкости: отключение всплывающего предупреждения и принудительного занижения уровня звука\n• Доступ к расширенному микшеру и эффектам Dolby Atmos</string>
     <string name="ui_activity_audio_5" formatted="false">🎧 Раздельная громкость Bluetooth</string>
     <string name="ui_activity_audio_6" formatted="false">Отвязывает громкость телефона от наушников (Без Root)</string>
     <string name="ui_activity_audio_7" formatted="false">🛡️ Обход лимита безопасной громкости</string>
@@ -65,8 +65,8 @@
     <string name="ui_activity_debloat_1" formatted="false">← Меню</string>
     <string name="ui_activity_debloat_10" formatted="false">ПАКЕТНЫЙ СЦЕНАРИЙ ОЧИСТКИ</string>
     <string name="ui_activity_debloat_11" formatted="false">4. Авторский (Y70 Edition)</string>
-    <string name="ui_activity_debloat_12" formatted="false">🎯 Для кого: Проверенный вами лично</string>
-    <string name="ui_activity_debloat_13" formatted="false">📦 Что внутри: Ваш эталонный список из 111 пакетов...</string>
+    <string name="ui_activity_debloat_12" formatted="false">🎯 Для кого: Сначала просмотрите список и подготовьте замены</string>
+    <string name="ui_activity_debloat_13" formatted="false">📦 Что внутри: Расширенный список Google/Moto-компонентов; перед применением показываются важные последствия.</string>
     <string name="ui_activity_debloat_14" formatted="false">📋 Сравнительная таблица всех 4 сценариев</string>
     <string name="ui_activity_debloat_15" formatted="false">Отключено: ... / ...</string>
     <string name="ui_activity_debloat_16" formatted="false">🚫 Применить пресет</string>
@@ -91,7 +91,7 @@
     <string name="ui_activity_diagnostics_2" formatted="false">Диагностика</string>
     <string name="ui_activity_diagnostics_3" formatted="false">Проверка устройства...</string>
     <string name="ui_activity_diagnostics_4" formatted="false">Отчёт об ошибке</string>
-    <string name="ui_activity_diagnostics_5" formatted="false">ZIP содержит сведения об устройстве, историю операций и ограниченные журналы. Токены, пароли и длинные номера удаляются. Перед отправкой можно проверить содержимое архива.</string>
+    <string name="ui_activity_diagnostics_5" formatted="false">ZIP содержит сведения об устройстве, историю операций, ограниченные журналы и снимки display/battery/NFC. Токены, пароли, сетевые адреса и длинные номера удаляются. Перед отправкой можно проверить содержимое архива.</string>
     <string name="ui_activity_diagnostics_6" formatted="false">Создать диагностический ZIP</string>
     <string name="ui_activity_diagnostics_7" formatted="false">Поделиться отчётом</string>
     <string name="ui_activity_diagnostics_8" formatted="false">Готово к работе</string>
@@ -101,7 +101,7 @@
     <string name="ui_activity_eye_care_12" formatted="false">🌑 Анти-шлейф чёрного (Anti-Black Smearing)  ▼</string>
     <string name="ui_activity_eye_care_13" formatted="false">1. Подъём уровня чёрного (Black Floor)</string>
     <string name="ui_activity_eye_care_14" formatted="false">Выкл (#000000)</string>
-    <string name="ui_activity_eye_care_15" formatted="false">Смещение чёрного #000000 → #030303–#060606 через SurfaceFlinger (ColorMatrix с Root или HWC-слой без Root). Пиксели OLED остаются предзаряженными — шлейф текста исчезает.\\\\\\\\n⚠️ Без Root HWC-оверлей может блокировать касания в окнах аккаунта Google Play и банков (защита Android 12+ от наложений). В таких окнах жмите «⏸ Пауза» в шторке или используйте связку «Яркость 30% + Extra Dim» (работает без оверлея).</string>
+    <string name="ui_activity_eye_care_15" formatted="false">Смещение чёрного #000000 → #030303–#060606 через SurfaceFlinger (ColorMatrix с Root или HWC-слой без Root). Пиксели OLED остаются предзаряженными — шлейф текста исчезает.\n⚠️ Без Root HWC-оверлей может блокировать касания в окнах аккаунта Google Play и банков (защита Android 12+ от наложений). В таких окнах жмите «⏸ Пауза» в шторке или используйте связку «Яркость 30% + Extra Dim» (работает без оверлея).</string>
     <string name="ui_activity_eye_care_16" formatted="false">✨ Подъём уровня чёрного (#040404)</string>
     <string name="ui_activity_eye_care_17" formatted="false">2. Связка «Яркость матрицы 25–35% + Extra Dim»</string>
     <string name="ui_activity_eye_care_18" formatted="false">Держит аппаратное напряжение OLED выше (без смазывания), а итоговую яркость мягко гасит вниз через Extra Dim.</string>
@@ -128,7 +128,7 @@
     <string name="ui_activity_eye_care_37" formatted="false">Ночной мягкий</string>
     <string name="ui_activity_eye_care_38" formatted="false">🔄 Сбросить калибровку RGB в сток (100/100/100)</string>
     <string name="ui_activity_eye_care_4" formatted="false">DC Dimming • ШИМ</string>
-    <string name="ui_activity_eye_care_5" formatted="false">• Аппаратный DC Dimming (Анти-ШИМ): устраняет мерцание OLED-матрицы на низкой яркости, снижает нагрузку на зрение\\\\\\\\n• Ночной режим: фильтрация синего спектра для комфорта в темноте\\\\\\\\n• Экстра-затемнение: снижение яркости ниже системного порога</string>
+    <string name="ui_activity_eye_care_5" formatted="false">• Аппаратный DC Dimming (Анти-ШИМ): устраняет мерцание OLED-матрицы на низкой яркости, снижает нагрузку на зрение\n• Ночной режим: фильтрация синего спектра для комфорта в темноте\n• Экстра-затемнение: снижение яркости ниже системного порога</string>
     <string name="ui_activity_eye_care_6" formatted="false">👁️ DC Dimming (Анти-ШИМ)</string>
     <string name="ui_activity_eye_care_7" formatted="false">🔒 Для аппаратного узла панели /sys/.../panelDC требуется Root</string>
     <string name="ui_activity_eye_care_8" formatted="false">🌙 Ночной режим (фильтр синего)</string>
@@ -178,7 +178,7 @@
     <string name="ui_activity_ims_tuner_23" formatted="false">🔍 Обновить статус</string>
     <string name="ui_activity_ims_tuner_24" formatted="false">↩️ Сброс на сток</string>
     <string name="ui_activity_ims_tuner_3" formatted="false">Проверка...</string>
-    <string name="ui_activity_ims_tuner_4" formatted="false">Разблокировка VoLTE, VoWiFi (звонков по Wi-Fi), VoNR, 5G SA, Cross-SIM и IMS APN через CarrierConfig + ImsMmTelManager (работает без Root через Shizuku).\\\\\\\\nПримечание: настройки меняют профиль Android (org.codeaurora.ims); если функция жёстко вырезана в закрытом MBN-файле модема у оператора, без Root её не обойти.</string>
+    <string name="ui_activity_ims_tuner_4" formatted="false">Разблокировка VoLTE, VoWiFi (звонков по Wi-Fi), VoNR, 5G SA, Cross-SIM и IMS APN через CarrierConfig + ImsMmTelManager (работает без Root через Shizuku).\nПримечание: настройки меняют профиль Android (org.codeaurora.ims); если функция жёстко вырезана в закрытом MBN-файле модема у оператора, без Root её не обойти.</string>
     <string name="ui_activity_ims_tuner_5" formatted="false">Загрузка данных о SIM и IMS...</string>
     <string name="ui_activity_ims_tuner_6" formatted="false">ПАРАМЕТРЫ ВЫБРАННОЙ SIM</string>
     <string name="ui_activity_ims_tuner_7" formatted="false">📞 VoLTE (звонки по 4G)</string>
@@ -197,6 +197,13 @@
     <string name="ui_activity_main_19" formatted="false">260 (Баланс)</string>
     <string name="ui_activity_main_2" formatted="false">Настройки дисплея</string>
     <string name="ui_activity_main_20" formatted="false">280 (Крупный)</string>
+    <string name="ui_activity_main_21" formatted="false">Проверка запрошенного и фактического режима...</string>
+    <string name="ui_activity_main_22" formatted="false">Root: принудительная частота SurfaceFlinger</string>
+    <string name="ui_activity_main_23" formatted="false">Проверка Root и daemon...</string>
+    <string name="ui_activity_main_24" formatted="false">Daemon удерживает выбранные 60 / 90 / 120 / 144 Гц при смене приложений. Работает до остановки или перезагрузки; автозапуска нет. Может повысить расход заряда и изменить поведение видео.</string>
+    <string name="ui_activity_main_25" formatted="false">Включить Root-удержание</string>
+    <string name="ui_activity_main_26" formatted="false">Системная частота</string>
+    <string name="ui_activity_main_27" formatted="false">Выбранный режим подсвечен. Фактическая частота показана выше.</string>
     <string name="ui_activity_main_3" formatted="false">🔠 Тонкий масштаб шрифта и UI</string>
     <string name="ui_activity_main_4" formatted="false">Шаг 0.01× / 1 DPI</string>
     <string name="ui_activity_main_5" formatted="false">Плавная настройка размера шрифта (в обход грубых шагов Android) и текущего масштаба элементов (DPI) без Root.</string>
@@ -214,7 +221,7 @@
     <string name="ui_activity_main_menu_16" formatted="false">Игры: Проверка...</string>
     <string name="ui_activity_main_menu_17" formatted="false">IMS: Проверка...</string>
     <string name="ui_activity_main_menu_18" formatted="false">Твики: Проверка...</string>
-    <string name="ui_activity_main_menu_19" formatted="false">⚡ РАЗДЕЛЫ НАСТРОЕК</string>
+    <string name="ui_activity_main_menu_19" formatted="false">ЭКРАН И ЭНЕРГИЯ</string>
     <string name="ui_activity_main_menu_2" formatted="false">⚡ СВОДКА СИСТЕМЫ (ПРИМЕНЕНО В СИСТЕМЕ)</string>
     <string name="ui_activity_main_menu_20" formatted="false">Экран и Разрешение</string>
     <string name="ui_activity_main_menu_21" formatted="false">QHD+ / FHD+ / HD+, герцовка 144 Гц, DPI и таймеры</string>
@@ -240,7 +247,7 @@
     <string name="ui_activity_main_menu_4" formatted="false">520 DPI • Шрифт 1.00×</string>
     <string name="ui_activity_main_menu_40" formatted="false">Фикс NFC (Mir Pay / СБПэй)</string>
     <string name="ui_activity_main_menu_41" formatted="false">Маршруты DH 0x00 для 100% бесконтактных терминалов РФ</string>
-    <string name="ui_activity_main_menu_42" formatted="false">100% терминалов РФ ✓</string>
+    <string name="ui_activity_main_menu_42" formatted="false">Маршруты DH ✓</string>
     <string name="ui_activity_main_menu_43" formatted="false">Разблокировка VoWiFi, VoNR, 5G SA, Cross-SIM, APN без Root</string>
     <string name="ui_activity_main_menu_44" formatted="false">Доступен без Root (Shizuku / Root)</string>
     <string name="ui_activity_main_menu_45" formatted="false">Твики SystemUI и Скрытые RETEU</string>
@@ -258,7 +265,10 @@
     <string name="ui_activity_main_menu_56" formatted="false">Goodix swipe_responsiveness (3→4), автоприменение + тестер Гц</string>
     <string name="ui_activity_main_menu_57" formatted="false">🔒 Требуется Root (тестер без Root)</string>
     <string name="ui_activity_main_menu_58" formatted="false">Автор приложения: nik.reneyj (тема на 4PDA ↗)</string>
+    <string name="ui_activity_main_menu_59" formatted="false">СИСТЕМА И СВЯЗЬ</string>
     <string name="ui_activity_main_menu_6" formatted="false">144 Гц</string>
+    <string name="ui_activity_main_menu_60" formatted="false">ИГРЫ И ROOT</string>
+    <string name="ui_activity_main_menu_61" formatted="false">ИНСТРУМЕНТЫ</string>
     <string name="ui_activity_main_menu_7" formatted="false">Shizuku: Подключен ✓</string>
     <string name="ui_activity_main_menu_8" formatted="false">Тайлы шторки: Активны ✓</string>
     <string name="ui_activity_main_menu_9" formatted="false">DC Dimming: Проверка...</string>
@@ -269,7 +279,7 @@
     <string name="ui_activity_network_speed_13" formatted="false">0 dp (Авто)</string>
     <string name="ui_activity_network_speed_2" formatted="false">Скорость в статус-баре</string>
     <string name="ui_activity_network_speed_3" formatted="false">Скорость сети в статус-баре</string>
-    <string name="ui_activity_network_speed_4" formatted="false">• Живой индикатор скорости прямо в системном статус-баре (KB/s, MB/s) с автоадаптацией цвета под тему\\\\\\\\n• В шторке: раздельно ↓ Загрузка / ↑ Отдача и трафик за сессию (Wi-Fi / Моб.)\\\\\\\\n• 0% расхода в режиме ожидания (автопауза при выключении экрана); с Root активирует нативный слот Motorola</string>
+    <string name="ui_activity_network_speed_4" formatted="false">• Живой индикатор скорости прямо в системном статус-баре (KB/s, MB/s) с автоадаптацией цвета под тему\n• В шторке: раздельно ↓ Загрузка / ↑ Отдача и трафик за сессию (Wi-Fi / Моб.)\n• 0% расхода в режиме ожидания (автопауза при выключении экрана); с Root активирует нативный слот Motorola</string>
     <string name="ui_activity_network_speed_5" formatted="false">📶 Скорость сети в статус-баре</string>
     <string name="ui_activity_network_speed_6" formatted="false">Без Root (оверлей) / Нативный слот с Root</string>
     <string name="ui_activity_network_speed_7" formatted="false">💤 Скрывать при нулевой активности (0 КБ/с)</string>
@@ -279,8 +289,8 @@
     <string name="ui_activity_nfc_fix_10" formatted="false">📦 Экспорт ZIP</string>
     <string name="ui_activity_nfc_fix_2" formatted="false">Фикс NFC (Mir Pay)</string>
     <string name="ui_activity_nfc_fix_3" formatted="false">Фикс NFC (Mir Pay / СБПэй)</string>
-    <string name="ui_activity_nfc_fix_4" formatted="false">100% терминалов РФ</string>
-    <string name="ui_activity_nfc_fix_5" formatted="false">• Фикс бесконтактной оплаты Mir Pay / СБПэй / Т-Банк для 100% терминалов РФ\\\\\\\\n• Перенаправление маршрутов Empty AID, ISO-DEP и Tech A/B на Host Android (DH 0x00)\\\\\\\\n• Активация на лету в 1 клик через Shizuku (без ПК и без Root) или через Root\\\\\\\\n• Не требует перезагрузки устройства — оплата начинает работать сразу</string>
+    <string name="ui_activity_nfc_fix_4" formatted="false">Подтверждение маршрутов DH</string>
+    <string name="ui_activity_nfc_fix_5" formatted="false">• Фикс бесконтактной оплаты Mir Pay / СБПэй / Т-Банк для проблемных терминалов; требуется реальный тест оплаты\n• Перенаправление маршрутов Empty AID, ISO-DEP и Tech A/B на Host Android (DH 0x00)\n• Активация на лету в 1 клик через Shizuku (без ПК и без Root) или через Root\n• Не требует перезагрузки устройства — после readback проверьте оплату на своём терминале</string>
     <string name="ui_activity_nfc_fix_6" formatted="false">Автор фикса: stepchansky (пост на 4PDA ↗)</string>
     <string name="ui_activity_nfc_fix_7" formatted="false">Статус маршрутов: Проверка...</string>
     <string name="ui_activity_nfc_fix_8" formatted="false">⚡ Активировать фикс (в 1 клик)</string>
@@ -297,7 +307,7 @@
     <string name="ui_activity_power_18" formatted="false">Ожидание данных batterystats...</string>
     <string name="ui_activity_power_2" formatted="false">Питание и Bypass</string>
     <string name="ui_activity_power_3" formatted="false">Питание и Bypass Charging</string>
-    <string name="ui_activity_power_4" formatted="false">• Сквозное питание (Bypass Charging): прямое питание от адаптера без зарядки АКБ — убирает нагрев в играх\\\\\\\\n• Телеметрия тока, напряжения, мощности, циклов и износа\\\\\\\\n• Глубокий анализ расхода батареи по подсистемам и приложениям</string>
+    <string name="ui_activity_power_4" formatted="false">• Сквозное питание (Bypass Charging): прямое питание от адаптера без зарядки АКБ — убирает нагрев в играх\n• Телеметрия тока, напряжения, мощности, циклов и износа\n• Глубокий анализ расхода батареи по подсистемам и приложениям</string>
     <string name="ui_activity_power_5" formatted="false">🔋 Батарея: Загрузка статуса...</string>
     <string name="ui_activity_power_6" formatted="false">Ток / Напряжение / Мощность: расчёт...</string>
     <string name="ui_activity_power_7" formatted="false">⚡ Сквозное питание (Bypass Charging)</string>
@@ -341,10 +351,11 @@
     <string name="ui_activity_temp_root_14" formatted="false">Тач 300+ Гц</string>
     <string name="ui_activity_temp_root_15" formatted="false">Ограничения и безопасность</string>
     <string name="ui_activity_temp_root_16" formatted="false">Основной APK не содержит эксплойт. Shark использует CVE-2026-98260; возможны kernel panic и перезагрузка. Root временный и исчезает после перезагрузки. Работа банковских приложений и Play Integrity не гарантируется.</string>
-    <string name="ui_activity_temp_root_17" formatted="false">Поддерживаемые Motorola kernel:\\\\\\\\n• 6.12.58-android16-6-gb0a9599c6c01-ab14987696-4k\\\\\\\\n• 6.12.58-android16-6-g09eda8c8505a-ab15950084-4k</string>
+    <string name="ui_activity_temp_root_17" formatted="false">Поддерживаемые Motorola kernel:\n• 6.12.58-android16-6-gb0a9599c6c01-ab14987696-4k\n• 6.12.58-android16-6-g09eda8c8505a-ab15950084-4k</string>
     <string name="ui_activity_temp_root_18" formatted="false">Журнал выполнения</string>
     <string name="ui_activity_temp_root_19" formatted="false">Копировать журнал</string>
     <string name="ui_activity_temp_root_2" formatted="false">Проверка системы...</string>
+    <string name="ui_activity_temp_root_20" formatted="false">Проверка совместимости прошивки и kernel...</string>
     <string name="ui_activity_temp_root_3" formatted="false">Root-функции заблокированы до подтверждения uid=0.</string>
     <string name="ui_activity_temp_root_4" formatted="false">Прошивка: —</string>
     <string name="ui_activity_temp_root_5" formatted="false">Профиль: проверка...</string>
@@ -355,10 +366,10 @@
     <string name="ui_activity_tools_1" formatted="false">← Назад</string>
     <string name="ui_activity_tools_2" formatted="false">Инструменты</string>
     <string name="ui_activity_tools_3" formatted="false">Управление настройками, диагностика и профили</string>
-    <string name="ui_activity_tools_4" formatted="false">Резервная копия\\\\\\\\nЭкспорт и импорт JSON</string>
-    <string name="ui_activity_tools_5" formatted="false">Диагностика\\\\\\\\nСоздать очищенный ZIP-отчёт</string>
-    <string name="ui_activity_tools_6" formatted="false">История операций\\\\\\\\nПросмотр и откат изменений</string>
-    <string name="ui_activity_tools_7" formatted="false">Игровые профили\\\\\\\\nМасштаб, герцовка, тач и Bypass</string>
+    <string name="ui_activity_tools_4" formatted="false">Резервная копия\nЭкспорт и импорт JSON</string>
+    <string name="ui_activity_tools_5" formatted="false">Диагностика\nСоздать очищенный ZIP-отчёт</string>
+    <string name="ui_activity_tools_6" formatted="false">История операций\nПросмотр и откат изменений</string>
+    <string name="ui_activity_tools_7" formatted="false">Игровые профили\nМасштаб, герцовка, тач и Bypass</string>
     <string name="ui_activity_touch_rate_1" formatted="false">← Назад</string>
     <string name="ui_activity_touch_rate_10" formatted="false">🔄 Сток ~130 Гц (0)</string>
     <string name="ui_activity_touch_rate_11" formatted="false">🔁 Автовосстановление при включении экрана</string>

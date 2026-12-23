@@ -263,6 +263,7 @@ public class DisplayManagerHelper {
             ContentResolver cr = context.getContentResolver();
             Uri systemUri = Uri.parse("content://settings/system");
             Uri globalUri = Uri.parse("content://settings/global");
+            Uri secureUri = Uri.parse("content://settings/secure");
 
             if (rate <= 0.0f) {
                 try {
@@ -272,6 +273,11 @@ public class DisplayManagerHelper {
                 try {
                     cr.delete(Settings.Global.CONTENT_URI, "name=?", new String[]{"min_refresh_rate"});
                     cr.delete(Settings.Global.CONTENT_URI, "name=?", new String[]{"peak_refresh_rate"});
+                    cr.delete(Settings.Global.CONTENT_URI, "name=?", new String[]{"user_preferred_refresh_rate"});
+                } catch (Throwable ignored) {}
+                try {
+                    cr.delete(Settings.Secure.CONTENT_URI, "name=?", new String[]{"min_refresh_rate"});
+                    cr.delete(Settings.Secure.CONTENT_URI, "name=?", new String[]{"peak_refresh_rate"});
                 } catch (Throwable ignored) {}
             } else {
                 android.os.Bundle b = new android.os.Bundle();
@@ -283,6 +289,11 @@ public class DisplayManagerHelper {
                 try {
                     cr.call(globalUri, "PUT_global", "min_refresh_rate", b);
                     cr.call(globalUri, "PUT_global", "peak_refresh_rate", b);
+                    cr.call(globalUri, "PUT_global", "user_preferred_refresh_rate", b);
+                } catch (Throwable ignored) {}
+                try {
+                    cr.call(secureUri, "PUT_secure", "min_refresh_rate", b);
+                    cr.call(secureUri, "PUT_secure", "peak_refresh_rate", b);
                 } catch (Throwable ignored) {}
             }
             success = true;
@@ -297,9 +308,15 @@ public class DisplayManagerHelper {
             if (rate <= 0.0f) {
                 Settings.Global.putFloat(cr, "min_refresh_rate", 0.0f);
                 Settings.Global.putFloat(cr, "peak_refresh_rate", 0.0f);
+                Settings.Global.putFloat(cr, "user_preferred_refresh_rate", 0.0f);
+                Settings.Secure.putFloat(cr, "min_refresh_rate", 0.0f);
+                Settings.Secure.putFloat(cr, "peak_refresh_rate", 0.0f);
             } else {
                 Settings.Global.putFloat(cr, "min_refresh_rate", rate);
                 Settings.Global.putFloat(cr, "peak_refresh_rate", rate);
+                Settings.Global.putFloat(cr, "user_preferred_refresh_rate", rate);
+                Settings.Secure.putFloat(cr, "min_refresh_rate", rate);
+                Settings.Secure.putFloat(cr, "peak_refresh_rate", rate);
             }
             success = true;
         } catch (Throwable ignored) {}
@@ -308,11 +325,15 @@ public class DisplayManagerHelper {
         try {
             final String shellCmd;
             if (rate <= 0.0f) {
-                shellCmd = "settings delete system min_refresh_rate; settings delete system peak_refresh_rate; settings delete global min_refresh_rate; settings delete global peak_refresh_rate";
+                shellCmd = "settings delete system min_refresh_rate; settings delete system peak_refresh_rate; "
+                    + "settings delete global min_refresh_rate; settings delete global peak_refresh_rate; settings delete global user_preferred_refresh_rate; "
+                    + "settings delete secure min_refresh_rate; settings delete secure peak_refresh_rate";
             } else {
                 shellCmd = String.format(java.util.Locale.US,
-                    "settings put system min_refresh_rate %.1f; settings put system peak_refresh_rate %.1f; settings put global min_refresh_rate %.1f; settings put global peak_refresh_rate %.1f",
-                    rate, rate, rate, rate);
+                    "settings put system min_refresh_rate %.1f; settings put system peak_refresh_rate %.1f; "
+                        + "settings put global min_refresh_rate %.1f; settings put global peak_refresh_rate %.1f; settings put global user_preferred_refresh_rate %.1f; "
+                        + "settings put secure min_refresh_rate %.1f; settings put secure peak_refresh_rate %.1f",
+                    rate, rate, rate, rate, rate, rate, rate);
             }
             if (ShellHelper.runCommand(context, shellCmd)) {
                 success = true;
@@ -321,8 +342,88 @@ public class DisplayManagerHelper {
             android.util.Log.w("ResolutionMaster", "Shell fallback failed: " + t.getMessage());
         }
 
+        android.os.SystemClock.sleep(120L);
+        success = isRefreshRateSettingApplied(context, rate);
+        android.util.Log.i("ResolutionMaster", "Refresh-rate settings readback: requested=" + rate + ", confirmed=" + success);
         if (success) HistoryHelper.recordDisplay(context, previous.x, previous.y, previousDensity, previousRefresh, previousFont);
         return success;
+    }
+
+    public static boolean isRefreshRateSettingApplied(Context context, float rate) {
+        float systemMin = readRefreshSetting(context, "system", "min_refresh_rate");
+        float systemPeak = readRefreshSetting(context, "system", "peak_refresh_rate");
+        float globalMin = readRefreshSetting(context, "global", "min_refresh_rate");
+        float globalPeak = readRefreshSetting(context, "global", "peak_refresh_rate");
+        float secureMin = readRefreshSetting(context, "secure", "min_refresh_rate");
+        float securePeak = readRefreshSetting(context, "secure", "peak_refresh_rate");
+        float userPreferred = readRefreshSetting(context, "global", "user_preferred_refresh_rate");
+        if (rate <= 0.0f) {
+            return systemMin <= 0.0f && systemPeak <= 0.0f
+                && globalMin <= 0.0f && globalPeak <= 0.0f && userPreferred <= 0.0f
+                && secureMin <= 0.0f && securePeak <= 0.0f;
+        }
+        return namespaceMatchesRate(systemMin, globalMin, secureMin, rate)
+            && namespaceMatchesRate(systemPeak, globalPeak, securePeak, rate)
+            && ratesMatch(userPreferred, rate);
+    }
+
+    private static boolean namespaceMatchesRate(float systemValue, float globalValue,
+                                                float secureValue, float rate) {
+        boolean found = false;
+        if (systemValue > 0.0f) {
+            if (!ratesMatch(systemValue, rate)) return false;
+            found = true;
+        }
+        if (globalValue > 0.0f) {
+            if (!ratesMatch(globalValue, rate)) return false;
+            found = true;
+        }
+        if (secureValue > 0.0f) {
+            if (!ratesMatch(secureValue, rate)) return false;
+            found = true;
+        }
+        return found;
+    }
+
+    public static boolean ratesMatch(float left, float right) {
+        return left > 0.0f && right > 0.0f && Math.abs(left - right) < 0.6f;
+    }
+
+    private static float readRefreshSetting(Context context, String namespace, String name) {
+        ContentResolver cr = context.getContentResolver();
+        boolean global = "global".equals(namespace);
+        boolean secure = "secure".equals(namespace);
+        try {
+            String uriName = global ? "global" : (secure ? "secure" : "system");
+            Uri uri = Uri.parse("content://settings/" + uriName);
+            android.os.Bundle value = cr.call(uri, "GET_" + uriName, name, null);
+            if (value != null) {
+                String raw = value.getString("value");
+                if (raw != null && !raw.trim().isEmpty() && !"null".equalsIgnoreCase(raw)) {
+                    return Float.parseFloat(raw.trim());
+                }
+            }
+        } catch (Throwable ignored) {}
+        try {
+            if (global) return Settings.Global.getFloat(cr, name, -1.0f);
+            if (secure) return Settings.Secure.getFloat(cr, name, -1.0f);
+            return Settings.System.getFloat(cr, name, -1.0f);
+        } catch (Throwable ignored) {
+            return -1.0f;
+        }
+    }
+
+    public static float getMaxSupportedRefreshRate(Context context) {
+        float maximum = 0.0f;
+        try {
+            WindowManager wm = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
+            Display display = wm.getDefaultDisplay();
+            maximum = display.getRefreshRate();
+            for (Display.Mode mode : display.getSupportedModes()) {
+                maximum = Math.max(maximum, mode.getRefreshRate());
+            }
+        } catch (Throwable ignored) {}
+        return maximum;
     }
 
     public static float getConfiguredRefreshRate(Context context) {
@@ -346,6 +447,8 @@ public class DisplayManagerHelper {
             float peak = Settings.System.getFloat(cr, "peak_refresh_rate", -1.0f);
             if (peak > 0.0f) return peak;
             peak = Settings.Global.getFloat(cr, "peak_refresh_rate", -1.0f);
+            if (peak > 0.0f) return peak;
+            peak = Settings.Secure.getFloat(cr, "peak_refresh_rate", -1.0f);
             if (peak > 0.0f) return peak;
         } catch (Throwable ignored) {}
 

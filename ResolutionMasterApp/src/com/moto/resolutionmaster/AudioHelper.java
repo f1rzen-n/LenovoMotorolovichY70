@@ -26,6 +26,8 @@ public class AudioHelper {
         public String propDisableAbsVol = "";
         public String propSafeBypass = "";
         public String propVolSteps = "";
+        public String avrcpVersion = "";
+        public String avrcpProp = "";
         public int streamMaxSteps = 15;
         public boolean hasRoot = false;
         public boolean ksuModuleInstalled = false;
@@ -52,6 +54,8 @@ public class AudioHelper {
             "echo ABS=$(getprop persist.bluetooth.disableabsvol 2>/dev/null); " +
             "echo SAFE=$(getprop audio.safemedia.bypass 2>/dev/null); " +
             "echo STEPS=$(getprop ro.config.media_vol_steps 2>/dev/null); " +
+            "echo AVRCP=$(settings get global bluetooth_avrcp_version 2>/dev/null); " +
+            "echo AVRCP_PROP=$(getprop persist.bluetooth.avrcpversion 2>/dev/null); " +
             "echo MOD=$([ -d " + KSU_MODULE_DIR + " ] && echo 1 || echo 0)");
         if (propOut != null) {
             for (String line : propOut.split("\n")) {
@@ -59,6 +63,8 @@ public class AudioHelper {
                 if (line.startsWith("ABS=")) d.propDisableAbsVol = line.substring(4).trim();
                 else if (line.startsWith("SAFE=")) d.propSafeBypass = line.substring(5).trim();
                 else if (line.startsWith("STEPS=")) d.propVolSteps = line.substring(6).trim();
+                else if (line.startsWith("AVRCP=")) d.avrcpVersion = line.substring(6).trim();
+                else if (line.startsWith("AVRCP_PROP=")) d.avrcpProp = line.substring(11).trim();
                 else if (line.startsWith("MOD=")) d.ksuModuleInstalled = "1".equals(line.substring(4).trim());
             }
         }
@@ -99,7 +105,7 @@ public class AudioHelper {
                 ok = Settings.Global.putInt(context.getContentResolver(), SETTING_DISABLE_ABSOLUTE_VOLUME, targetVal);
             } catch (Throwable ignored) {}
         }
-        return isBluetoothAbsoluteVolumeDisabled(context) == disableAbsVol || ok;
+        return isBluetoothAbsoluteVolumeDisabled(context) == disableAbsVol;
     }
 
     public static boolean isSafeVolumeBypassed(Context context) {
@@ -137,13 +143,13 @@ public class AudioHelper {
                 ok = Settings.Global.putInt(context.getContentResolver(), SETTING_SAFE_VOLUME_STATE, targetVal);
             } catch (Throwable ignored) {}
         }
-        return isSafeVolumeBypassed(context) == bypass || ok;
+        return isSafeVolumeBypassed(context) == bypass;
     }
 
     public static boolean applyFullBtAudioFix(Context context) {
         boolean ok1 = setBluetoothAbsoluteVolumeDisabled(context, true);
         boolean ok2 = setSafeVolumeBypass(context, true);
-        return ok1 || ok2;
+        return ok1 && ok2;
     }
 
     public static boolean installKsuBtAudioModule(Context context) {

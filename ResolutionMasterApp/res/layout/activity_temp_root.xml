@@ -108,6 +108,18 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tv_temp_root_compatibility"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:background="@color/chip_bg"
+                android:padding="10dp"
+                android:text="@string/ui_activity_temp_root_20"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:lineSpacingExtra="2dp" />
+
+            <TextView
                 android:id="@+id/tv_temp_root_provider"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

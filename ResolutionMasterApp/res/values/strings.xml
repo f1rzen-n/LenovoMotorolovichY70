@@ -15,8 +15,8 @@
 
     <!-- FHD+ Profile -->
     <string name="profile_fhd_title">FHD+ Баланс (1080p)</string>
-    <string name="profile_fhd_badge">-40% GPU</string>
-    <string name="profile_fhd_desc">1080 × 2376 • 390 DPI\nСнижает нагрев, нагрузку на Adreno и продлевает работу батареи.</string>
+    <string name="profile_fhd_badge">1080p • Масштаб UI</string>
+    <string name="profile_fhd_desc">1080 × 2376 • 390 DPI\nМеняет размер UI и нагрузку рендеринга. Экономия заряда зависит от сценария и обычно невелика.</string>
     <string name="btn_fhd_text">Включить FHD+ (1080p)</string>
 
     <!-- QHD+ Profile -->
@@ -27,26 +27,26 @@
 
     <!-- HD+ Profile -->
     <string name="profile_hd_title">HD+ Экстрим (720p)</string>
-    <string name="profile_hd_badge">Max Battery</string>
-    <string name="profile_hd_desc">720 × 1584 • 260 DPI\nЭкстремальная экономия батареи, когда осталось меньше 10% заряда.</string>
+    <string name="profile_hd_badge">720p • Совместимость</string>
+    <string name="profile_hd_desc">720 × 1584 • 260 DPI\nРежим для тестов и совместимости. Заметная экономия батареи не гарантируется; часть системных элементов может изменить положение.</string>
     <string name="btn_hd_text">Включить HD+ (720p)</string>
 
     <!-- Section 2: Refresh Rate -->
     <string name="section_fps_title">ЧАСТОТА ОБНОВЛЕНИЯ (ГЕРЦОВКА)</string>
-    <string name="section_fps_desc">Фиксация герцовки без просадок. Частота развертки экрана напрямую задает плавность интерфейса и игр.</string>
+    <string name="section_fps_desc">Запрос системного режима с подтверждением настроек. Фактическая частота зависит от текущего экрана, приложения и системных ограничений.</string>
 
     <string name="fps_144_title">144 Гц (Экстрим)</string>
     <string name="fps_144_badge">Гейминг • 144Hz</string>
-    <string name="fps_144_desc">Постоянные 144 Гц без падений. Максимальная плавность отображения интерфейса и анимаций.</string>
+    <string name="fps_144_desc">Запрашивает режим 144 Гц, если он поддерживается дисплеем. Приложения и игры могут самостоятельно ограничивать частоту или FPS.</string>
     <string name="btn_fps_144">Зафиксировать 144 Гц</string>
 
     <string name="fps_120_title">120 Гц (Баланс)</string>
     <string name="fps_120_badge">Флагман • 120Hz</string>
-    <string name="fps_120_desc">Фиксированная высокая частота 120 Гц. Высокая плавность во всех приложениях без мерцания.</string>
+    <string name="fps_120_desc">Запрашивает фиксированный режим 120 Гц с отображением фактической частоты текущего экрана.</string>
     <string name="btn_fps_120">Зафиксировать 120 Гц</string>
 
     <string name="fps_90_title">90 Гц (Золотая середина)</string>
-    <string name="fps_90_badge">-25% Батарея • 90Hz</string>
+    <string name="fps_90_badge">90Hz • Баланс</string>
     <string name="fps_90_desc">Ощутимо плавнее 60 Гц. Оптимальный баланс между скоростью интерфейса и экономией батареи.</string>
     <string name="btn_fps_90">Зафиксировать 90 Гц</string>
 
@@ -60,7 +60,7 @@
     <string name="fps_auto_desc">Стандартный адаптивный режим: сброс до 60 Гц в покое и подъем до 144 Гц при взаимодействии.</string>
     <string name="btn_fps_auto">Включить Авто режим</string>
 
-    <string name="toast_fps_applied">Установлена частота: %s</string>
+    <string name="toast_fps_applied">Настройки подтверждены: %s</string>
 
     <!-- Shizuku Integration -->
     <string name="shizuku_title_granted">Shizuku: Подключен ✓</string>

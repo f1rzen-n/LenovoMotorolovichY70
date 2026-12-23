@@ -18,6 +18,8 @@ ResolutionMasterApp/ResolutionMaster_*.apk
 /4pda_release/
 /nfc_build/
 /nfc_build_test/
+/refresh_build/
+/aod_build/
 /nfc_v13_extracted/
 /GCam_LegionY70/
 CQATest.apk

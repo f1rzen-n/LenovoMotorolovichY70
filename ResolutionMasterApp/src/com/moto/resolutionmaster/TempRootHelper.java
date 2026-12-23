@@ -96,6 +96,18 @@ public final class TempRootHelper {
         return "Профиль отсутствует";
     }
 
+    public static String getCompatibilityNotice(State state) {
+        String firmware = state.firmware == null ? "" : state.firmware;
+        if (firmware.contains("A171WWH.15-55")) {
+            return "A171WWH.15-55: профиль Temp Root отсутствует, запуск Shark заблокирован. Не используйте образы или профили от 15-43.";
+        }
+        if (state.kernelSupported) {
+            return "Совместимость подтверждена только для " + state.profileLabel
+                + ". OTA может закрыть CVE и изменить kernel: после обновления требуется новая проверка перед запуском Shark.";
+        }
+        return "Совместимость определяется по точному kernel, а не по названию устройства. Новые профили добавляются только после отдельной проверки источника и probe.";
+    }
+
     public static ProviderInfo getProviderInfo(Context context) {
         ProviderInfo info = new ProviderInfo();
         try {

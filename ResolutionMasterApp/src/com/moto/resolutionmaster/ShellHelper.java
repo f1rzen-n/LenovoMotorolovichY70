@@ -364,6 +364,17 @@ public class ShellHelper {
         }
     }
 
+    public static java.lang.Process startCommandProcess(Context context, String cmd) throws Exception {
+        if (cmd == null || cmd.trim().isEmpty()) return null;
+        if (isRootAvailable()) {
+            return Runtime.getRuntime().exec(new String[]{"su", "-c", cmd});
+        }
+        if (isShizukuPermissionGranted()) {
+            return startShizukuProcess(cmd);
+        }
+        return null;
+    }
+
     private static java.lang.Process startShizukuProcess(String cmd) throws Exception {
         Method newProcessMethod = Shizuku.class.getDeclaredMethod("newProcess", String[].class, String[].class, String.class);
         newProcessMethod.setAccessible(true);

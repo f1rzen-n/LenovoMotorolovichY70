@@ -36,7 +36,7 @@
     <string name="ui_activity_audio_10" formatted="false">🎛️ Multi-Volume Mixer</string>
     <string name="ui_activity_audio_11" formatted="false">Deep fix BT and 20 volume steps</string>
     <string name="ui_activity_audio_12" formatted="false">Loading diagnostics...</string>
-    <string name="ui_activity_audio_13" formatted="false">• After enabling “Separate BT”, the level on the headphones themselves can be turned up separately (before reconnecting).\\\\\\\\n• To reset ro.config.media_vol_steps=20 (smooth scale instead of 15 steps) and persist flags at the start, you need the Magisk/KSU (Root) module.</string>
+    <string name="ui_activity_audio_13" formatted="false">• After enabling “Separate BT”, the level on the headphones themselves can be adjusted separately (until reconnection).\n• To reset ro.config.media_vol_steps=20 (smooth scale instead of 15 steps) and persist flags at the start, you need the Magisk/KSU (Root) module.</string>
     <string name="ui_activity_audio_14" formatted="false">⚡ Apply both fixes (Without Root • Shizuku)</string>
     <string name="ui_activity_audio_15" formatted="false">📦 Module ksu_bt_audio (20 steps + BT)</string>
     <string name="ui_activity_audio_16" formatted="false">🔒Root required (Magisk / KernelSU)</string>
@@ -49,7 +49,7 @@
     <string name="ui_activity_audio_22" formatted="false">➕ New profile</string>
     <string name="ui_activity_audio_23" formatted="false">🔕 Quiet now</string>
     <string name="ui_activity_audio_3" formatted="false">Sound and Bluetooth</string>
-    <string name="ui_activity_audio_4" formatted="false">• BT separate volume (Disable Absolute Volume): decoupling the phone volume from headphones/speakers (solves the problem of quiet sound)\\\\\\\\n• Bypass the volume limit: disable the pop-up warning and forced lowering of the sound level\\\\\\\\n• Access to an advanced mixer and Dolby Atmos effects</string>
+    <string name="ui_activity_audio_4" formatted="false">• Separate BT volume (Disable Absolute Volume): decoupling the phone volume from headphones/speakers (can help with low sound; the result depends on the BT device)\n• Bypass volume limit: disable pop-up warning and force lower volume level\n• Access to advanced mixer and Dolby Atmos effects</string>
     <string name="ui_activity_audio_5" formatted="false">🎧 Separate Bluetooth volume</string>
     <string name="ui_activity_audio_6" formatted="false">Unlinks phone volume from headphones (No Root)</string>
     <string name="ui_activity_audio_7" formatted="false">🛡️ Bypass safe volume limit</string>
@@ -64,9 +64,9 @@
     <string name="ui_activity_backup_7" formatted="false">Import latest copy</string>
     <string name="ui_activity_debloat_1" formatted="false">← Menu</string>
     <string name="ui_activity_debloat_10" formatted="false">BATCH CLEAN SCRIPT</string>
-    <string name="ui_activity_debloat_11" formatted="false">4. Author\\\\\\\'s (Y70 Edition)</string>
-    <string name="ui_activity_debloat_12" formatted="false">🎯 For whom: Tested by you personally</string>
-    <string name="ui_activity_debloat_13" formatted="false">📦 What\\\\\\\'s inside: Your reference list of 111 packages...</string>
+    <string name="ui_activity_debloat_11" formatted="false">4. Author\'s (Y70 Edition)</string>
+    <string name="ui_activity_debloat_12" formatted="false">🎯 For whom: First, review the list and prepare replacements</string>
+    <string name="ui_activity_debloat_13" formatted="false">📦 What\'s inside: Extended list of Google/Moto- components; important consequences are shown before use.</string>
     <string name="ui_activity_debloat_14" formatted="false">📋 Comparison table of all 4 scenarios</string>
     <string name="ui_activity_debloat_15" formatted="false">Disabled: ... / ...</string>
     <string name="ui_activity_debloat_16" formatted="false">🚫 Apply preset</string>
@@ -83,7 +83,7 @@
     <string name="ui_activity_debloat_3" formatted="false">🔄 Rollback</string>
     <string name="ui_activity_debloat_4" formatted="false">Scenario</string>
     <string name="ui_activity_debloat_5" formatted="false">All applications (Manual)</string>
-    <string name="ui_activity_debloat_6" formatted="false">Author\\\\\\\'s (111)</string>
+    <string name="ui_activity_debloat_6" formatted="false">Author\'s (111)</string>
     <string name="ui_activity_debloat_7" formatted="false">Clean</string>
     <string name="ui_activity_debloat_8" formatted="false">Balance</string>
     <string name="ui_activity_debloat_9" formatted="false">Minimum</string>
@@ -91,7 +91,7 @@
     <string name="ui_activity_diagnostics_2" formatted="false">Diagnostics</string>
     <string name="ui_activity_diagnostics_3" formatted="false">Checking the device...</string>
     <string name="ui_activity_diagnostics_4" formatted="false">Bug Report</string>
-    <string name="ui_activity_diagnostics_5" formatted="false">The ZIP contains device information, transaction history, and limited logs. Tokens, passwords and long numbers are deleted. Before sending, you can check the contents of the archive.</string>
+    <string name="ui_activity_diagnostics_5" formatted="false">The ZIP contains device information, transaction history, limited logs, and snapshots display/battery/NFC. Tokens, passwords, network addresses, and long numbers are removed. Before sending, you can check the contents of the archive.</string>
     <string name="ui_activity_diagnostics_6" formatted="false">Create Diagnostic ZIP</string>
     <string name="ui_activity_diagnostics_7" formatted="false">Share report</string>
     <string name="ui_activity_diagnostics_8" formatted="false">Ready to go</string>
@@ -101,7 +101,7 @@
     <string name="ui_activity_eye_care_12" formatted="false">🌑 Anti-Black Smearing ▼</string>
     <string name="ui_activity_eye_care_13" formatted="false">1. Raising the black level (Black Floor)</string>
     <string name="ui_activity_eye_care_14" formatted="false">Off (#000000)</string>
-    <string name="ui_activity_eye_care_15" formatted="false">Black offset #000000 → #030303–#060606 via SurfaceFlinger (ColorMatrix with Root or HWC layer without Root). OLED pixels remain precharged - the text trail disappears.\\\\\\\\n⚠️ Without Root, the HWC overlay can block touches in Google Play account and bank windows (Android 12+ protection from overlays). In such windows, click “⏸ Pause” in the curtain or use the combination “Brightness 30% + Extra Dim” (works without an overlay).</string>
+    <string name="ui_activity_eye_care_15" formatted="false">Black offset #000000 → #030303–#060606 via SurfaceFlinger (ColorMatrix with Root or HWC layer without Root). The OLED pixels remain precharged—the text trail disappears.\n⚠️ Without Root, the HWC overlay can block touches in Google Play account and bank windows (Android 12+ protection from overlays). In such windows, click “⏸ Pause” in the curtain or use the combination “Brightness 30% + Extra Dim” (works without an overlay).</string>
     <string name="ui_activity_eye_care_16" formatted="false">✨ Black level boost (#040404)</string>
     <string name="ui_activity_eye_care_17" formatted="false">2. Bundle “Matrix brightness 25–35% + Extra Dim”</string>
     <string name="ui_activity_eye_care_18" formatted="false">Keeps the OLED hardware voltage higher (without smearing) and gently dims the resulting brightness down via Extra Dim.</string>
@@ -128,7 +128,7 @@
     <string name="ui_activity_eye_care_37" formatted="false">Night soft</string>
     <string name="ui_activity_eye_care_38" formatted="false">🔄 Reset RGB calibration to stock (100/100/100)</string>
     <string name="ui_activity_eye_care_4" formatted="false">DC Dimming • PWM</string>
-    <string name="ui_activity_eye_care_5" formatted="false">• Hardware DC Dimming (Anti-PWM): eliminates flicker of the OLED matrix at low brightness, reduces eye strain\\\\\\\\n• Night mode: blue light filtering for comfort in the dark\\\\\\\\n• Extra dimming: reduces brightness below the system threshold</string>
+    <string name="ui_activity_eye_care_5" formatted="false">• Hardware DC Dimming (Anti-PWM): eliminates flickering of the OLED matrix at low brightness, reduces eye strain\n• Night mode: blue light filtering for comfort in the dark\n• Extra Dimming: Dimming below system threshold</string>
     <string name="ui_activity_eye_care_6" formatted="false">👁️ DC Dimming (Anti-PWM)</string>
     <string name="ui_activity_eye_care_7" formatted="false">🔒 Root is required for the /sys/.../panelDC panel hardware node</string>
     <string name="ui_activity_eye_care_8" formatted="false">🌙 Night mode (blue filter)</string>
@@ -137,7 +137,7 @@
     <string name="ui_activity_game_downscale_2" formatted="false">Gaming Downscale</string>
     <string name="ui_activity_game_downscale_3" formatted="false">Reset 100%</string>
     <string name="ui_activity_game_downscale_4" formatted="false">Service moto_perf: Checking...</string>
-    <string name="ui_activity_game_downscale_5" formatted="false">Reduces internal render resolution for selected games/applications (30%-90%) without changing the system\\\\\\\'s 1440p. After changing the scale, the game must be restarted.</string>
+    <string name="ui_activity_game_downscale_5" formatted="false">Reduces internal render resolution for selected games/applications (30%-90%) without changing the system\'s 1440p. After changing the scale, the game must be restarted.</string>
     <string name="ui_activity_game_downscale_6" formatted="false">Stop the application immediately (need Shizuku/Root)</string>
     <string name="ui_activity_game_downscale_7" formatted="false">🔍 Search for a game or package...</string>
     <string name="ui_activity_game_downscale_8" formatted="false">🎮 Games and modified</string>
@@ -178,7 +178,7 @@
     <string name="ui_activity_ims_tuner_23" formatted="false">🔍 Update status</string>
     <string name="ui_activity_ims_tuner_24" formatted="false">↩️ Reset to drain</string>
     <string name="ui_activity_ims_tuner_3" formatted="false">Checking...</string>
-    <string name="ui_activity_ims_tuner_4" formatted="false">Unlock VoLTE, VoWiFi (Wi-Fi calling), VoNR, 5G SA, Cross-SIM and IMS APN via CarrierConfig + ImsMmTelManager (works without Root via Shizuku).\\\\\\\\nNote: Settings change Android profile (org.codeaurora.ims); If a function is hard-coded in a closed MBN file of the operator’s modem, it cannot be bypassed without Root.</string>
+    <string name="ui_activity_ims_tuner_4" formatted="false">Unlock VoLTE, VoWiFi (Wi-Fi calling), VoNR, 5G SA, Cross-SIM and IMS APN via CarrierConfig + ImsMmTelManager (works without Root via Shizuku).\nNote: settings change Android profile (org.codeaurora.ims); If a function is hard-coded in a closed MBN file of the operator’s modem, it cannot be bypassed without Root.</string>
     <string name="ui_activity_ims_tuner_5" formatted="false">Loading SIM and IMS data...</string>
     <string name="ui_activity_ims_tuner_6" formatted="false">SETTINGS OF THE SELECTED SIM</string>
     <string name="ui_activity_ims_tuner_7" formatted="false">📞 VoLTE (4G calls)</string>
@@ -197,9 +197,16 @@
     <string name="ui_activity_main_19" formatted="false">260 (Balance)</string>
     <string name="ui_activity_main_2" formatted="false">Display settings</string>
     <string name="ui_activity_main_20" formatted="false">280 (Large)</string>
+    <string name="ui_activity_main_21" formatted="false">Checking the requested and actual mode...</string>
+    <string name="ui_activity_main_22" formatted="false">Root: Force SurfaceFlinger Frequency</string>
+    <string name="ui_activity_main_23" formatted="false">Checking Root and daemon...</string>
+    <string name="ui_activity_main_24" formatted="false">Daemon maintains selected 60 / 90 / 120 / 144 Hz when changing applications. Works until stopped or rebooted; no autostart. May increase battery consumption and change video behavior.</string>
+    <string name="ui_activity_main_25" formatted="false">Enable Root Retention</string>
+    <string name="ui_activity_main_26" formatted="false">System frequency</string>
+    <string name="ui_activity_main_27" formatted="false">The selected mode is highlighted. The actual frequency is shown above.</string>
     <string name="ui_activity_main_3" formatted="false">🔠 Fine font scale and UI</string>
     <string name="ui_activity_main_4" formatted="false">Step 0.01× / 1 DPI</string>
-    <string name="ui_activity_main_5" formatted="false">Smoothly adjust font size (bypassing Android\\\\\\\'s rough steps) and current element scale (DPI) without Root.</string>
+    <string name="ui_activity_main_5" formatted="false">Smoothly adjust font size (bypassing Android\'s rough steps) and current element scale (DPI) without Root.</string>
     <string name="ui_activity_main_6" formatted="false">Font scale:</string>
     <string name="ui_activity_main_7" formatted="false">Interface elements (current DPI):</string>
     <string name="ui_activity_main_8" formatted="false">Sample text: Interface fine details and readability.</string>
@@ -214,7 +221,7 @@
     <string name="ui_activity_main_menu_16" formatted="false">Games: Check...</string>
     <string name="ui_activity_main_menu_17" formatted="false">IMS: Checking...</string>
     <string name="ui_activity_main_menu_18" formatted="false">Tweaks: Checking...</string>
-    <string name="ui_activity_main_menu_19" formatted="false">⚡ SETTINGS SECTIONS</string>
+    <string name="ui_activity_main_menu_19" formatted="false">SCREEN AND ENERGY</string>
     <string name="ui_activity_main_menu_2" formatted="false">⚡ SYSTEM SUMMARY (APPLIED IN THE SYSTEM)</string>
     <string name="ui_activity_main_menu_20" formatted="false">Display &amp; Resolution</string>
     <string name="ui_activity_main_menu_21" formatted="false">QHD+ / FHD+ / HD+, 144 Hz refresh rate, DPI and timers</string>
@@ -240,7 +247,7 @@
     <string name="ui_activity_main_menu_4" formatted="false">520 DPI • Font 1.00×</string>
     <string name="ui_activity_main_menu_40" formatted="false">Fix NFC (Mir Pay / SBPay)</string>
     <string name="ui_activity_main_menu_41" formatted="false">DH 0x00 routes for 100% RF contactless terminals</string>
-    <string name="ui_activity_main_menu_42" formatted="false">100% of Russian terminals ✓</string>
+    <string name="ui_activity_main_menu_42" formatted="false">DH Routes ✓</string>
     <string name="ui_activity_main_menu_43" formatted="false">Unlock VoWiFi, VoNR, 5G SA, Cross-SIM, APN without Root</string>
     <string name="ui_activity_main_menu_44" formatted="false">Available without Root (Shizuku/Root)</string>
     <string name="ui_activity_main_menu_45" formatted="false">SystemUI Tweaks and Hidden RETEU</string>
@@ -258,7 +265,10 @@
     <string name="ui_activity_main_menu_56" formatted="false">Goodix swipe_responsiveness (3→4), auto-apply + Hz tester</string>
     <string name="ui_activity_main_menu_57" formatted="false">🔒 Root required (tester without Root)</string>
     <string name="ui_activity_main_menu_58" formatted="false">App author: nik.reneyj (4PDA topic ↗)</string>
+    <string name="ui_activity_main_menu_59" formatted="false">SYSTEM AND COMMUNICATION</string>
     <string name="ui_activity_main_menu_6" formatted="false">144 Hz</string>
+    <string name="ui_activity_main_menu_60" formatted="false">GAMES AND ROOT</string>
+    <string name="ui_activity_main_menu_61" formatted="false">TOOLS</string>
     <string name="ui_activity_main_menu_7" formatted="false">Shizuku: Connected ✓</string>
     <string name="ui_activity_main_menu_8" formatted="false">Quick Settings tiles: Active ✓</string>
     <string name="ui_activity_main_menu_9" formatted="false">DC Dimming: Checking...</string>
@@ -269,7 +279,7 @@
     <string name="ui_activity_network_speed_13" formatted="false">0 dp (Auto)</string>
     <string name="ui_activity_network_speed_2" formatted="false">Speed ​​in status bar</string>
     <string name="ui_activity_network_speed_3" formatted="false">Network speed in status bar</string>
-    <string name="ui_activity_network_speed_4" formatted="false">• Live speed indicator directly in the system status bar (KB/s, MB/s) with automatic color adaptation to the theme\\\\\\\\n• In the curtain: separately ↓ Loading / ↑ Output and traffic per session (Wi-Fi / Mobile)\\\\\\\\n• 0% consumption in standby mode (autopause when the screen is turned off); with Root activates the native Motorola slot</string>
+    <string name="ui_activity_network_speed_4" formatted="false">• Live speed indicator directly in the system status bar (KB/s, MB/s) with automatic color adaptation to the theme\n• In the curtain: separately ↓ Download / ↑ Upload and traffic per session (Wi-Fi / Mobile)\n• 0% consumption in standby mode (auto-pause when the screen turns off); with Root activates the native Motorola slot</string>
     <string name="ui_activity_network_speed_5" formatted="false">📶 Network speed in status bar</string>
     <string name="ui_activity_network_speed_6" formatted="false">Without Root (overlay) / Native slot with Root</string>
     <string name="ui_activity_network_speed_7" formatted="false">💤 Hide when there is zero activity (0 KB/s)</string>
@@ -279,8 +289,8 @@
     <string name="ui_activity_nfc_fix_10" formatted="false">📦 ZIP export</string>
     <string name="ui_activity_nfc_fix_2" formatted="false">Fix NFC (Mir Pay)</string>
     <string name="ui_activity_nfc_fix_3" formatted="false">Fix NFC (Mir Pay / SBPay)</string>
-    <string name="ui_activity_nfc_fix_4" formatted="false">100% Russian terminals</string>
-    <string name="ui_activity_nfc_fix_5" formatted="false">• Fix contactless payment Mir Pay / SBPay / T-Bank for 100% of Russian terminals\\\\\\\\n• Redirect Empty AID, ISO-DEP and Tech A/B routes to Host Android (DH 0x00)\\\\\\\\n• On-the-fly activation in 1 click via Shizuku (without a PC and without Root) or via Root\\\\\\\\n• Does not require rebooting the device - payment starts working immediately</string>
+    <string name="ui_activity_nfc_fix_4" formatted="false">DH Route Confirmation</string>
+    <string name="ui_activity_nfc_fix_5" formatted="false">• Fix contactless payment Mir Pay / SBPay / T-Bank for problematic terminals; real payment test required\n• Redirect Empty AID, ISO-DEP and Tech A/B routes to Host Android (DH 0x00)\n• On-the-fly activation in 1 click via Shizuku (without PC and without Root) or via Root\n• Does not require a device reboot - after readback, check the payment on your terminal</string>
     <string name="ui_activity_nfc_fix_6" formatted="false">Author of the fix: stepchansky (post on 4PDA ↗)</string>
     <string name="ui_activity_nfc_fix_7" formatted="false">Routes status: Checking...</string>
     <string name="ui_activity_nfc_fix_8" formatted="false">⚡ Activate fix (in 1 click)</string>
@@ -297,7 +307,7 @@
     <string name="ui_activity_power_18" formatted="false">Waiting for batterystats data...</string>
     <string name="ui_activity_power_2" formatted="false">Power and Bypass</string>
     <string name="ui_activity_power_3" formatted="false">Power and Bypass Charging</string>
-    <string name="ui_activity_power_4" formatted="false">• Bypass Charging: direct power from the adapter without charging the battery - eliminates heating in games\\\\\\\\n• Telemetry of current, voltage, power, cycles and wear\\\\\\\\n• In-depth analysis of battery consumption by subsystems and applications</string>
+    <string name="ui_activity_power_4" formatted="false">• Bypass Charging: direct power from the adapter without charging the battery - eliminates heat in games\n• Telemetry of current, voltage, power, cycles and wear\n• In-depth analysis of battery consumption by subsystems and applications</string>
     <string name="ui_activity_power_5" formatted="false">🔋 Battery: Loading status...</string>
     <string name="ui_activity_power_6" formatted="false">Current / Voltage / Power: calculation...</string>
     <string name="ui_activity_power_7" formatted="false">⚡ Bypass Charging</string>
@@ -341,10 +351,11 @@
     <string name="ui_activity_temp_root_14" formatted="false">Touch 300+ Hz</string>
     <string name="ui_activity_temp_root_15" formatted="false">Restrictions and security</string>
     <string name="ui_activity_temp_root_16" formatted="false">The main APK does not contain the exploit. Shark uses CVE-2026-98260; kernel panic and reboot are possible. Root is temporary and disappears after a reboot. Banking applications and Play Integrity are not guaranteed to function.</string>
-    <string name="ui_activity_temp_root_17" formatted="false">Supported Motorola kernel:\\\\\\\\n• 6.12.58-android16-6-gb0a9599c6c01-ab14987696-4k\\\\\\\\n• 6.12.58-android16-6-g09eda8c8505a-ab15950084-4k</string>
+    <string name="ui_activity_temp_root_17" formatted="false">Supported Motorola kernel:\n• 6.12.58-android16-6-gb0a9599c6c01-ab14987696-4k\n• 6.12.58-android16-6-g09eda8c8505a-ab15950084-4k</string>
     <string name="ui_activity_temp_root_18" formatted="false">Execution log</string>
     <string name="ui_activity_temp_root_19" formatted="false">Copy magazine</string>
     <string name="ui_activity_temp_root_2" formatted="false">System check...</string>
+    <string name="ui_activity_temp_root_20" formatted="false">Checking compatibility of firmware and kernel...</string>
     <string name="ui_activity_temp_root_3" formatted="false">Root functions are blocked until uid=0 is confirmed.</string>
     <string name="ui_activity_temp_root_4" formatted="false">Firmware: -</string>
     <string name="ui_activity_temp_root_5" formatted="false">Profile: checking...</string>
@@ -355,10 +366,10 @@
     <string name="ui_activity_tools_1" formatted="false">← Back</string>
     <string name="ui_activity_tools_2" formatted="false">Tools</string>
     <string name="ui_activity_tools_3" formatted="false">Settings management, diagnostics and profiles</string>
-    <string name="ui_activity_tools_4" formatted="false">Backup\\\\\\\\nJSON export and import</string>
-    <string name="ui_activity_tools_5" formatted="false">Diagnostics\\\\\\\\nCreate a cleaned ZIP report</string>
-    <string name="ui_activity_tools_6" formatted="false">Operation history\\\\\\\\nView and roll back changes</string>
-    <string name="ui_activity_tools_7" formatted="false">Game profiles\\\\\\\\nScale, Hertz, Touch and Bypass</string>
+    <string name="ui_activity_tools_4" formatted="false">Backup\nJSON export and import</string>
+    <string name="ui_activity_tools_5" formatted="false">Diagnostics\nCreate a cleaned ZIP report</string>
+    <string name="ui_activity_tools_6" formatted="false">Operation history\nView and roll back changes</string>
+    <string name="ui_activity_tools_7" formatted="false">Game Profiles\nScale, Hertz, Touch and Bypass</string>
     <string name="ui_activity_touch_rate_1" formatted="false">← Back</string>
     <string name="ui_activity_touch_rate_10" formatted="false">🔄 Stock ~130 Hz (0)</string>
     <string name="ui_activity_touch_rate_11" formatted="false">🔁 Auto recovery when screen turns on</string>

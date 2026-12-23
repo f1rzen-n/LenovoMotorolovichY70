@@ -1,5 +1,6 @@
 package com.moto.resolutionmaster;
 
+import android.app.KeyguardManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -15,6 +16,12 @@ public class AodTimeoutHelper {
     public static final String KEY_ENABLED = "key_aod_timeout_enabled";
     public static final String KEY_TIMEOUT_SEC = "key_aod_timeout_seconds";
     public static final String KEY_KEEP_CHARGING = "key_aod_keep_on_charging";
+    private static final String KEY_LAST_ERROR = "key_aod_timeout_last_error";
+    private static final String KEY_AWAIT_USER_PRESENT = "key_aod_await_user_present";
+
+    public static final String ERROR_FADE_UNAVAILABLE = "fade_unavailable";
+    public static final String ERROR_SERVICE_UNAVAILABLE = "service_unavailable";
+    public static final String ERROR_WRITE_FAILED = "write_failed";
 
     public static final int DEFAULT_TIMEOUT_SEC = 15;
 
@@ -31,25 +38,63 @@ public class AodTimeoutHelper {
             .getBoolean(KEY_ENABLED, false);
     }
 
-    public static void setEnabled(Context context, boolean enabled) {
+    public static boolean setEnabled(Context context, boolean enabled) {
         context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
             .edit().putBoolean(KEY_ENABLED, enabled).apply();
 
-        Intent intent = new Intent(context, AodTimeoutService.class);
+        clearLastError(context);
         if (enabled) {
             restoreAodOn(context);
-            try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    context.startForegroundService(intent);
-                } else {
-                    context.startService(intent);
-                }
-            } catch (Throwable t) {
-                try { context.startService(intent); } catch (Throwable ignored) {}
-            }
-        } else {
-            try { context.stopService(intent); } catch (Throwable ignored) {}
+            return AodTimeoutService.start(context);
         }
+        AodTimeoutService.stop(context);
+        return true;
+    }
+
+    public static String getLastError(Context context) {
+        return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+            .getString(KEY_LAST_ERROR, null);
+    }
+
+    public static void setLastError(Context context, String error) {
+        context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+            .edit().putString(KEY_LAST_ERROR, error).apply();
+    }
+
+    public static void clearLastError(Context context) {
+        context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+            .edit().remove(KEY_LAST_ERROR).apply();
+    }
+
+    public static boolean isAwaitingUserPresent(Context context) {
+        return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+            .getBoolean(KEY_AWAIT_USER_PRESENT, false);
+    }
+
+    public static void setAwaitingUserPresent(Context context, boolean awaiting) {
+        context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+            .edit().putBoolean(KEY_AWAIT_USER_PRESENT, awaiting).apply();
+    }
+
+    public static boolean ensureServiceRunning(final Context context) {
+        if (!isEnabled(context)) return true;
+        KeyguardManager keyguard = (KeyguardManager) context.getSystemService(Context.KEYGUARD_SERVICE);
+        boolean userPresent = keyguard == null || !keyguard.isKeyguardLocked();
+        if (userPresent && isAwaitingUserPresent(context)) {
+            final Context appContext = context.getApplicationContext();
+            Thread thread = new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    restoreAodOn(appContext);
+                }
+            }, "aod-user-restore");
+            thread.start();
+        }
+        if (AodTimeoutService.isRunning()) return true;
+        if (ERROR_SERVICE_UNAVAILABLE.equals(getLastError(context))) {
+            clearLastError(context);
+        }
+        return AodTimeoutService.start(context);
     }
 
     public static void setAodCompletelyDisabled(Context context) {
@@ -95,6 +140,7 @@ public class AodTimeoutHelper {
     }
 
     public static void restoreAodOn(Context context) {
+        setAwaitingUserPresent(context, false);
         putSecureBool(context, SECURE_DOZE_ALWAYS_ON, true);
     }
 
@@ -107,6 +153,7 @@ public class AodTimeoutHelper {
     }
 
     public static void setAodOff(Context context) {
+        setAwaitingUserPresent(context, true);
         putSecureBool(context, SECURE_DOZE_ALWAYS_ON, false);
     }
 
@@ -232,6 +279,15 @@ public class AodTimeoutHelper {
             cacheSecureBool(context, key, val);
         }
         return ok;
+    }
+
+    public static boolean putSecureBoolVerified(Context context, String key, boolean val) {
+        if (!putSecureBool(context, key, val)) return false;
+        Boolean actual = readSecureBoolDirect(context, key);
+        if (actual == null) {
+            actual = parseSecureBoolString(ShellHelper.runCommandWithOutput(context, "settings get secure " + key));
+        }
+        return actual != null && actual == val;
     }
 
     public static boolean openMotoAmbientSettings(Context context) {

@@ -60,6 +60,7 @@ public class AodActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        AodTimeoutHelper.ensureServiceRunning(this);
         updateUI();
         refreshSecureStatesAsync();
     }
@@ -169,18 +170,26 @@ public class AodActivity extends BaseActivity {
                     new Thread(new Runnable() {
                         @Override
                         public void run() {
-                            AodTimeoutHelper.setEnabled(AodActivity.this, isChecked);
-                            if (isChecked) {
-                                AodTimeoutService.start(AodActivity.this);
-                            } else {
-                                AodTimeoutService.stop(AodActivity.this);
+                            if (isChecked && !ShellHelper.isRootAvailable()
+                                    && !ShellHelper.isShizukuPermissionGranted()) {
+                                runOnUiThread(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        updateUI();
+                                        showFadeBackendDialog();
+                                    }
+                                });
+                                return;
                             }
+                            final boolean started = AodTimeoutHelper.setEnabled(AodActivity.this, isChecked);
                             runOnUiThread(new Runnable() {
                                 @Override
                                 public void run() {
                                     updateUI();
                                     LocalizationHelper.toast(AodActivity.this,
-                                        isChecked ? "🌙 Умное затухание AOD включено" : "Умное затухание AOD остановлено",
+                                        isChecked && !started
+                                            ? "Не удалось запустить службу AOD"
+                                            : (isChecked ? "🌙 Умное затухание AOD включено" : "Умное затухание AOD остановлено"),
                                         Toast.LENGTH_SHORT).show();
                                 }
                             });
@@ -292,9 +301,17 @@ public class AodActivity extends BaseActivity {
         try {
             boolean smartEnabled = AodTimeoutHelper.isEnabled(this);
             boolean sysAodOn = AodTimeoutHelper.isSystemAodOn(this);
+            String error = smartEnabled ? AodTimeoutHelper.getLastError(this) : null;
 
             if (tvAodStateBadge != null) {
-                if (smartEnabled) {
+                if (error != null) {
+                    String message = AodTimeoutHelper.ERROR_FADE_UNAVAILABLE.equals(error)
+                        ? "Нужен Shizuku/Root"
+                        : (AodTimeoutHelper.ERROR_SERVICE_UNAVAILABLE.equals(error)
+                            ? "Служба не запущена" : "Ошибка записи");
+                    tvAodStateBadge.setText(LocalizationHelper.t(message));
+                    tvAodStateBadge.setTextColor(0xFFEF4444);
+                } else if (smartEnabled) {
                     tvAodStateBadge.setText("Умный: " + AodTimeoutHelper.getTimeoutSeconds(this) + "с ✓");
                     tvAodStateBadge.setTextColor(0xFFC084FC);
                 } else if (sysAodOn) {
@@ -308,9 +325,18 @@ public class AodActivity extends BaseActivity {
 
             if (swAodMaster != null) swAodMaster.setChecked(sysAodOn || smartEnabled);
             if (tvAodMasterSub != null) {
-                tvAodMasterSub.setText(sysAodOn || smartEnabled
-                    ? "Активен • Переключите для полного отключения (0)"
-                    : "Полностью отключён (doze_always_on = 0)");
+                if (error != null) {
+                    String message = AodTimeoutHelper.ERROR_FADE_UNAVAILABLE.equals(error)
+                        ? "Анимация недоступна: подключите Shizuku или Root"
+                        : (AodTimeoutHelper.ERROR_SERVICE_UNAVAILABLE.equals(error)
+                            ? "Служба не запущена. Проверьте ограничения фоновой работы"
+                            : "Не удалось записать doze_always_on. Проверьте доступ");
+                    tvAodMasterSub.setText(LocalizationHelper.t(message));
+                } else {
+                    tvAodMasterSub.setText(sysAodOn || smartEnabled
+                        ? "Активен • Переключите для полного отключения (0)"
+                        : "Полностью отключён (doze_always_on = 0)");
+                }
             }
             if (swAodSmartFade != null) swAodSmartFade.setChecked(smartEnabled);
 
@@ -416,6 +442,14 @@ public class AodActivity extends BaseActivity {
             btn.setBackgroundResource(R.drawable.btn_chip);
             btn.setTextColor(0xFFD1D5DB);
         }
+    }
+
+    private void showFadeBackendDialog() {
+        LocalizationHelper.dialogBuilder(this)
+            .setTitle("Для анимации нужен Shizuku или Root")
+            .setMessage("Плавное затухание AOD использует SurfaceControl через Shizuku или Root. Подключите Shizuku на главном экране и повторите включение.")
+            .setPositiveButton("Понятно", null)
+            .show();
     }
 
     private void showSecureSettingsDialog() {

@@ -6,6 +6,7 @@ import android.content.DialogInterface;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -115,19 +116,18 @@ public class NfcFixActivity extends BaseActivity {
                                 @Override
                                 public void run() {
                                     applyNfcInfoToViews(updatedInfo);
-                                    if (ok || updatedInfo.status == NfcFixHelper.NfcStatus.FIXED_100_PERCENT) {
+                                    if (ok && updatedInfo.status == NfcFixHelper.NfcStatus.FIXED_100_PERCENT) {
                                         LocalizationHelper.dialogBuilder(NfcFixActivity.this)
-                                            .setTitle("Фикс NFC успешно применён! ⚡")
-                                            .setMessage("Таблица маршрутизации контроллера перенаправлена на Host Android (DH, DH, DH):\n\n" +
-                                                "• Empty AID ➔ 0x00 (DH)\n" +
-                                                "• PROTOCOL ISO-DEP ➔ 0x00 (DH)\n" +
-                                                "• TECHNOLOGY A & B ➔ 0x00 (DH)\n\n" +
-                                                "Оплата в Mir Pay, СБПэй и Т-Банке теперь работает на 100% терминалов РФ (включая Сбер, ВТБ и транспорт).\n\n" +
-                                                "Перезагрузка смартфона НЕ требуется — оплачивать можно сразу!")
-                                            .setPositiveButton("Отлично", null)
+                                            .setTitle("Маршруты NFC подтверждены ✓")
+                                            .setMessage("Системный readback подтвердил перенаправление на Host Android (DH):\n\n" +
+                                                "• Empty AID ➔ DH\n" +
+                                                "• PROTOCOL ISO-DEP ➔ DH\n" +
+                                                "• TECHNOLOGY A & B ➔ DH\n\n" +
+                                                "Автор метода проверил оплату на поддерживаемых прошивках A16 36.65-64-4-1 и A17 15-43, включая проблемные терминалы Сбера. Проведите тестовую оплату на своём терминале и повторите проверку маршрутов после OTA.")
+                                            .setPositiveButton("Понятно", null)
                                             .show();
                                     } else {
-                                        LocalizationHelper.toast(NfcFixActivity.this, "Ошибка применения фикса (проверьте права Shizuku/Root)", Toast.LENGTH_LONG).show();
+                                        showNfcFailureDialog(false, ok, updatedInfo);
                                     }
                                 }
                             });
@@ -210,6 +210,32 @@ public class NfcFixActivity extends BaseActivity {
         }
     }
 
+    private void showNfcFailureDialog(boolean rollback, boolean commandOk,
+                                      NfcFixHelper.RoutingInfo updatedInfo) {
+        String expected = rollback ? "eSE1, eSE1, eSE1" : "DH, DH, DH";
+        String message = (commandOk
+            ? "Команда завершилась, но системный readback не подтвердил ожидаемые маршруты."
+            : "Команда не подтвердила успешное выполнение. Проверьте Shizuku/Root и состояние NFC.")
+            + "\n\nОжидалось: " + expected
+            + "\nТекущий статус: " + updatedInfo.getDisplayStatus()
+            + "\n\nЕсли возникает ошибка определения исходного состояния, отключите «Запрашивать разблокировку устройства» в настройках NFC и повторите операцию.";
+        LocalizationHelper.dialogBuilder(this)
+            .setTitle(rollback ? "Откат NFC не подтверждён" : "Фикс NFC не подтверждён")
+            .setMessage(message)
+            .setPositiveButton("Открыть настройки NFC", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    try {
+                        startActivity(new android.content.Intent(Settings.ACTION_NFC_SETTINGS));
+                    } catch (Throwable ignored) {
+                        startActivity(new android.content.Intent(Settings.ACTION_SETTINGS));
+                    }
+                }
+            })
+            .setNegativeButton("Закрыть", null)
+            .show();
+    }
+
     private void showNfcRollbackDialog() {
         AlertDialog.Builder builder = LocalizationHelper.dialogBuilder(this);
         builder.setTitle("Откат фикса NFC к заводскому стоку");
@@ -244,14 +270,14 @@ public class NfcFixActivity extends BaseActivity {
                                 @Override
                                 public void run() {
                                     applyNfcInfoToViews(updatedInfo);
-                                    if (ok || updatedInfo.status == NfcFixHelper.NfcStatus.FACTORY_STOCK) {
+                                    if (ok && updatedInfo.status == NfcFixHelper.NfcStatus.FACTORY_STOCK) {
                                         LocalizationHelper.dialogBuilder(NfcFixActivity.this)
-                                            .setTitle("NFC возвращен к стоку! 🔄")
-                                            .setMessage("Маршруты контроллера успешно переведены в заводской режим (eSE1, eSE1, eSE1). Перезагрузка не требуется.")
+                                            .setTitle("Заводские маршруты NFC подтверждены ✓")
+                                            .setMessage("Системный readback подтвердил возврат к заводскому режиму eSE1. Перезагрузка не требуется.")
                                             .setPositiveButton("Понятно", null)
                                             .show();
                                     } else {
-                                        LocalizationHelper.toast(NfcFixActivity.this, "Сброс выполнен", Toast.LENGTH_SHORT).show();
+                                        showNfcFailureDialog(true, ok, updatedInfo);
                                     }
                                 }
                             });

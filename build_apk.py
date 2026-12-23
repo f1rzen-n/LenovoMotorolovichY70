@@ -1,5 +1,6 @@
 import subprocess
 import os
+import sys
 import shutil
 import zipfile
 import glob
@@ -9,6 +10,14 @@ app_dir = os.path.join(base_dir, 'ResolutionMasterApp')
 bt_dir = os.path.join(base_dir, 'build-tools')
 shizuku_dir = os.path.join(base_dir, 'shizuku_libs')
 bin_dir = os.path.join(app_dir, 'bin')
+print("0. Compiling Root SurfaceFlinger helper...")
+res = subprocess.run([sys.executable, os.path.join(base_dir, 'compile_refresh_dex.py')])
+if res.returncode != 0:
+    exit(1)
+print("0. Compiling SurfaceControl AOD helper...")
+res = subprocess.run([sys.executable, os.path.join(base_dir, 'compile_aod_dex.py')])
+if res.returncode != 0:
+    exit(1)
 shutil.rmtree(bin_dir, ignore_errors=True)
 os.makedirs(bin_dir, exist_ok=True)
 
@@ -156,13 +165,13 @@ if res.returncode != 0:
     exit(1)
 
 # Copy final release artifact
-release_apk_v37 = os.path.join(base_dir, 'LenovoMotorolovichY70_v3.7.apk')
-shutil.copy2(signed_apk, release_apk_v37)
-release_4pda = os.path.join(base_dir, '4pda_release', 'LenovoMotorolovichY70_v3.7.apk')
+release_apk_v38 = os.path.join(base_dir, 'LenovoMotorolovichY70_v3.8.apk')
+shutil.copy2(signed_apk, release_apk_v38)
+release_4pda = os.path.join(base_dir, '4pda_release', 'LenovoMotorolovichY70_v3.8.apk')
 os.makedirs(os.path.join(base_dir, '4pda_release'), exist_ok=True)
 shutil.copy2(signed_apk, release_4pda)
 
 print("\nSUCCESS! APK built, aligned and signed successfully at:")
 print(signed_apk)
-print("Release v3.7 copy created at:", release_apk_v37)
-print("APK file size:", os.path.getsize(release_apk_v37), "bytes")
+print("Release v3.8 copy created at:", release_apk_v38)
+print("APK file size:", os.path.getsize(release_apk_v38), "bytes")
