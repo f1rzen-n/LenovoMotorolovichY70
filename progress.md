@@ -5,7 +5,8 @@
 - Локальный кандидат: **LenovoMotorolovichY70 v3.8**, `versionCode 38`, 63 Java-файла; AOD fade реализован через SurfaceControl + Root/Shizuku.
 - APK: `LenovoMotorolovichY70_v3.8.apk`, 1 520 780 байт, SHA-256 `737ffe8bef47ac6e2b383435157fc3b478ef9e0cae6202967c5c0a33fae284ae`.
 - Три копии APK совпадают; сборка, v1/v2/v3, zipalign и установка успешны. Основной fade и отмена проверены на телефоне; Root-ветка и `keepOnCharging=true` не проверены.
-- На GitHub опубликован только [v3.7](https://github.com/f1rzen-n/LenovoMotorolovichY70/releases/tag/v3.7); v3.8 не публиковалась.
+- [GitHub Release v3.8](https://github.com/f1rzen-n/LenovoMotorolovichY70/releases/tag/v3.8) опубликован как Latest: commit `7c1f41f`, тег `v3.8`, APK и release notes прикреплены. Скачанный из Release APK совпадает с локальным по размеру и SHA-256.
+- Для 4PDA подготовлен полный BBCode-пост `4pda_release/4PDA_POST_v3.8.txt` (разделы 0–17, установка и changelog до v2.0); на форум не публиковался.
 - Телефон: Smart Fade включён на 5 секунд, служба активна. Чёрный слой сохраняется после off до полного пробуждения; после `SCREEN_ON` helper и слой отсутствуют, AOD остаётся `0`. Повторный `SCREEN_OFF` запускает новый fade. В текущем цикле блокировки helper и слой активны по дизайну и удалятся при полном пробуждении. Восстановление предусмотрено после `USER_PRESENT`/открытия разблокированного приложения. Подробности: `findings.md`.
 
 ## Реализовано
